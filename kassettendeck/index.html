@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-name" content="Fabrizio's Kassettendeck">
-<meta name="app-version" content="v16">
+<meta name="app-version" content="v17">
 <meta name="app-stand" content="11.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#141517">
@@ -94,7 +94,8 @@ main>section{min-width:0}
   background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,rgba(0,0,0,0) 1px 3px)}
 .vol{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:9px;letter-spacing:.18em;color:#8f8b82}
 .vol input{flex:1;accent-color:var(--accent);height:28px}
-.deckbtns{display:flex;gap:8px;margin-top:12px}
+.deckbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#btnEditCas{flex-basis:100%}
 .deckbtns .btn{flex:1;font-size:12px;padding:10px 8px}
 .tracks{margin-top:14px;display:grid;gap:4px}
 .tracks h4{margin:8px 2px 2px;font-size:10px;letter-spacing:.2em;color:var(--mute);font-weight:500}
@@ -294,6 +295,7 @@ footer .ver{background:none;border:none;color:var(--accent);text-decoration:unde
       <div class="deckbtns">
         <button class="btn" id="btnFlip">⟲ Seite umdrehen</button>
         <button class="btn" id="btnTracks">☰ Titelliste</button>
+        <button class="btn" id="btnEditCas">✎ Kassette ändern</button>
       </div>
       <div class="tracks" id="tracks" hidden></div>
     </div>
@@ -311,7 +313,7 @@ footer .ver{background:none;border:none;color:var(--accent);text-decoration:unde
   </section>
 </main>
 
-<footer>© F. Diliberto · <button class="ver" id="btnVer">Fabrizio's Kassettendeck v16 · Stand 11.12.2026</button></footer>
+<footer>© F. Diliberto · <button class="ver" id="btnVer">Fabrizio's Kassettendeck v17 · Stand 11.12.2026</button></footer>
 
 <dialog id="dCard"><div class="dlg" id="cardBody"></div></dialog>
 <dialog id="dEdit"><div class="dlg" id="editBody"></div></dialog>
@@ -331,7 +333,7 @@ footer .ver{background:none;border:none;color:var(--accent);text-decoration:unde
 
 <script>
 "use strict";
-const APP={name:"Fabrizio's Kassettendeck",ver:"v16",stand:"11.12.2026"};
+const APP={name:"Fabrizio's Kassettendeck",ver:"v17",stand:"11.12.2026"};
 const SHELLS=[
  {id:"weiss",n:"Weiss",c:"#ebe8e1",d:"#bfbab0"},{id:"rot",n:"Rot",c:"#d9362b",d:"#9c2119"},
  {id:"schwarz",n:"Schwarz",c:"#2e2e31",d:"#111113"},{id:"beige",n:"Beige",c:"#d8c39a",d:"#a68f63"},
@@ -535,8 +537,11 @@ function sideCap(c){const m=Math.ceil(c.songs.reduce((a,s)=>a+(s.dur||0),0)/60);
 function autoSplit(){
  const songs=ED.c.songs,tot=songs.reduce((a,s)=>a+(s.dur||0),0);
  if(!tot){songs.forEach((s,i)=>s.side=i<Math.ceil(songs.length/2)?"A":"B");return;}
- const cap=sideCap(ED.c);let a=0,onB=false;
- songs.forEach(s=>{const d=s.dur||0;if(!onB&&(a===0||a+d<=cap)){s.side="A";a+=d;}else{onB=true;s.side="B";}});
+ // Reihenfolge bleibt; Trennstelle so, dass Seite A und B möglichst gleich lang sind
+ let best=1,bd=Infinity,run=0;
+ for(let k=1;k<=songs.length;k++){run+=songs[k-1].dur||0;const d=Math.abs(run-(tot-run));if(d<bd){bd=d;best=k;}}
+ if(songs.length>1&&best===songs.length)best=songs.length-1;
+ songs.forEach((s,i)=>s.side=i<best?"A":"B");
 }
 
 function openEditor(c){
@@ -557,7 +562,7 @@ function renderEditor(){
  <div class="f">Bild auf dem Etikett (freiwillig)<div class="row"><button class="btn" id="eCover">🖼 Bild wählen</button>${c.cover?`<button class="btn" id="eCoverDel">Bild entfernen</button>`:""}</div></div>
  <div class="f">Lieder (${c.songs.length})
   <div class="row"><button class="btn pri" id="eAdd">📱 Vom Handy</button><button class="btn pri" id="eWeb">🔎 Im Web suchen</button></div>
-  ${c.songs.length>1&&ED.manual?`<div class="row"><button class="btn" id="eSplit">Wieder automatisch verteilen</button></div>`:""}
+  ${c.songs.length>1?`<div class="row"><button class="btn" id="eSplit">⇅ Gleichmässig auf A und B verteilen</button></div>`:""}
  </div>
  <div class="stats"><span>Seite A: ${fmt(sideDur(c,"A"))}</span><span>Seite B: ${fmt(sideDur(c,"B"))}</span><span>${cLen(c)} = ${fmt(sideCap(c))} pro Seite</span></div>
  <div class="hint" id="eBusy">Die Lieder kommen automatisch zuerst auf Seite A; wenn A voll ist, kommt der Rest auf Seite B. Von Hand ändern: beim Lied auf <b>A</b> oder <b>B</b> tippen. Mit ▲ ▼ änderst du die Reihenfolge.</div>
@@ -579,7 +584,7 @@ function renderEditor(){
  if($("eCoverDel"))$("eCoverDel").onclick=()=>{c.cover=null;ED.autoCover=false;renderEditor();};
  $("eAdd").onclick=()=>{if(!ED.busy)$("fileSongs").click();};
  $("eWeb").onclick=()=>{if(!ED.busy)openSearch();};
- if($("eSplit"))$("eSplit").onclick=()=>{autoSplit();ED.manual=false;renderEditor();};
+ if($("eSplit"))$("eSplit").onclick=()=>{autoSplit();ED.manual=false;renderEditor();toast("Seite A: "+fmt(sideDur(c,"A"))+" · Seite B: "+fmt(sideDur(c,"B")));};
  B.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{const s=c.songs[+b.dataset.sd];s.side=s.side==="A"?"B":"A";ED.manual=true;renderEditor();});
  B.querySelectorAll("[data-full]").forEach(b=>b.onclick=()=>{if(ED.busy)return;ED.target=+b.dataset.full;$("fileOne").click();});
  B.querySelectorAll("[data-ti]").forEach(inp=>inp.oninput=()=>{c.songs[+inp.dataset.ti].title=inp.value;});
@@ -867,12 +872,12 @@ async function ytSearch(q){
    const songs=s.status==="fulfilled"?(s.value.items||[]):[],albs=a.status==="fulfilled"?(a.value.items||[]):[];
    if(!songs.length&&!albs.length&&s.status==="fulfilled"&&!Array.isArray(s.value.items))throw new Error("piped leer");
    albs.filter(x=>x.type==="playlist").slice(0,12).forEach(x=>{const id=(x.url||"").split("list=")[1];if(id)out.push({type:"album",src:"yt",id,title:x.name,artist:(x.uploaderName||"").replace(/\s*-\s*Topic$/i,""),sub:(x.videos>0?x.videos+" Titel · ":"")+"YouTube-Album",cover:x.thumbnail||null});});
-   songs.filter(x=>x.type==="stream"&&x.duration>0).forEach(x=>{const id=(x.url||"").split("v=")[1];if(id)out.push(ytTrack(id.slice(0,11),x.title,x.uploaderName,x.duration));});
+   songs.filter(x=>x.type==="stream"&&x.duration>0&&x.duration<=1200).forEach(x=>{const id=(x.url||"").split("v=")[1];if(id)out.push(ytTrack(id.slice(0,11),x.title,x.uploaderName,x.duration));});
   }else{
    const [s,a]=await Promise.allSettled([fetchT(`${o.h}/api/v1/search?q=${encodeURIComponent(q)}&type=video`,9000).then(r=>r.json()),fetchT(`${o.h}/api/v1/search?q=${encodeURIComponent(q+" album")}&type=playlist`,9000).then(r=>r.json())]);
    if(s.status==="rejected"||!Array.isArray(s.value))throw new Error("invidious");
    (a.status==="fulfilled"&&Array.isArray(a.value)?a.value:[]).slice(0,10).forEach(x=>out.push({type:"album",src:"yt",id:x.playlistId,title:x.title,artist:x.author||"",sub:(x.videoCount?x.videoCount+" Titel · ":"")+"YouTube-Playlist",cover:x.playlistThumbnail||null}));
-   s.value.filter(x=>x.type==="video"&&x.lengthSeconds>0&&x.lengthSeconds<1500).forEach(x=>out.push(ytTrack(x.videoId,x.title,x.author,x.lengthSeconds)));
+   s.value.filter(x=>x.type==="video"&&x.lengthSeconds>0&&x.lengthSeconds<=1200).forEach(x=>out.push(ytTrack(x.videoId,x.title,x.author,x.lengthSeconds)));
   }
   return out;});
 }
@@ -880,9 +885,9 @@ async function ytPlaylist(a){
  return ytTry(async o=>{
   if(o.k==="p"){const d=await (await fetchT(`${o.h}/playlists/${encodeURIComponent(a.id)}`,12000)).json();if(!d.relatedStreams)throw new Error("piped");
    if(!a.cover&&d.thumbnailUrl)a.cover=d.thumbnailUrl;
-   return d.relatedStreams.map(x=>{const id=(x.url||"").split("v=")[1];return id?ytTrack(id.slice(0,11),x.title,x.uploaderName||a.artist,x.duration,a):null;}).filter(Boolean);}
+   return d.relatedStreams.filter(x=>!(x.duration>1200)).map(x=>{const id=(x.url||"").split("v=")[1];return id?ytTrack(id.slice(0,11),x.title,x.uploaderName||a.artist,x.duration,a):null;}).filter(Boolean);}
   const d=await (await fetchT(`${o.h}/api/v1/playlists/${encodeURIComponent(a.id)}`,12000)).json();if(!d.videos)throw new Error("invidious");
-  return d.videos.map(x=>ytTrack(x.videoId,x.title,x.author||a.artist,x.lengthSeconds,a));});
+  return d.videos.filter(x=>!(x.lengthSeconds>1200)).map(x=>ytTrack(x.videoId,x.title,x.author||a.artist,x.lengthSeconds,a));});
 }
 /* YouTube-Player steuern (Play/Pause, Liedende → nächstes Lied) */
 function ytCmd(func){const f=$("webpf");if(!f||!f.contentWindow)return;try{f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:[]}),"*");}catch(e){}}
@@ -1318,6 +1323,7 @@ showRep();
 
 $("vol").value=S.vol;aL.volume=aW.volume=S.vol;
 $("vol").oninput=e=>{S.vol=+e.target.value;aL.volume=aW.volume=prevAudio.volume=S.vol;setHiss(P.playing);saveS();};
+$("btnEditCas").onclick=()=>{if(!P.cas){toast("Zuerst eine Kassette einlegen – oder im Regal antippen → «Bearbeiten».");return;}if(P.playing)pause();openEditor(P.cas);};
 $("btnFlip").onclick=()=>{if(!P.cas){toast("Keine Kassette eingelegt.");return;}flipSide();};
 $("btnTracks").onclick=()=>{const t=$("tracks");t.hidden=!t.hidden;renderTracks();};
 function renderTracks(){
