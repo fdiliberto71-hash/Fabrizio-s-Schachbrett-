@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v7 15.12.2026">
+<meta name="app-version" content="Plapp v8 15.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -169,7 +169,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v7 · Stand 15.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v8 · Stand 15.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -178,8 +178,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v7 · Stand 15.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v7',date:'15.12.2026',file:'Plapp v7 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v8 · Stand 15.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v8',date:'15.12.2026',file:'Plapp v8 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -578,7 +578,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, der Dienst kann ihn nicht lesen. Es gibt ein Tageslimit.<br>• Übersetzung über den Gratis-Dienst MyMemory (Tageslimit).</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v7 · Stand 15.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v8 · Stand 15.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -710,6 +710,7 @@ function showIncoming(cid,v){
   INC={cid:cid,v:v};ring(true);clearNotes('call_'+cid);
   const el=$('#callov');el.hidden=false;
   el.innerHTML='<div class="cinfo">'+av(chatName(cid),chatPhoto(cid),130)+'<b>'+esc(chatName(cid))+'</b><span>'+(v.type==='video'?'Videoanruf':'Sprachanruf')+' …</span></div><div class="cbar"><button class="cbtn red" data-act="calldecline" aria-label="Ablehnen">'+IC.hang+'</button><button class="cbtn green" data-act="callaccept" aria-label="Annehmen">'+(v.type==='video'?IC.vid:IC.phone)+'</button></div><p class="chint"><span>Ablehnen</span><span>Annehmen</span></p>';
+  wantAccept();
 }
 function hideIncoming(){INC=null;ring(false);if(!CALL){const el=$('#callov');el.hidden=true;el.innerHTML='';}}
 function newPc(){
@@ -806,8 +807,9 @@ async function flipCam(){
 
 /* ---------- Meldungen aufs Handy ---------- */
 const NTFY='https://ntfy.sh',VKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
-const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='';
-try{OPENCID=new URLSearchParams(location.search).get('c')||'';}catch(e){}
+const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='',ACC=null;
+try{const q=new URLSearchParams(location.search);OPENCID=q.get('c')||'';if(q.get('a')&&OPENCID)ACC={c:OPENCID,id:q.get('a'),t:Date.now()};}catch(e){}
+function wantAccept(){if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;refreshUI();});
 window.addEventListener('appinstalled',()=>{INSTALL=null;refreshUI();});
 function refreshUI(){if(ME&&dataStarted){if(screen==='me'){const b=$('.body'),y=b?b.scrollTop:0;render();const n=$('.body');if(n)n.scrollTop=y;}else refreshAll();}}
@@ -856,7 +858,7 @@ function pushTo(cid,kind,x){const all=(CH[cid]&&CH[cid].info&&CH[cid].info.push)
 async function pushTest(){if(!SET.push){toast('Zuerst einschalten');return;}try{const r=await pushSend(SET.push,{k:'test',t:Date.now()});toast(r.ok?'Test gesendet – die Meldung sollte gleich oben erscheinen':r.status===429?'Tageslimit erreicht – morgen wieder möglich':'Test nicht möglich: '+r.status);}catch(e){toast('Test nicht möglich: '+e.message);}}
 function clearNotes(tag){if(PUSH.reg&&PUSH.reg.getNotifications)PUSH.reg.getNotifications({tag:tag}).then(a=>a.forEach(n=>n.close())).catch(()=>{});}
 function openWanted(){if(!OPENCID||!UC[OPENCID]||!CH[OPENCID]||!CH[OPENCID].info)return;const c=OPENCID;OPENCID='';try{history.replaceState(history.state,'',location.pathname);}catch(e){}if(screen==='chat'&&curId===c)return;if(modalOpen)closeSheet(()=>go('chat',c));else go('chat',c);}
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open){OPENCID=e.data.open;refreshAll();}});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open){OPENCID=e.data.open;if(e.data.accept){ACC={c:e.data.open,id:e.data.accept,t:Date.now()};wantAccept();}refreshAll();}});
 function pushBar(){
   if(PUSH.on||PUSH.hide||lsGet('plapp_push')==='0')return '';
   if(!pushOk())return isApple()?'<div class="pbar"><p><b>Meldungen auf dem iPhone:</b> Tippe in Safari auf «Teilen» und dann auf «Zum Home-Bildschirm». Öffne Plapp danach über das neue Symbol.</p></div>':'';
