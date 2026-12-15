@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v5 15.12.2026">
+<meta name="app-version" content="Plapp v6 15.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -122,7 +122,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 .sys{align-self:center;font-size:12px;color:#3F6E4E;background:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
 .mem{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
 .mem .av{width:40px;height:40px;font-size:16px}
-#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#14202B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;z-index:80;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#14202B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;z-index:100;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 .hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
@@ -136,6 +136,24 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 .dot{width:12px;height:12px;border-radius:6px;background:#B42318;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
 .opt .av{margin-right:2px}
+.callov{position:fixed;inset:0;z-index:90;background:#0E1A24;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 20px max(36px,env(safe-area-inset-bottom))}
+.callov .rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;background:#000}
+.callov .rv.show{opacity:1}
+.callov .lv{position:absolute;right:14px;top:14px;width:110px;height:150px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.6);background:#222;z-index:2;transform:scaleX(-1)}
+.cinfo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px;text-align:center}
+.cinfo b{font-size:26px}
+.cinfo span{font-size:15px;opacity:.85}
+.cinfo.small{margin-top:0;align-self:flex-start;flex-direction:row;gap:10px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:20px}
+.cinfo.small .av{width:36px!important;height:36px!important;min-width:36px!important;font-size:14px!important}
+.cinfo.small b{font-size:15px}
+.cbar{position:relative;z-index:2;display:flex;gap:22px;justify-content:center}
+.cbtn{width:64px;height:64px;border-radius:32px;border:0;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center}
+.cbtn svg{width:28px;height:28px}
+.cbtn.off{background:#fff;color:#0E1A24}
+.cbtn.red{background:#D92D20}
+.cbtn.green{background:#12B76A}
+.chint{position:relative;z-index:2;margin:-14px 0 0;font-size:13px;opacity:.75;display:flex;gap:22px;justify-content:center}
+.chint span{width:64px;text-align:center}
 .seen{color:#1D8CE0;font-weight:800}
 .linkbtn{border:0;background:none;color:#5B6875;font-size:11px;text-decoration:underline dotted;padding:4px}
 </style>
@@ -146,16 +164,17 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v5 · Stand 15.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v6 · Stand 15.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
 <input type="file" id="galIn" class="hid" accept="image/*">
 <input type="file" id="docIn" class="hid">
+<div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v5 · Stand 15.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v5',date:'15.12.2026',file:'Plapp v5 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v6 · Stand 15.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v6',date:'15.12.2026',file:'Plapp v6 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -198,6 +217,11 @@ IC.doc='<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M
 IC.pin='<svg viewBox="0 0 24 24"><path d="M12 22s7-7.6 7-13a7 7 0 0 0-14 0c0 5.4 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 IC.card='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.7-2 2-3 3.5-3s2.8 1 3.5 3M14 10h5M14 14h4"/></svg>';
 IC.gif='<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 10H8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2v-2M13 10v4M16 14v-4h3M16 12h2"/></svg>';
+IC.vid='<svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>';
+IC.hang='<svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3.5-1.5v-3a12 12 0 0 0-6 0v3l-3.5 1.5z" fill="currentColor"/></svg>';
+IC.micoff='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 9.3V6a3 3 0 0 0-5.9-.7M5 11a7 7 0 0 0 11.4 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3"/></svg>';
+IC.vidoff='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M16 10l6-3v10l-2-1M14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2m4 0h4a2 2 0 0 1 2 2v4"/></svg>';
+IC.flip='<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/></svg>';
 IC.out='<svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M12 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7"/></svg>';
 
 if(location.protocol!=='https:'&&location.protocol!=='http:'){location.replace(APP.url);}
@@ -290,7 +314,8 @@ function listenChat(cid){
     loadUser(m.user);autoTr(cid,m);refreshAll();};
   q.on('child_added',put,()=>{});q.on('child_changed',put,()=>{});
   q.on('child_removed',s=>{MS[cid]=(MS[cid]||[]).filter(x=>x.id!==s.key);refreshAll();},()=>{});
-  listening[cid]={off:()=>{r.off('value',onC);q.off();}};
+  const offCall=callsListen(cid);
+  listening[cid]={off:()=>{r.off('value',onC);q.off();offCall();}};
 }
 function unlistenChat(cid){if(listening[cid])listening[cid].off();delete listening[cid];delete CH[cid];delete MS[cid];}
 function markRead(){
@@ -469,6 +494,7 @@ function viewChat(cid){
   return '<header class="top chat"><button class="ib" data-act="back" aria-label="Zurück">'+IC.back+'</button>'+
   '<span data-act="chatinfo" style="display:flex">'+av(n,chatPhoto(cid),40,'chAv')+'</span>'+
   '<div class="ct"><b id="chName">'+esc(n)+'</b><small id="chSub">'+esc(chatSub(cid))+'</small></div>'+
+  (isGroup(cid)?'':'<button class="ib" data-act="call" data-type="audio" aria-label="Sprachanruf">'+IC.phone+'</button><button class="ib" data-act="call" data-type="video" aria-label="Videoanruf">'+IC.vid+'</button>')+
   '<button class="ib" data-act="chatmenu" aria-label="Chat-Menü">'+IC.dots+'</button></header>'+
   '<div class="body msgs" id="msgs">'+msgsHtml(cid)+'</div>'+
   '<div class="tools"><button data-act="plan">'+IC.clock+'Später senden</button>'+
@@ -544,7 +570,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Hinweise auf neue Nachrichten kommen, solange Plapp offen ist.<br>• Übersetzung über den Gratis-Dienst MyMemory (Tageslimit).</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v5 · Stand 15.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v6 · Stand 15.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -616,7 +642,7 @@ function sheetContactPick(){const cs=contacts();sheet('<h2>Kontakt senden</h2>'+
 function sheetPhotoPreview(){sheet('<h2>'+(pendingGif?'GIF prüfen':'Foto prüfen')+'</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
 function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall">Für alle löschen</button>':'')+'<button class="btn red" data-act="mdelme">Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>');}
 function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
-function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
+function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Sprach-/Videoanrufe (WebRTC, Signalisierung calls/, nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
 function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
 
 /* ---------- Kopieren / Teilen ---------- */
@@ -642,6 +668,129 @@ function dictate(){
     rec.onend=()=>{rec=null;const b=$('#dictBtn');if(b)b.classList.remove('rec');};
     rec.start();const b=$('#dictBtn');if(b)b.classList.add('rec');toast('Sprich jetzt …');
   }catch(e){rec=null;toast('Diktieren konnte nicht starten.');}
+}
+
+/* ---------- Anrufe (gratis, direkt von Gerät zu Gerät) ---------- */
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']}]};
+let CALL=null,INC=null,RING=null;const CALLSEEN={};
+function callsListen(cid){const r=db.ref('calls/'+cid);const f=s=>onCallData(cid,s.val());r.on('value',f,()=>{});return ()=>r.off('value',f);}
+function mediaErr(e){return e&&e.name==='NotAllowedError'?'Mikrofon/Kamera nicht erlaubt – in Chrome beim Schloss-Symbol erlauben':'Mikrofon/Kamera nicht verfügbar: '+((e&&e.message)||e);}
+function getMedia(type,facing){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:type==='video'?{facingMode:facing||'user',width:{ideal:640},height:{ideal:480}}:false});}
+function onCallData(cid,v){
+  if(CALL&&CALL.cid===cid){
+    if(!v||v.id!==CALL.id){endCall(false,'Anruf beendet');return;}
+    if(CALL.role==='caller'&&v.answer&&!CALL.answered){CALL.answered=true;clearTimeout(CALL.ringTimer);CALL.state='connecting';updCallUI();CALL.pc.setRemoteDescription(v.answer).then(flushPend).catch(()=>{});}
+    if(v.state==='declined'){endCall(false,'Anruf abgelehnt');return;}
+    if(v.state==='busy'){endCall(false,'Besetzt');return;}
+    if(v.state==='ended'||v.state==='missed'||v.state==='cancelled'){endCall(false,'Anruf beendet');return;}
+    return;
+  }
+  if(INC&&INC.cid===cid&&(!v||v.id!==INC.v.id||v.state!=='ringing')){hideIncoming();toast('Verpasster Anruf von '+chatName(cid));return;}
+  if(v&&v.state==='ringing'&&v.to===ME.uid&&Date.now()-(v.t||0)<60000&&!CALLSEEN[v.id]){
+    CALLSEEN[v.id]=1;
+    if(CALL||INC){db.ref('calls/'+cid+'/state').set('busy').catch(()=>{});return;}
+    showIncoming(cid,v);
+  }
+}
+function ring(on){
+  if(RING){clearInterval(RING.iv);try{RING.ctx.close();}catch(e){}RING=null;try{navigator.vibrate&&navigator.vibrate(0);}catch(e){}}
+  if(!on)return;
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{[0,0.25].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=d?480:440;g.gain.value=0.15;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.2);});try{navigator.vibrate&&navigator.vibrate([400,200,400]);}catch(e){}};beep();RING={ctx:ctx,iv:setInterval(beep,2000)};}catch(e){}
+}
+function showIncoming(cid,v){
+  INC={cid:cid,v:v};ring(true);
+  const el=$('#callov');el.hidden=false;
+  el.innerHTML='<div class="cinfo">'+av(chatName(cid),chatPhoto(cid),130)+'<b>'+esc(chatName(cid))+'</b><span>'+(v.type==='video'?'Videoanruf':'Sprachanruf')+' …</span></div><div class="cbar"><button class="cbtn red" data-act="calldecline" aria-label="Ablehnen">'+IC.hang+'</button><button class="cbtn green" data-act="callaccept" aria-label="Annehmen">'+(v.type==='video'?IC.vid:IC.phone)+'</button></div><p class="chint"><span>Ablehnen</span><span>Annehmen</span></p>';
+}
+function hideIncoming(){INC=null;ring(false);if(!CALL){const el=$('#callov');el.hidden=true;el.innerHTML='';}}
+function newPc(){
+  const pc=new RTCPeerConnection(ICE);
+  pc.ontrack=e=>{if(!CALL)return;CALL.remote.addTrack(e.track);const rv=$('#rv');if(rv&&rv.srcObject!==CALL.remote){rv.srcObject=CALL.remote;rv.play().catch(()=>{});}if(e.track.kind==='video'){CALL.hasRemoteVideo=true;updCallUI();}};
+  pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;const st=pc.connectionState;
+    if(st==='connected'){CALL.state='connected';if(!CALL.t0)CALL.t0=Date.now();}
+    else if(st==='disconnected')CALL.state='reconnect';
+    else if(st==='failed'){toast('Verbindung nicht möglich – Netz blockiert direkte Verbindung');hangUp();return;}
+    updCallUI();};
+  return pc;
+}
+function flushPend(){if(!CALL)return;const p=CALL.pend.splice(0);p.forEach(c=>CALL.pc.addIceCandidate(c).catch(()=>{}));}
+function listenCands(cid,which){const r=db.ref('calls/'+cid+'/'+which);const f=s=>{const c=s.val();if(!c||!CALL)return;if(CALL.pc.remoteDescription)CALL.pc.addIceCandidate(c).catch(()=>{});else CALL.pend.push(c);};r.on('child_added',f,()=>{});CALL.offs.push(()=>r.off('child_added',f));}
+async function startCall(cid,type){
+  if(CALL||INC){toast('Es läuft schon ein Anruf');return;}
+  if(isGroup(cid)){toast('Anrufe gehen vorerst nur im Einzelchat');return;}
+  const to=others(cid)[0];if(!to){toast('Kontakt noch nicht geladen');return;}
+  if(!window.RTCPeerConnection||!navigator.mediaDevices){toast('Anrufe gehen in diesem Browser nicht – bitte Chrome verwenden.');return;}
+  let local;try{local=await getMedia(type);}catch(e){toast(mediaErr(e));return;}
+  const id=uid8(),pc=newPc();
+  CALL={cid:cid,id:id,type:type,role:'caller',pc:pc,local:local,remote:new MediaStream(),pend:[],buf:[],ready:false,to:to,t0:0,state:'ringing',muted:false,camOff:false,facing:'user',offs:[]};
+  local.getTracks().forEach(t=>pc.addTrack(t,local));
+  pc.onicecandidate=e=>{if(!e.candidate||!CALL||CALL.pc!==pc)return;const c=e.candidate.toJSON();if(CALL.ready)db.ref('calls/'+cid+'/cc').push(c);else CALL.buf.push(c);};
+  showCallUI();
+  try{
+    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+    await db.ref('calls/'+cid).set({id:id,from:ME.uid,to:to,type:type,state:'ringing',t:Date.now(),offer:{type:offer.type,sdp:offer.sdp}});
+    if(!CALL||CALL.id!==id)return;
+    CALL.ready=true;CALL.buf.splice(0).forEach(c=>db.ref('calls/'+cid+'/cc').push(c));
+    listenCands(cid,'ac');
+    CALL.ringTimer=setTimeout(()=>{if(CALL&&CALL.id===id&&!CALL.answered){db.ref('calls/'+cid+'/state').set('missed').catch(()=>{});endCall(false,'Keine Antwort');}},45000);
+  }catch(e){toast('Anruf nicht möglich: '+e.message);endCall(false);}
+}
+async function acceptCall(){
+  if(!INC)return;const cid=INC.cid,v=INC.v;INC=null;ring(false);
+  let local;try{local=await getMedia(v.type);}catch(e){toast(mediaErr(e));db.ref('calls/'+cid+'/state').set('declined').catch(()=>{});hideIncoming();return;}
+  const pc=newPc();
+  CALL={cid:cid,id:v.id,type:v.type,role:'callee',pc:pc,local:local,remote:new MediaStream(),pend:[],to:v.from,t0:0,state:'connecting',muted:false,camOff:false,facing:'user',offs:[],answered:true};
+  local.getTracks().forEach(t=>pc.addTrack(t,local));
+  pc.onicecandidate=e=>{if(e.candidate&&CALL&&CALL.pc===pc)db.ref('calls/'+cid+'/ac').push(e.candidate.toJSON());};
+  showCallUI();
+  try{
+    await pc.setRemoteDescription(v.offer);listenCands(cid,'cc');
+    const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+    await db.ref('calls/'+cid).update({answer:{type:ans.type,sdp:ans.sdp},state:'accepted'});
+  }catch(e){toast('Annehmen nicht möglich: '+e.message);hangUp();}
+}
+function declineCall(){if(!INC)return;db.ref('calls/'+INC.cid+'/state').set('declined').catch(()=>{});hideIncoming();}
+function hangUp(){if(!CALL)return;const st=CALL.role==='caller'&&!CALL.answered?'cancelled':'ended';db.ref('calls/'+CALL.cid+'/state').set(st).catch(()=>{});endCall(false,'Anruf beendet');}
+function endCall(notify,msg){
+  const c=CALL;if(!c)return;CALL=null;
+  clearTimeout(c.ringTimer);clearInterval(c.timer);c.offs.forEach(f=>{try{f();}catch(e){}});
+  try{c.local.getTracks().forEach(t=>t.stop());}catch(e){}
+  try{c.pc.close();}catch(e){}
+  const el=$('#callov');el.hidden=true;el.innerHTML='';
+  if(c.role==='caller'){
+    const lbl=c.type==='video'?'Videoanruf':'Sprachanruf';
+    sendMsg(c.cid,{sys:true,text:c.t0?lbl+' · '+fmtDur((Date.now()-c.t0)/1000):(msg==='Anruf abgelehnt'?lbl+' abgelehnt':msg==='Besetzt'?lbl+' · besetzt':'Verpasster '+lbl)});
+    setTimeout(()=>db.ref('calls/'+c.cid).once('value').then(s=>{const v=s.val();if(v&&v.id===c.id)db.ref('calls/'+c.cid).remove();}).catch(()=>{}),2500);
+  }
+  if(msg)toast(msg);
+}
+function showCallUI(){
+  const c=CALL;if(!c)return;const el=$('#callov');el.hidden=false;
+  el.innerHTML='<video id="rv" autoplay playsinline class="rv"></video>'+
+  '<div class="cinfo" id="cinfo">'+av(chatName(c.cid),chatPhoto(c.cid),130)+'<b>'+esc(chatName(c.cid))+'</b><span id="cstat"></span></div>'+
+  (c.type==='video'?'<video id="lv" autoplay playsinline muted class="lv"></video>':'')+
+  '<div class="cbar"><button class="cbtn" data-act="callmute" id="cbMute" aria-label="Stummschalten">'+IC.mic+'</button>'+
+  (c.type==='video'?'<button class="cbtn" data-act="callcam" id="cbCam" aria-label="Kamera aus">'+IC.vid+'</button><button class="cbtn" data-act="callflip" aria-label="Kamera wechseln">'+IC.flip+'</button>':'')+
+  '<button class="cbtn red" data-act="hangup" aria-label="Auflegen">'+IC.hang+'</button></div>';
+  const lv=$('#lv');if(lv){lv.srcObject=c.local;lv.play().catch(()=>{});}
+  const rv=$('#rv');if(rv){rv.srcObject=c.remote;rv.play().catch(()=>{});}
+  clearInterval(c.timer);c.timer=setInterval(updCallUI,1000);updCallUI();
+}
+function updCallUI(){
+  const c=CALL;if(!c)return;const st=$('#cstat');
+  const txt={ringing:'Klingelt …',connecting:'Verbinde …',reconnect:'Verbindung wird wiederhergestellt …',connected:c.t0?fmtDur((Date.now()-c.t0)/1000):''}[c.state]||'';
+  if(st)st.textContent=(c.type==='video'?'Videoanruf · ':'Sprachanruf · ')+txt;
+  const ci=$('#cinfo');if(ci)ci.classList.toggle('small',c.type==='video'&&!!c.hasRemoteVideo&&c.state==='connected');
+  const rv=$('#rv');if(rv)rv.classList.toggle('show',c.type==='video'&&!!c.hasRemoteVideo);
+  const m=$('#cbMute');if(m){m.innerHTML=c.muted?IC.micoff:IC.mic;m.classList.toggle('off',c.muted);}
+  const k=$('#cbCam');if(k){k.innerHTML=c.camOff?IC.vidoff:IC.vid;k.classList.toggle('off',c.camOff);}
+}
+async function flipCam(){
+  const c=CALL;if(!c||c.type!=='video')return;
+  try{const nf=c.facing==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:nf,width:{ideal:640},height:{ideal:480}}});const nt=ns.getVideoTracks()[0];
+    const snd=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt);
+    c.local.getVideoTracks().forEach(t=>{t.stop();c.local.removeTrack(t);});c.local.addTrack(nt);nt.enabled=!c.camOff;c.facing=nf;const lv=$('#lv');if(lv){lv.srcObject=c.local;}
+  }catch(e){toast('Kamera wechseln nicht möglich');}
 }
 
 /* ---------- Sprachnachricht ---------- */
@@ -825,6 +974,13 @@ document.addEventListener('click',async e=>{
   case 'play':playAudio(cid,el.dataset.id);break;
   case 'opendoc':{const m=(MS[cid]||[]).find(x=>x.id===el.dataset.id);if(m)openDoc(cid,m);break;}
   case 'chatinfo':sheetMembers(cid);break;
+  case 'call':startCall(cid,el.dataset.type);break;
+  case 'callaccept':acceptCall();break;
+  case 'calldecline':declineCall();break;
+  case 'hangup':hangUp();break;
+  case 'callmute':if(CALL){CALL.muted=!CALL.muted;CALL.local.getAudioTracks().forEach(t=>t.enabled=!CALL.muted);updCallUI();}break;
+  case 'callcam':if(CALL){CALL.camOff=!CALL.camOff;CALL.local.getVideoTracks().forEach(t=>t.enabled=!CALL.camOff);updCallUI();}break;
+  case 'callflip':flipCam();break;
   case 'link':break;
   case 'avpick':{const t=el.dataset.t;if(!t||t==='contact:'){toast('Kontakt noch nicht geladen');break;}sheetAvatar(t);break;}
   case 'avcam':pickTarget=el.dataset.t;$('#camIn').click();break;
@@ -887,6 +1043,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='draft'){drafts[curId]=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px';}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fPhone'){e.preventDefault();const b=document.querySelector('[data-act=dofind]');if(b)b.click();}});
+window.addEventListener('pagehide',()=>{if(CALL)hangUp();if(INC)declineCall();});
 document.addEventListener('paste',e=>{if(!e.target||e.target.id!=='draft')return;const fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length&&String(fs[0].type).startsWith('image/')){e.preventDefault();pickTarget='msg';handleImage(fs[0]);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){markRead();tick();}});
 
