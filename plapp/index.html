@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v8 15.12.2026">
+<meta name="app-version" content="Plapp v9 15.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -169,7 +169,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v8 · Stand 15.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v9 · Stand 15.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -178,8 +178,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v8 · Stand 15.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v8',date:'15.12.2026',file:'Plapp v8 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v9 · Stand 15.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v9',date:'15.12.2026',file:'Plapp v9 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -230,6 +230,7 @@ IC.flip='<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M
 IC.out='<svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M12 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7"/></svg>';
 
 if(location.protocol!=='https:'&&location.protocol!=='http:'){location.replace(APP.url);}
+const NAT=window.PlappNative||null;const APPLOGIN=/[?&]applogin=1/.test(location.search);
 let auth=null,db=null,FBERR='';
 try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database();}catch(e){FBERR=String(e&&e.message||e);}
 
@@ -313,7 +314,7 @@ function listenChat(cid){
   if(listening[cid])return;
   STARTED[cid]=Date.now();MS[cid]=MS[cid]||[];
   const r=db.ref('chats/'+cid),q=db.ref('messages/'+cid).limitToLast(300);
-  const onC=s=>{CH[cid]=s.val()||null;members(cid).forEach(loadUser);refreshAll();};
+  let sig='';const onC=s=>{const v=s.val()||null;if(v&&v.info&&CH[cid]){const i=Object.assign({},v.info);delete i.call;const k=JSON.stringify([i,v.members,v.read]);if(k===sig){CH[cid]=v;return;}sig=k;}CH[cid]=v;members(cid).forEach(loadUser);refreshAll();};
   r.on('value',onC,()=>{CH[cid]=null;refreshAll();});
   const put=s=>{const v=s.val()||{};const m=Object.assign({},v,{id:s.key});const a=MS[cid];const i=a.findIndex(x=>x.id===m.id);
     if(i>=0){m._showTr=a[i]._showTr;m._hideTr=a[i]._hideTr;a[i]=m;}else{a.push(m);a.sort((x,y)=>x.t-y.t);if(m.user!==ME.uid&&!m.sys&&m.t>STARTED[cid]-5000)alertNew(cid,m);}
@@ -422,6 +423,7 @@ window.addEventListener('popstate',e=>{
 /* ---------- Darstellung ---------- */
 function render(){
   const app=$('#app');
+  if(APPLOGIN){app.innerHTML=viewAppLogin();$('#nav').hidden=true;$('#foot').hidden=true;return;}
   if(!ME){app.innerHTML=screen==='setup'?viewSetup():viewLogin();renderNav();return;}
   if(screen==='setup'){app.innerHTML=viewSetup();renderNav();return;}
   if(screen==='chat'&&!UC[curId])screen='list';
@@ -506,7 +508,7 @@ function viewChat(cid){
   '<div class="body msgs" id="msgs">'+msgsHtml(cid)+'</div>'+
   '<div class="tools"><button data-act="plan">'+IC.clock+'Später senden</button>'+
   '<button data-act="trdraft" id="trBtn"'+(tl===ME.lang?' hidden':'')+'>'+IC.globe+'Auf '+LANGS[tl]+'</button>'+
-  '<button data-act="dict" id="dictBtn">'+IC.mic+'Diktieren</button></div>'+
+  (NAT?'':'<button data-act="dict" id="dictBtn">'+IC.mic+'Diktieren</button>')+'</div>'+
   '<div id="replyWrap">'+replyBar(cid)+'</div>'+
   '<div class="comp" id="comp">'+compHtml(cid)+'</div>';
 }
@@ -578,7 +580,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, der Dienst kann ihn nicht lesen. Es gibt ein Tageslimit.<br>• Übersetzung über den Gratis-Dienst MyMemory (Tageslimit).</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v8 · Stand 15.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v9 · Stand 15.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -650,7 +652,7 @@ function sheetContactPick(){const cs=contacts();sheet('<h2>Kontakt senden</h2>'+
 function sheetPhotoPreview(){sheet('<h2>'+(pendingGif?'GIF prüfen':'Foto prüfen')+'</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
 function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall">Für alle löschen</button>':'')+'<button class="btn red" data-act="mdelme">Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>');}
 function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
-function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
+function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
 function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
 
 /* ---------- Kopieren / Teilen ---------- */
@@ -660,6 +662,7 @@ async function copyText(text,okMsg){
   sheet('<h2>Text kopieren</h2><p class="hint">Automatisches Kopieren geht hier nicht. Lange auf den Text tippen › «Alles auswählen» › «Kopieren».</p><div class="code">'+esc(text).replace(/\n/g,'<br>')+'</div><button class="btn sec" data-act="close">Schliessen</button>');
 }
 async function shareText(text,title){
+  if(NAT){NAT.shareText(text);return;}
   if(navigator.share){try{await navigator.share({title:title||'Plapp',text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   copyText(text,'Text kopiert – jetzt in der anderen App einfügen.');
 }
@@ -688,13 +691,14 @@ function getMedia(type,facing){return navigator.mediaDevices.getUserMedia({audio
 function onCallData(cid,v){
   if(CALL&&CALL.cid===cid){
     if(!v||v.id!==CALL.id){endCall(false,'Anruf beendet');return;}
-    if(CALL.role==='caller'&&v.answer&&!CALL.answered){CALL.answered=true;clearTimeout(CALL.ringTimer);CALL.state='connecting';updCallUI();CALL.pc.setRemoteDescription(v.answer).then(flushPend).catch(()=>{});}
+    if(CALL.role==='caller'&&v.answer&&!CALL.answered){CALL.answered=true;clearTimeout(CALL.ringTimer);ringback(false);CALL.state='connecting';armRelay(6000);updCallUI();CALL.pc.setRemoteDescription(v.answer).then(flushPend).catch(()=>{});}
+    if(v.relay&&!CALL.relay&&v.answer){startRelay();}
     if(v.state==='declined'){endCall(false,'Anruf abgelehnt');return;}
     if(v.state==='busy'){endCall(false,'Besetzt');return;}
     if(v.state==='ended'||v.state==='missed'||v.state==='cancelled'){endCall(false,'Anruf beendet');return;}
     return;
   }
-  if(INC&&INC.cid===cid&&(!v||v.id!==INC.v.id||v.state!=='ringing')){hideIncoming();toast('Verpasster Anruf von '+chatName(cid));return;}
+  if(INC&&INC.cid===cid&&(!v||v.id!==INC.v.id||v.state!=='ringing')){const taken=v&&v.id===INC.v.id&&v.state==='accepted';hideIncoming();toast(taken?'Auf einem anderen Gerät angenommen':'Verpasster Anruf von '+chatName(cid));}
   if(v&&v.state==='ringing'&&v.to===ME.uid&&Date.now()-(v.t||0)<70000&&!CALLSEEN[v.id]){
     CALLSEEN[v.id]=1;
     if(CALL||INC){db.ref(callP(cid)+'/state').set('busy').catch(()=>{});return;}
@@ -702,6 +706,7 @@ function onCallData(cid,v){
   }
 }
 function ring(on){
+  if(NAT){if(!on||!document.hidden)NAT.ring(!!on);return;}
   if(RING){clearInterval(RING.iv);try{RING.ctx.close();}catch(e){}RING=null;try{navigator.vibrate&&navigator.vibrate(0);}catch(e){}}
   if(!on)return;
   try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{[0,0.25].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=d?480:440;g.gain.value=0.15;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.2);});try{navigator.vibrate&&navigator.vibrate([400,200,400]);}catch(e){}};beep();RING={ctx:ctx,iv:setInterval(beep,2000)};}catch(e){}
@@ -716,10 +721,10 @@ function hideIncoming(){INC=null;ring(false);if(!CALL){const el=$('#callov');el.
 function newPc(){
   const pc=new RTCPeerConnection(ICE);
   pc.ontrack=e=>{if(!CALL)return;CALL.remote.addTrack(e.track);const rv=$('#rv');if(rv&&rv.srcObject!==CALL.remote){rv.srcObject=CALL.remote;rv.play().catch(()=>{});}if(e.track.kind==='video'){CALL.hasRemoteVideo=true;updCallUI();}};
-  pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;const st=pc.connectionState;
-    if(st==='connected'){CALL.state='connected';if(!CALL.t0)CALL.t0=Date.now();}
-    else if(st==='disconnected')CALL.state='reconnect';
-    else if(st==='failed'){toast('Verbindung nicht möglich – Netz blockiert direkte Verbindung');hangUp();return;}
+  pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc||CALL.relay)return;const st=pc.connectionState;
+    if(st==='connected'){clearTimeout(CALL.relT);CALL.state='connected';if(!CALL.t0)CALL.t0=Date.now();}
+    else if(st==='disconnected'){CALL.state='reconnect';armRelay(4000);}
+    else if(st==='failed'){if(CALL.answered)startRelay();return;}
     updCallUI();};
   return pc;
 }
@@ -735,7 +740,7 @@ async function startCall(cid,type){
   CALL={cid:cid,id:id,type:type,role:'caller',pc:pc,local:local,remote:new MediaStream(),pend:[],buf:[],ready:false,to:to,t0:0,state:'ringing',muted:false,camOff:false,facing:'user',offs:[]};
   local.getTracks().forEach(t=>pc.addTrack(t,local));
   pc.onicecandidate=e=>{if(!e.candidate||!CALL||CALL.pc!==pc)return;const c=e.candidate.toJSON();if(CALL.ready)db.ref(callP(cid)+'/cc').push(c);else CALL.buf.push(c);};
-  showCallUI();
+  showCallUI();ringback(true);
   try{
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
     await db.ref(callP(cid)).set({id:id,from:ME.uid,to:to,type:type,state:'ringing',t:Date.now(),offer:{type:offer.type,sdp:offer.sdp}});
@@ -757,14 +762,14 @@ async function acceptCall(){
   try{
     await pc.setRemoteDescription(v.offer);listenCands(cid,'cc');
     const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-    await db.ref(callP(cid)).update({answer:{type:ans.type,sdp:ans.sdp},state:'accepted'});
+    await db.ref(callP(cid)).update({answer:{type:ans.type,sdp:ans.sdp},state:'accepted'});armRelay(6000);
   }catch(e){toast('Annehmen nicht möglich: '+e.message);hangUp();}
 }
 function declineCall(){if(!INC)return;db.ref(callP(INC.cid)+'/state').set('declined').catch(()=>{});hideIncoming();}
 function hangUp(){if(!CALL)return;const st=CALL.role==='caller'&&!CALL.answered?'cancelled':'ended';db.ref(callP(CALL.cid)+'/state').set(st).catch(()=>{});endCall(false,'Anruf beendet');}
 function endCall(notify,msg){
   const c=CALL;if(!c)return;CALL=null;
-  clearTimeout(c.ringTimer);clearInterval(c.timer);c.offs.forEach(f=>{try{f();}catch(e){}});
+  clearTimeout(c.ringTimer);clearTimeout(c.relT);clearInterval(c.timer);ringback(false);if(c.relayStop)c.relayStop();natCall(false);c.offs.forEach(f=>{try{f();}catch(e){}});
   try{c.local.getTracks().forEach(t=>t.stop());}catch(e){}
   try{c.pc.close();}catch(e){}
   const el=$('#callov');el.hidden=true;el.innerHTML='';
@@ -777,7 +782,7 @@ function endCall(notify,msg){
   if(msg)toast(msg);
 }
 function showCallUI(){
-  const c=CALL;if(!c)return;const el=$('#callov');el.hidden=false;
+  const c=CALL;if(!c)return;natCall(true);const el=$('#callov');el.hidden=false;
   el.innerHTML='<video id="rv" autoplay playsinline class="rv"></video>'+
   '<div class="cinfo" id="cinfo">'+av(chatName(c.cid),chatPhoto(c.cid),130)+'<b>'+esc(chatName(c.cid))+'</b><span id="cstat"></span></div>'+
   (c.type==='video'?'<video id="lv" autoplay playsinline muted class="lv"></video>':'')+
@@ -800,8 +805,8 @@ function updCallUI(){
 async function flipCam(){
   const c=CALL;if(!c||c.type!=='video')return;
   try{const nf=c.facing==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:nf,width:{ideal:640},height:{ideal:480}}});const nt=ns.getVideoTracks()[0];
-    const snd=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt);
-    c.local.getVideoTracks().forEach(t=>{t.stop();c.local.removeTrack(t);});c.local.addTrack(nt);nt.enabled=!c.camOff;c.facing=nf;const lv=$('#lv');if(lv){lv.srcObject=c.local;}
+    const snd=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd&&!c.relay)await snd.replaceTrack(nt);
+    c.local.getVideoTracks().forEach(t=>{t.stop();c.local.removeTrack(t);});c.local.addTrack(nt);nt.enabled=!c.camOff;c.facing=nf;const lv=$('#lv');if(lv){lv.srcObject=c.local;}if(c.relay&&c.relayVideo)c.relayVideo(nt);
   }catch(e){toast('Kamera wechseln nicht möglich');}
 }
 
@@ -809,20 +814,23 @@ async function flipCam(){
 const NTFY='https://ntfy.sh',VKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
 const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='',ACC=null;
 try{const q=new URLSearchParams(location.search);OPENCID=q.get('c')||'';if(q.get('a')&&OPENCID)ACC={c:OPENCID,id:q.get('a'),t:Date.now()};}catch(e){}
-function wantAccept(){if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
+function wantAccept(){if(NAT&&wantDecline())return true;if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;refreshUI();});
 window.addEventListener('appinstalled',()=>{INSTALL=null;refreshUI();});
 function refreshUI(){if(ME&&dataStarted){if(screen==='me'){const b=$('.body'),y=b?b.scrollTop:0;render();const n=$('.body');if(n)n.scrollTop=y;}else refreshAll();}}
-const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushOk=()=>!!NAT||'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const isApple=()=>/iPhone|iPad|iPod/.test(navigator.userAgent);
 const b64=a=>{let s='';new Uint8Array(a).forEach(x=>s+=String.fromCharCode(x));return btoa(s);};
 const unb64=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
 function kvPut(k,v){return new Promise((res,rej)=>{const o=indexedDB.open('plapp-push',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>{d.close();res();};t.onerror=()=>{d.close();rej(t.error);};};});}
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-async function pushStart(){if(!pushOk())return;try{PUSH.reg=await navigator.serviceWorker.register('sw.js');}catch(e){return;}
+async function getCred(){const fresh={t:'plapp_'+b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[^A-Za-z0-9]/g,'x'),k:b64(crypto.getRandomValues(new Uint8Array(32)))};const tx=await db.ref('settings/'+ME.uid+'/push').transaction(c=>c&&c.t&&c.k?c:fresh);return tx.snapshot.val();}
+async function natPush(ask){try{const c=await getCred();SET.push=c;NAT.setPush(c.t,c.k);PUSH.on=true;lsSet('plapp_push','1');syncPush();refreshUI();if(ask)NAT.askPerms();}catch(e){if(ask)toast('Einschalten nicht möglich: '+e.message);}}
+async function pushStart(){if(!pushOk())return;if(NAT){if(lsGet('plapp_push')!=='0')natPush(false);onNative();return;}try{PUSH.reg=await navigator.serviceWorker.register('sw.js');}catch(e){return;}
   if(Notification.permission==='granted'&&lsGet('plapp_push')!=='0')pushOn(false);}
 async function pushOn(ask){
+  if(NAT){await natPush(ask);return;}
   if(!pushOk()){toast('Meldungen gehen in diesem Browser nicht – bitte Chrome verwenden.');return;}
   if(ask&&Notification.permission==='default')await Notification.requestPermission();
   if(Notification.permission!=='granted'){if(ask)sheet('<h2>Meldungen sind gesperrt</h2><p class="hint" style="font-size:15px">1. Tippe oben links neben der Internet-Adresse auf das Symbol.<br>2. Tippe auf «Berechtigungen».<br>3. Schalte «Benachrichtigungen» ein.<br>4. Komm zurück und tippe nochmals auf «Meldungen einschalten».</p><button class="btn" data-act="close">Verstanden</button>');return;}
@@ -831,8 +839,7 @@ async function pushOn(ask){
     const reg=await navigator.serviceWorker.ready;PUSH.reg=reg;
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64(VKEY)});
-    const fresh={t:'plapp_'+b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[^A-Za-z0-9]/g,'x'),k:b64(crypto.getRandomValues(new Uint8Array(32)))};
-    const tx=await db.ref('settings/'+ME.uid+'/push').transaction(c=>c&&c.t&&c.k?c:fresh);const cred=tx.snapshot.val();
+    const cred=await getCred();
     await kvPut('key',cred.k);
     const j=sub.toJSON();
     const r=await fetch(NTFY+'/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[cred.t]})});
@@ -841,25 +848,36 @@ async function pushOn(ask){
     if(ask)toast('Meldungen sind eingeschaltet');
   }catch(e){PUSH.on=false;if(ask)toast('Einschalten nicht möglich: '+((e&&e.message)||e));refreshUI();}
 }
-async function pushOff(){lsSet('plapp_push','0');PUSH.on=false;if(!pushOk())return;const reg=PUSH.reg||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+async function pushOff(){lsSet('plapp_push','0');PUSH.on=false;if(NAT){NAT.setPush('','');return;}if(!pushOk())return;const reg=PUSH.reg||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
   if(sub){const j=sub.toJSON();try{await fetch(NTFY+'/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth})});}catch(e){}await sub.unsubscribe();}}
 function syncPush(){
   const c=SET.push;if(!c||!c.t)return;
   for(const cid of chatIds()){const p=CH[cid].info.push&&CH[cid].info.push[ME.uid];if((!p||p.t!==c.t||p.k!==c.k)&&PUSH.sent[cid]!==c.t&&members(cid).includes(ME.uid)){PUSH.sent[cid]=c.t;db.ref('chats/'+cid+'/info/push/'+ME.uid).set({t:c.t,k:c.k}).catch(()=>{delete PUSH.sent[cid];});}}
   if(!PUSH.on)return;
   const m={names:{},quiet:{}};for(const cid of chatIds()){const n=chatName(cid);if(n&&n!=='…'&&n!=='Lädt …')m.names[cid]=n;const f=(SET.folders||[]).find(x=>x.name===folderOf(cid));if(f&&f.quiet)m.quiet[cid]=[f.from,f.to];}
-  const s=JSON.stringify(m);if(s!==PUSH.meta){PUSH.meta=s;kvPut('meta',m).catch(()=>{PUSH.meta='';});}
+  const s=JSON.stringify(m);if(s!==PUSH.meta){PUSH.meta=s;if(NAT)NAT.setMeta(s);else kvPut('meta',m).catch(()=>{PUSH.meta='';});}
 }
 async function pushSend(p,o){const key=await crypto.subtle.importKey('raw',unb64(p.k),'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(o))));const a=new Uint8Array(12+ct.length);a.set(iv);a.set(ct,12);
-  return fetch(NTFY+'/'+p.t+'?cache=no&firebase=no',{method:'POST',body:b64(a),keepalive:true});}
+  return fetch(NTFY+'/'+p.t+'?firebase=no',{method:'POST',body:b64(a),keepalive:true});}
 function pushTo(cid,kind,x){const all=(CH[cid]&&CH[cid].info&&CH[cid].info.push)||{};const o=Object.assign({k:kind,c:cid,n:ME.name,t:Date.now()},x);if(isGroup(cid))o.g=chatName(cid);if(o.b)o.b=Array.from(o.b).slice(0,160).join('');
   others(cid).forEach(u=>{const p=all[u];if(p&&p.t&&p.k)pushSend(p,o).catch(()=>{});});}
 async function pushTest(){if(!SET.push){toast('Zuerst einschalten');return;}try{const r=await pushSend(SET.push,{k:'test',t:Date.now()});toast(r.ok?'Test gesendet – die Meldung sollte gleich oben erscheinen':r.status===429?'Tageslimit erreicht – morgen wieder möglich':'Test nicht möglich: '+r.status);}catch(e){toast('Test nicht möglich: '+e.message);}}
-function clearNotes(tag){if(PUSH.reg&&PUSH.reg.getNotifications)PUSH.reg.getNotifications({tag:tag}).then(a=>a.forEach(n=>n.close())).catch(()=>{});}
+function clearNotes(tag){if(NAT){NAT.clear(tag);return;}if(PUSH.reg&&PUSH.reg.getNotifications)PUSH.reg.getNotifications({tag:tag}).then(a=>a.forEach(n=>n.close())).catch(()=>{});}
 function openWanted(){if(!OPENCID||!UC[OPENCID]||!CH[OPENCID]||!CH[OPENCID].info)return;const c=OPENCID;OPENCID='';try{history.replaceState(history.state,'',location.pathname);}catch(e){}if(screen==='chat'&&curId===c)return;if(modalOpen)closeSheet(()=>go('chat',c));else go('chat',c);}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open){OPENCID=e.data.open;if(e.data.accept){ACC={c:e.data.open,id:e.data.accept,t:Date.now()};wantAccept();}refreshAll();}});
+function onNative(){if(!NAT)return;
+  const t=NAT.takeLogin();if(t&&auth)auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(t)).catch(loginErr);
+  if(!dataStarted)return;const o=NAT.takeOpen();if(!o)return;const j=JSON.parse(o);
+  if(j.d){DEC={c:j.c,id:j.d,t:Date.now()};wantDecline();return;}
+  OPENCID=j.c||'';if(j.a){ACC={c:j.c,id:j.a,t:Date.now()};wantAccept();}refreshAll();}
+window.onNative=onNative;let DEC=null;
+function wantDecline(){if(DEC&&INC&&INC.cid===DEC.c&&INC.v.id===DEC.id){DEC=null;declineCall();NAT.toBack();return true;}return false;}
+function viewAppLogin(){return '<div class="setup"><div class="logo">'+LOGO+'<span>Plapp</span></div><p style="margin:0;font-size:17px;line-height:1.5;color:#2C3946">Anmeldung für die Plapp-App</p>'+(window.LTOK?'<p style="margin:0;font-size:15px">Anmeldung bereit.</p><a class="btn" style="height:54px;text-decoration:none" href="'+appLink()+'">Zurück zur Plapp-App</a>':'<button class="btn" data-act="login" style="height:54px;font-size:16px">'+GLOGO+'Mit Google anmelden</button>')+'</div>';}
+function appLink(){return 'intent://login?t='+encodeURIComponent(window.LTOK)+'#Intent;scheme=plapp;package=ch.diliberto.plapp;end';}
+const isDroid=()=>/Android/.test(navigator.userAgent)&&!NAT;
 function pushBar(){
+  if(NAT&&PUSH.on&&!PUSH.hide){const m=NAT.missing();return m?'<div class="pbar"><p><b>Damit Anrufe richtig läuten, fehlt noch:</b> '+esc(m)+'</p><button class="btn sm" data-act="natperm">'+IC.bell+'Jetzt freigeben</button><button class="linkbtn" data-act="pushlater">Später</button></div>':'';}
   if(PUSH.on||PUSH.hide||lsGet('plapp_push')==='0')return '';
   if(!pushOk())return isApple()?'<div class="pbar"><p><b>Meldungen auf dem iPhone:</b> Tippe in Safari auf «Teilen» und dann auf «Zum Home-Bildschirm». Öffne Plapp danach über das neue Symbol.</p></div>':'';
   return '<div class="pbar"><p><b>Meldungen sind noch aus.</b> Schalte sie ein, damit du neue Nachrichten und Anrufe siehst, auch wenn Plapp zu ist.</p><button class="btn sm" data-act="pushon">'+IC.bell+'Meldungen einschalten</button><button class="linkbtn" data-act="pushlater">Später</button></div>';
@@ -868,7 +886,59 @@ function pushCard(){
   const ok=pushOk();
   return '<div class="card"><h3>Meldungen aufs Handy</h3><p>'+(!ok?(isApple()?'Auf dem iPhone: in Safari auf «Teilen» › «Zum Home-Bildschirm» tippen und Plapp über das Symbol öffnen.':'In diesem Browser nicht möglich – bitte Chrome verwenden.'):PUSH.on?'<b>Eingeschaltet</b> auf diesem Gerät.':'<b>Ausgeschaltet</b> auf diesem Gerät.')+'</p>'+
   (!ok?'':PUSH.on?'<div class="two"><button class="btn sec sm" data-act="pushtest">'+IC.bell+'Testen</button><button class="btn sec sm" data-act="pushoff">Ausschalten</button></div>':'<button class="btn sm" data-act="pushon">'+IC.bell+'Meldungen einschalten</button>')+
-  (INSTALL?'<button class="btn sec sm" data-act="install">'+IC.plus+'Plapp auf den Startbildschirm</button>':'')+'</div>';
+  (isDroid()?'<a class="btn sm" style="text-decoration:none" href="Plapp.apk" download="Plapp.apk">'+IC.phone+'Plapp als Android-App laden</a><p>Mit der App läutet ein Anruf wie ein normales Telefonat.</p>':'')+
+  (INSTALL&&!NAT?'<button class="btn sec sm" data-act="install">'+IC.plus+'Plapp auf den Startbildschirm</button>':'')+'</div>';
+}
+
+/* ---------- Ersatzweg: Ton und Bild über die eigene Datenbank, wenn die direkte Verbindung blockiert ist ---------- */
+let RB=null;
+function ringback(on){if(RB){clearInterval(RB.iv);try{RB.ctx.close();}catch(e){}RB=null;}if(!on)return;
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const f=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=425;g.gain.value=0.06;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1);};f();RB={ctx:ctx,iv:setInterval(f,4000)};}catch(e){}}
+function natCall(on){if(NAT)try{NAT.call(!!on,CALL?CALL.type==='video':false);}catch(e){}}
+function armRelay(ms){const c=CALL;if(!c||c.relay)return;clearTimeout(c.relT);c.relT=setTimeout(()=>{if(CALL===c&&c.state!=='connected')startRelay();},ms);}
+const b64u=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s);};
+function startRelay(){
+  const c=CALL;if(!c||c.relay)return;
+  if(!window.AudioEncoder||!window.AudioDecoder||!window.MediaStreamTrackProcessor){toast('Verbindung nicht möglich – bitte Chrome aktualisieren');hangUp();return;}
+  c.relay=true;c.state='connecting';clearTimeout(c.relT);try{c.pc.close();}catch(e){}
+  const base=callP(c.cid);let alive=true;const stops=[];
+  db.ref(base+'/relay').set(true).catch(()=>{});
+  const mine=base+'/r/'+ME.uid,his=base+'/r/'+c.to;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume().catch(()=>{});
+  const live=()=>{if(!alive||CALL!==c)return;c.lastRx=Date.now();if(c.state!=='connected'){c.state='connected';if(!c.t0)c.t0=Date.now();updCallUI();}};
+  /* Ton empfangen */
+  let play=0,lastA=0,dec=null,decCh=0,ts=0;
+  const mkDec=ch=>{decCh=ch;dec=new AudioDecoder({error:()=>{dec=null;},output:ad=>{try{
+    const n=ad.numberOfFrames,b=ctx.createBuffer(ad.numberOfChannels,n,ad.sampleRate);for(let i=0;i<ad.numberOfChannels;i++){const f=new Float32Array(n);ad.copyTo(f,{planeIndex:i,format:'f32-planar'});b.copyToChannel(f,i);}
+    const now=ctx.currentTime;if(play<now+0.02)play=now+0.2;if(play<now+1){const q=ctx.createBufferSource();q.buffer=b;q.connect(ctx.destination);q.start(play);play+=b.duration;}}catch(e){}ad.close();}});dec.configure({codec:'opus',sampleRate:48000,numberOfChannels:ch});};
+  const onA=s=>{const v=s.val();if(!alive||!v||!v.d||v.n<=lastA)return;lastA=v.n;live();if(!dec||dec.state==='closed'||decCh!==v.c)mkDec(v.c||1);
+    v.d.split(',').forEach(x=>{try{dec.decode(new EncodedAudioChunk({type:'key',timestamp:ts,data:unb64(x)}));ts+=20000;}catch(e){}});};
+  /* Bild empfangen */
+  let vdec=null,lastV=0,needKey=true;const cv=document.createElement('canvas'),cx=cv.getContext('2d');
+  const onV=s=>{const v=s.val();if(!alive||!v||!v.d||v.n<=lastV)return;if(v.n!==lastV+1)needKey=true;lastV=v.n;live();if(needKey&&!v.k)return;
+    if(!vdec||vdec.state==='closed'){if(!v.k){needKey=true;return;}vdec=new VideoDecoder({error:()=>{vdec=null;needKey=true;},output:f=>{if(cv.width!==f.displayWidth||cv.height!==f.displayHeight){cv.width=f.displayWidth;cv.height=f.displayHeight;}cx.drawImage(f,0,0);f.close();
+      if(!c.relayPic){c.relayPic=true;c.remote=cv.captureStream(12);c.hasRemoteVideo=true;const rv=$('#rv');if(rv){rv.muted=true;rv.srcObject=c.remote;rv.play().catch(()=>{});}updCallUI();}}});vdec.configure({codec:'vp8'});}
+    needKey=false;try{vdec.decode(new EncodedVideoChunk({type:v.k?'key':'delta',timestamp:v.n*100000,data:unb64(v.d)}));}catch(e){needKey=true;}};
+  [['a',onA],['v',onV]].forEach(p=>{const q=db.ref(his+'/'+p[0]);q.on('child_added',p[1],()=>{});q.on('child_changed',p[1],()=>{});stops.push(()=>{q.off('child_added',p[1]);q.off('child_changed',p[1]);});});
+  /* Ton senden */
+  let an=0,pack=[],wait=0,aenc=null;
+  (async()=>{const tr=c.local.getAudioTracks()[0];if(!tr)return;const rd=new MediaStreamTrackProcessor({track:tr}).readable.getReader();stops.push(()=>rd.cancel().catch(()=>{}));
+    while(alive){const x=await rd.read();if(x.done||!alive){if(x.value)x.value.close();break;}const d=x.value;
+      try{if(!aenc||aenc.state==='closed'){const ch=Math.min(2,d.numberOfChannels);aenc=new AudioEncoder({error:()=>{aenc=null;},output:k=>{const u=new Uint8Array(k.byteLength);k.copyTo(u);pack.push(b64u(u));
+          if(pack.length>=6){const p=pack.join(',');pack=[];if(!alive||wait>12)return;an++;wait++;db.ref(mine+'/a/'+(an%12)).set({n:an,c:ch,d:p}).then(()=>wait--,()=>wait--);}}});aenc.configure({codec:'opus',sampleRate:d.sampleRate,numberOfChannels:ch,bitrate:24000});}
+        aenc.encode(d);}catch(e){aenc=null;}d.close();}})().catch(()=>{});
+  /* Bild senden */
+  let vn=0,vw=0,venc=null,vrd=null,cnt=0,last=0;const sc=document.createElement('canvas'),sx=sc.getContext('2d');
+  c.relayVideo=async tr=>{if(vrd)vrd.cancel().catch(()=>{});if(!tr||!window.VideoEncoder)return;const rd=vrd=new MediaStreamTrackProcessor({track:tr}).readable.getReader();
+    while(alive&&vrd===rd){const x=await rd.read();if(x.done)break;const f=x.value;const now=performance.now();if(now-last<95||vw>5||!alive){f.close();continue;}last=now;
+      try{const k=320/Math.max(f.displayWidth,f.displayHeight),w=Math.round(f.displayWidth*k/2)*2,h=Math.round(f.displayHeight*k/2)*2;let key=cnt++%30===0;
+        if(!venc||venc.state==='closed'||sc.width!==w||sc.height!==h){if(venc&&venc.state!=='closed')venc.close();sc.width=w;sc.height=h;key=true;
+          venc=new VideoEncoder({error:()=>{venc=null;},output:e=>{const u=new Uint8Array(e.byteLength);e.copyTo(u);if(!alive)return;vn++;vw++;db.ref(mine+'/v/'+(vn%30)).set({n:vn,k:e.type==='key',d:b64u(u)}).then(()=>vw--,()=>vw--);}});venc.configure({codec:'vp8',width:w,height:h,bitrate:180000,framerate:10,latencyMode:'realtime'});}
+        sx.drawImage(f,0,0,w,h);const o=new VideoFrame(sc,{timestamp:Math.round(now*1000)});venc.encode(o,{keyFrame:key});o.close();}catch(e){venc=null;}f.close();}};
+  if(c.type==='video')c.relayVideo(c.local.getVideoTracks()[0]).catch(()=>{});
+  const wd=setInterval(()=>{if(CALL!==c)return;if(Date.now()-(c.lastRx||c.relAt)>20000){toast('Verbindung verloren – Internet prüfen');hangUp();}else if(c.lastRx&&Date.now()-c.lastRx>4000&&c.state==='connected'){c.state='reconnect';updCallUI();}},1000);c.relAt=Date.now();
+  c.relayStop=()=>{alive=false;clearInterval(wd);stops.forEach(f=>{try{f();}catch(e){}});if(vrd)vrd.cancel().catch(()=>{});[aenc,venc,dec,vdec].forEach(x=>{try{if(x&&x.state!=='closed')x.close();}catch(e){}});ctx.close().catch(()=>{});};
+  updCallUI();
 }
 
 /* ---------- Sprachnachricht ---------- */
@@ -899,7 +969,7 @@ async function playAudio(cid,id){
 }
 async function openDoc(cid,m){
   try{toast('Wird geladen …');const f=await getFile(cid,m.id);if(!f||!f.data){toast('Datei nicht gefunden');return;}
-    const b=dataURLtoBlob(f.data);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=m.name||'Dokument';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);toast('Gespeichert im Ordner «Downloads»');
+    if(NAT){toast(NAT.saveFile(m.name||'Dokument',f.mime||'application/octet-stream',f.data.slice(f.data.indexOf(',')+1))?'Gespeichert im Ordner «Downloads»':'Speichern nicht möglich');return;}const b=dataURLtoBlob(f.data);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=m.name||'Dokument';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);toast('Gespeichert im Ordner «Downloads»');
   }catch(e){toast('Öffnen nicht möglich: '+e.message);}
 }
 function sendLocation(cid){
@@ -943,10 +1013,11 @@ function tick(){
 
 /* ---------- Anmeldung ---------- */
 async function login(){
+  if(NAT){NAT.login();return;}
   if(location.protocol!=='https:'&&location.hostname!=='localhost'){location.href=APP.url;return;}
   if(!auth){toast('Firebase nicht geladen – Internet prüfen.');return;}
   const p=new firebase.auth.GoogleAuthProvider();try{p.setCustomParameters({prompt:'select_account'});}catch(e){}
-  try{await auth.signInWithPopup(p);}
+  try{const res=await auth.signInWithPopup(p);if(APPLOGIN){window.LTOK=res&&res.credential&&res.credential.idToken||'';if(!window.LTOK){toast('Anmeldung nicht vollständig – bitte nochmals tippen');return;}pushOff().catch(()=>{});render();location.href=appLink();}}
   catch(e){
     if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){try{await auth.signInWithRedirect(p);}catch(x){loginErr(x);}}
     else if(!e||(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'))loginErr(e);
@@ -954,6 +1025,7 @@ async function login(){
 }
 function loginErr(e){const c=e&&e.code||'';toast(c==='auth/unauthorized-domain'?'Diese Adresse ist in Firebase nicht freigegeben (Authentication › Einstellungen › Autorisierte Domains).':c==='auth/operation-not-allowed'?'Google-Anmeldung ist in Firebase nicht eingeschaltet.':'Anmeldung fehlgeschlagen: '+((e&&e.message)||c));}
 async function onUser(u){
+  if(APPLOGIN)return;
   if(!u){if(ME){location.reload();return;}ME=null;screen='login';render();return;}
   try{
     const [p,ph]=await Promise.all([db.ref('users/'+u.uid).once('value'),db.ref('settings/'+u.uid+'/phone').once('value')]);
@@ -1085,7 +1157,7 @@ document.addEventListener('click',async e=>{
   case 'mdelme':{const m=M();if(!m)return;setSetting('hidden/'+cid+'/'+m.id,true);closeSheet();break;}
   case 'mfwd':sheetForward();break;
   case 'dofwd':{const m=M();const ids=Array.from(document.querySelectorAll('.fwdc:checked')).map(x=>x.value);if(!m){closeSheet();break;}if(!ids.length){toast('Bitte mindestens einen Chat antippen');return;}let pl=null;if(m.file){try{const f=await getFile(cid,m.id);if(f)pl={data:f.data,mime:f.mime||''};}catch(x){}if(!pl){toast('Datei nicht gefunden');return;}}closeSheet(()=>{ids.forEach(id=>sendMsg(id,Object.assign(copyFields(m),{fwd:true}),pl));toast('Weitergeleitet an '+ids.length+' Chat'+(ids.length>1?'s':''));});break;}
-  case 'mshare':{const m=M();if(!m)break;let txt=(trShown(cid,m)?trOf(m):m.text)||'';if(m.kind==='loc')txt=(txt?txt+'\n':'')+'https://www.google.com/maps/search/?api=1&query='+m.lat+','+m.lng;if(m.kind==='contact')txt=(txt?txt+'\n':'')+'Kontakt: '+(m.cn||'');try{if(m.file&&navigator.canShare){const fd=await getFile(cid,m.id);if(fd&&fd.data){const b=dataURLtoBlob(fd.data);const nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+(b.type.includes('mp4')?'.m4a':'.webm'):'Plapp GIF '+fmtD(m.t)+'.gif';const f=new File([b],nm,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}}if(m.img&&navigator.canShare){const b=await (await fetch(m.img)).blob();const f=new File([b],'Plapp Foto '+fmtD(m.t)+'.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}if(navigator.share&&txt){await navigator.share({text:txt});closeSheet();break;}}catch(x){if(x&&x.name==='AbortError')break;}if(txt)copyText(txt,'Text kopiert – jetzt in der anderen App einfügen');else toast('Teilen geht in diesem Browser nicht – bitte in Chrome öffnen.');break;}
+  case 'mshare':{const m=M();if(!m)break;let txt=(trShown(cid,m)?trOf(m):m.text)||'';if(m.kind==='loc')txt=(txt?txt+'\n':'')+'https://www.google.com/maps/search/?api=1&query='+m.lat+','+m.lng;if(m.kind==='contact')txt=(txt?txt+'\n':'')+'Kontakt: '+(m.cn||'');if(NAT){let d=m.img||'',nm='Plapp Foto '+fmtD(m.t)+'.jpg';if(m.file){try{const q=await getFile(cid,m.id);d=q&&q.data||'';}catch(x){}nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+'.webm':'Plapp GIF '+fmtD(m.t)+'.gif';}if(d)NAT.shareFile(nm,(d.match(/^data:([^;,]+)/)||[])[1]||'application/octet-stream',d.slice(d.indexOf(',')+1),txt);else NAT.shareText(txt);closeSheet();break;}try{if(m.file&&navigator.canShare){const fd=await getFile(cid,m.id);if(fd&&fd.data){const b=dataURLtoBlob(fd.data);const nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+(b.type.includes('mp4')?'.m4a':'.webm'):'Plapp GIF '+fmtD(m.t)+'.gif';const f=new File([b],nm,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}}if(m.img&&navigator.canShare){const b=await (await fetch(m.img)).blob();const f=new File([b],'Plapp Foto '+fmtD(m.t)+'.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}if(navigator.share&&txt){await navigator.share({text:txt});closeSheet();break;}}catch(x){if(x&&x.name==='AbortError')break;}if(txt)copyText(txt,'Text kopiert – jetzt in der anderen App einfügen');else toast('Teilen geht in diesem Browser nicht – bitte in Chrome öffnen.');break;}
   case 'lateredit':{const l=laterList().find(x=>x.id===el.dataset.id);if(l)sheetLaterEdit(l);break;}
   case 'dolater':{const l=laterList().find(x=>x.id===editLaterId);const t=$('#tText').value.trim(),at=readTime();if(!l)return;if(!t){toast('Bitte Text eingeben');return;}if(!at){toast('Bitte Datum und Zeit wählen');return;}setSetting('later/'+l.id,{type:l.type,cid:l.cid,text:t,at:at,done:(l.type==='remind'&&at<=Date.now())?!!l.done:null});closeSheet();break;}
   case 'laterdel':{setSetting('later/'+el.dataset.id,null);closeSheet();break;}
@@ -1115,6 +1187,7 @@ document.addEventListener('click',async e=>{
   case 'pushon':el.disabled=true;await pushOn(true);el.disabled=false;break;
   case 'pushoff':if(confirm('Meldungen auf diesem Gerät ausschalten?')){await pushOff();toast('Meldungen ausgeschaltet');refreshUI();}break;
   case 'pushtest':pushTest();break;
+  case 'natperm':NAT.askPerms();break;
   case 'pushlater':PUSH.hide=true;refreshUI();break;
   case 'install':if(INSTALL){const i=INSTALL;INSTALL=null;i.prompt();try{await i.userChoice;}catch(x){}refreshUI();}break;
   case 'ver':sheetHandover();break;
@@ -1126,13 +1199,14 @@ document.addEventListener('input',e=>{
   if(e.target.id==='draft'){drafts[curId]=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px';}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fPhone'){e.preventDefault();const b=document.querySelector('[data-act=dofind]');if(b)b.click();}});
-window.addEventListener('pagehide',()=>{if(CALL)hangUp();if(INC)declineCall();});
+window.addEventListener('pagehide',()=>{if(CALL)hangUp();});
 document.addEventListener('paste',e=>{if(!e.target||e.target.id!=='draft')return;const fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length&&String(fs[0].type).startsWith('image/')){e.preventDefault();pickTarget='msg';handleImage(fs[0]);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){markRead();tick();}});
 
 /* ---------- Start ---------- */
 history.replaceState({s:'login'},'');
 render();
+if(NAT)setTimeout(onNative,300);
 if(auth){auth.onAuthStateChanged(onUser);try{auth.getRedirectResult().catch(loginErr);}catch(e){}}
 setInterval(tick,15000);setTimeout(tick,3000);
 </script>
