@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Plapp Prüfung</title><pre id="o">läuft</pre><script>
-const o=document.getElementById('o'),l=x=>o.textContent+='\n'+x;(async()=>{const t='plapp_pruefung_'+Math.random().toString(36).slice(2);
-const ep='https://fcm.googleapis.com/fcm/send/plapp-pruefung-'+t,au='AAAAAAAAAAAAAAAAAAAAAA';
-try{const r=await fetch('https://ntfy.sh/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:ep,auth:au,p256dh:'BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc',topics:[t]})});l('anmelden '+r.status+' '+await r.text());}catch(e){l('anmelden FEHLER '+e);}
-try{const r=await fetch('https://ntfy.sh/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:ep,auth:au})});l('abmelden '+r.status);}catch(e){l('abmelden FEHLER '+e);}
-try{const r=await fetch('https://ntfy.sh/'+t+'?cache=no&firebase=no',{method:'POST',body:'x'});l('senden '+r.status);}catch(e){l('senden FEHLER '+e);}
-try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;l('sw ok');}catch(e){l('sw FEHLER '+e);}l('fertig');})();</script>
