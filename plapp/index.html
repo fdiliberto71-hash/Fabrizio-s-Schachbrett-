@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="app-version" content="Plapp v3 15.12.2026">
+<meta name="author" content="© F. Diliberto">
+<meta name="theme-color" content="#1D5C8C">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Plapp</title>
+<style>
+:root{--b:#1D5C8C;--bd:#123E60;--o:#C25E1F;--od:#8A3A12;--ink:#14202B;--mut:#4A5866;--bg:#F3F5F7;--mine:#D6E8F5;--line:#E1E6EB;--soft:#EEF3F7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+.top{background:var(--b);color:#fff;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.logo svg{width:34px;height:34px;stroke:none}
+.conn{font-size:12px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.16)}
+.conn.online{background:#fff;color:var(--b);font-weight:700}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;height:44px;color:var(--mut)}
+.search input{border:0;outline:0;flex:1;font-size:15px;background:transparent}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.pill{flex-shrink:0;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:14px;font-weight:600}
+.pill.on{background:#fff;color:var(--b)}
+.body{flex:1;overflow-y:auto;min-height:0}
+.list{background:#fff}
+.item{width:100%;border:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:left}
+.av{width:48px;height:48px;border-radius:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}
+.it{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.it b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{font-size:12px;color:var(--mut);flex-shrink:0}
+.it .pv{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tag{font-size:11px;color:var(--b);font-weight:700}
+.badge{min-width:22px;height:22px;border-radius:11px;background:var(--o);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.empty{padding:36px 24px;text-align:center;color:var(--mut);font-size:15px;line-height:1.5}
+.fab{position:fixed;right:18px;bottom:96px;width:58px;height:58px;border-radius:29px;border:0;background:var(--o);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px}
+.top.chat{flex-direction:row;align-items:center;gap:8px;padding:10px 8px}
+.top.chat .av{width:40px;height:40px;font-size:16px}
+.ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct small{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border:0;border-radius:22px;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ib.soft{background:var(--soft);color:var(--b)}
+.ib.sendb{background:var(--b);color:#fff}
+.msgs{background:#E9EEF2;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;font-size:12px;color:var(--mut);background:#fff;border-radius:8px;padding:4px 10px;margin:6px 0}
+.lockline{align-self:center;font-size:12px;color:var(--mut);background:#fff;border-radius:8px;padding:4px 10px;text-align:center}
+.m{display:flex}
+.m.me{justify-content:flex-end}
+.bub{max-width:82%;padding:7px 10px 5px;border-radius:14px;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.m.me .bub{background:var(--mine);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+.bub .nm{font-size:12px;font-weight:700;color:var(--o);margin-bottom:2px}
+.bub .tx{font-size:15px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+.bub .orig{font-size:12px;color:#5B6875;margin-top:4px;font-style:italic;white-space:pre-wrap}
+.bub img{display:block;max-width:100%;border-radius:10px;margin-bottom:4px}
+.bub .meta{font-size:11px;color:#5B6875;text-align:right;margin-top:3px}
+.bub .meta .err{color:#B42318;font-weight:700}
+.del{color:#5B6875;font-size:14px}
+.tools{display:flex;gap:6px;padding:6px 8px 0;background:#fff;border-top:1px solid var(--line);overflow-x:auto}
+.tools button{flex-shrink:0;display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:18px;border:1px solid #C9D6E1;background:#fff;color:var(--b);font-size:13px;font-weight:600}
+.tools svg{width:17px;height:17px}
+.tools button.rec{background:#B42318;color:#fff;border-color:#B42318}
+.comp{display:flex;gap:6px;align-items:flex-end;padding:8px;background:#fff}
+.comp textarea{flex:1;min-width:0;min-height:44px;max-height:130px;border:1px solid #D5DCE2;border-radius:22px;padding:11px 14px;font-size:15px;outline:0;resize:none}
+#nav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px 4px 4px;flex-shrink:0}
+#nav button{position:relative;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;height:52px;justify-content:center;border-radius:16px;color:var(--mut);font-size:12px;font-weight:600}
+#nav button.on{background:#E3EEF7;color:var(--b)}
+#nav .badge{position:absolute;top:2px;right:14px;min-width:18px;height:18px;font-size:11px}
+#foot{background:#fff;text-align:center;flex-shrink:0;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+#foot button{border:0;background:transparent;font-size:11px;color:#5B6875;padding:4px 8px;text-decoration:underline dotted}
+.pad{padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:16px}
+.card p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.lrow{display:flex;gap:10px;align-items:center}
+.lrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kind{font-size:11px;font-weight:800;color:var(--o);letter-spacing:.4px}
+.kind.due{color:#B42318}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
+label.f input,label.f select,label.f textarea{height:46px;border:1px solid #C9D3DC;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;font-weight:400}
+label.f textarea{height:auto;min-height:80px;padding:10px 12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+.chk input{width:22px;height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{height:46px;border-radius:12px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:15px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.btn.red{background:#fff;color:#B42318;border:1.5px solid #B42318}
+.btn.sm{height:40px;font-size:14px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.mini{width:44px;height:44px;border:0;border-radius:22px;background:#F6EAE3;color:var(--od);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mini.b{background:var(--soft);color:var(--b)}
+#sheet{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end}
+#sheet[hidden]{display:none}
+.ov{position:absolute;inset:0;background:rgba(10,20,30,.45)}
+.sh{position:relative;background:#fff;border-radius:20px 20px 0 0;max-height:88dvh;overflow-y:auto;padding:16px 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sh h2{margin:0;font-size:19px}
+.sh .hint{font-size:13px;color:var(--mut);line-height:1.45;margin:0}
+.sh .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;font-size:16px;padding:0 4px}
+.sh .opt svg{color:var(--b)}
+.sh .opt.red{color:#B42318}
+.sh .opt.red svg{color:#B42318}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;background:var(--soft);border-radius:10px;padding:10px;user-select:all}
+.viewer img{width:100%;border-radius:12px}
+.setup{flex:1;overflow-y:auto;padding:28px 20px;display:flex;flex-direction:column;gap:16px}
+.setup .logo{color:var(--b);font-size:40px}
+.setup .logo svg{width:52px;height:52px}
+.fw{font-size:12px;color:#5B6875;font-style:italic;margin-bottom:2px}
+.q{border-left:3px solid var(--o);background:rgba(29,92,140,.08);border-radius:6px;padding:4px 8px;margin-bottom:4px;font-size:13px;color:#2C3946;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q b{display:block;font-size:12px;color:var(--o)}
+#replyBar{display:flex;align-items:center;gap:8px;padding:6px 8px 0 12px;background:#fff}
+.rb{flex:1;min-width:0;border-left:3px solid var(--o);padding-left:8px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb b{color:var(--o)}
+.sys{align-self:center;font-size:12px;color:#3F6E4E;background:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
+.mem{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.mem .av{width:40px;height:40px;font-size:16px}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#14202B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;z-index:80;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+.hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.seen{color:#1D8CE0;font-weight:800}
+.linkbtn{border:0;background:none;color:#5B6875;font-size:11px;text-decoration:underline dotted;padding:4px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" hidden></nav>
+<div id="foot" hidden><button data-act="ver">Plapp v3 · Stand 15.12.2026 · © F. Diliberto</button></div>
+<div id="sheet" hidden></div>
+<div id="toast"></div>
+<input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
+<input type="file" id="galIn" class="hid" accept="image/*">
+<script>
+'use strict';
+/* Plapp v3 · Stand 15.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v3',date:'15.12.2026',file:'Plapp v3 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
+const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
+const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
+const COLORS=['#1D5C8C','#3F6E4E','#7A4E8C','#8A3A12','#2F6F73','#5B4A9E'];
+const DEF_FOLDERS=[{name:'Familie',quiet:false,from:'22:00',to:'07:00'},{name:'Arbeit',quiet:true,from:'20:00',to:'07:00'},{name:'Freunde',quiet:false,from:'22:00',to:'07:00'}];
+const IC={
+search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+back:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+send:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg>',
+clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+dots:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg>',
+x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>',
+key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>',
+redo:'<svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg>',
+folder:'<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+fwd:'<svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>',
+reply:'<svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h12a6 6 0 0 1 6 6"/></svg>',
+adduser:'<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c1-4 4-6 8-6s7 2 8 6M19 8v6M16 11h6"/></svg>',
+group:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5M16 14c3 0 5 1.5 6 4"/></svg>',
+join:'<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/></svg>'
+};
+const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H18l-9 7v-7H8a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z" fill="#C25E1F"/><circle cx="13" cy="17" r="2.6" fill="#fff"/><circle cx="20" cy="17" r="2.6" fill="#fff"/><circle cx="27" cy="17" r="2.6" fill="#fff"/></svg>';
+const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true" style="width:22px;height:22px;background:#fff;border-radius:11px;padding:2px;stroke:none"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+IC.phone='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+IC.out='<svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M12 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7"/></svg>';
+
+let auth=null,db=null,FBERR='';
+try{firebase.initializeApp(FB);auth=firebase.auth();db=firebase.database();}catch(e){FBERR=String(e&&e.message||e);}
+
+let ME=null,SET={folders:DEF_FOLDERS,later:{},hidden:{},cleared:{},phone:''},UC={},CH={},MS={},USERS={},PEND={},STARTED={};
+const listening={};
+let screen='login',curId=null,folder='Alle',query='',modalOpen=false,afterClose=null,rec=null,pendingPhoto=null,connOk=false,dataStarted=false;
+const drafts={},replyTo={};
+let TR={};try{TR=JSON.parse(localStorage.getItem('plapp3_tr')||'{}');}catch(e){TR={};}
+function saveTR(){try{localStorage.setItem('plapp3_tr',JSON.stringify(TR));}catch(e){TR={};}}
+
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+function fmtD(t){const d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();}
+function fmtHM(t){const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());}
+function dayLabel(t){const d=fmtD(t);if(d===fmtD(Date.now()))return 'Heute';if(d===fmtD(Date.now()-864e5))return 'Gestern';return d;}
+function listTime(t){if(!t)return '';return fmtD(t)===fmtD(Date.now())?fmtHM(t):dayLabel(t);}
+function isoDate(t){const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function ini(n){return (String(n||'?').trim()[0]||'?').toUpperCase();}
+function colorOf(n){let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length];}
+function decodeEntities(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value;}
+function uid8(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+let toastT=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3500);}
+function normPhone(s){let d=String(s||'').trim().replace(/[^\d+]/g,'');if(!d)return '';if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='41'+d.slice(1);d=d.replace(/\D/g,'');return d.length>=8&&d.length<=15?d:'';}
+function showPhone(k){if(!k)return '';const s='+'+k;if(k.startsWith('41')&&k.length===11)return '+41 '+k.slice(2,4)+' '+k.slice(4,7)+' '+k.slice(7,9)+' '+k.slice(9);if(k.startsWith('34')&&k.length===11)return '+34 '+k.slice(2,5)+' '+k.slice(5,8)+' '+k.slice(8);return s;}
+
+/* ---------- Personen und Chats ---------- */
+function loadUser(u){if(!u||USERS[u]!==undefined)return;USERS[u]=null;db.ref('users/'+u).on('value',s=>{USERS[u]=s.val()||{name:'Unbekannt',lang:'de'};refreshAll();},()=>{USERS[u]={name:'Unbekannt',lang:'de'};});}
+function userName(u){if(ME&&u===ME.uid)return ME.name;return (USERS[u]&&USERS[u].name)||'…';}
+function userLang(u){if(ME&&u===ME.uid)return ME.lang;return (USERS[u]&&USERS[u].lang)||'de';}
+function members(cid){return Object.keys((CH[cid]&&CH[cid].members)||{});}
+function others(cid){return members(cid).filter(u=>u!==ME.uid);}
+function isGroup(cid){return !!(CH[cid]&&CH[cid].info&&CH[cid].info.group);}
+function chatName(cid){const uc=UC[cid]||{};if(uc.alias)return uc.alias;const c=CH[cid];if(!c||!c.info)return 'Lädt …';if(c.info.group)return c.info.name||'Gruppe';const o=others(cid)[0];return o?userName(o):'Nur ich';}
+function msgsOf(cid){const a=MS[cid]||[];const h=(SET.hidden&&SET.hidden[cid])||{};const cl=(SET.cleared&&SET.cleared[cid])||0;return a.filter(m=>!h[m.id]&&m.t>cl);}
+function lastRead(cid){return (CH[cid]&&CH[cid].read&&CH[cid].read[ME.uid])||0;}
+function unread(cid){const lr=lastRead(cid);return msgsOf(cid).filter(m=>m.user!==ME.uid&&!m.sys&&m.t>lr).length;}
+function lastT(cid){const a=msgsOf(cid);return a.length?a[a.length-1].t:((UC[cid]&&UC[cid].added)||0);}
+function autoTrOn(cid){const uc=UC[cid]||{};return uc.autoTr!==false;}
+function folderOf(cid){return (UC[cid]&&UC[cid].folder)||'';}
+function chatIds(){return Object.keys(UC).filter(cid=>CH[cid]&&CH[cid].info);}
+function targetLang(cid){for(const u of others(cid)){const l=userLang(u);if(l!==ME.lang)return l;}return ME.lang;}
+function trKey(m){return m.id+'|'+ME.lang+'|'+(m.edited?String(m.text).length:0);}
+function trOf(m){return TR[trKey(m)];}
+function trShown(cid,m){if(m.user===ME.uid||m.sys||!m.text||m.deleted)return false;const k=trKey(m);if(!TR[k])return false;if(m._hideTr)return false;return autoTrOn(cid)||m._showTr;}
+
+/* ---------- Daten laden ---------- */
+let rq=false;
+function refreshAll(){if(rq)return;rq=true;setTimeout(()=>{rq=false;doRefresh();},30);}
+function doRefresh(){
+  if(!ME)return;
+  if(screen==='list'){const lb=$('#listBody');if(lb)lb.innerHTML=listBody();}
+  else if(screen==='chat'){if(!CH[curId]&&!UC[curId]){history.back();return;}refreshMsgs();updChatHead();markRead();}
+  else if(screen==='later'||screen==='me'){const a=document.activeElement;if(!a||!['INPUT','TEXTAREA','SELECT'].includes(a.tagName))render();}
+  renderNav();
+}
+function startData(){
+  if(dataStarted)return;dataStarted=true;
+  db.ref('.info/connected').on('value',s=>{connOk=!!s.val();document.querySelectorAll('.conn').forEach(el=>{el.textContent=connOk?'online':'offline';el.className='conn'+(connOk?' online':'');});});
+  db.ref('settings/'+ME.uid).on('value',s=>{const v=s.val()||{};SET={folders:Array.isArray(v.folders)?v.folders:DEF_FOLDERS,later:v.later||{},hidden:v.hidden||{},cleared:v.cleared||{},phone:v.phone||''};refreshAll();},e=>toast('Einstellungen nicht lesbar: '+e.message));
+  db.ref('userChats/'+ME.uid).on('value',s=>{UC=s.val()||{};for(const cid in UC)listenChat(cid);for(const cid in listening)if(!UC[cid])unlistenChat(cid);refreshAll();},e=>toast('Chats nicht lesbar: '+e.message));
+}
+function listenChat(cid){
+  if(listening[cid])return;
+  STARTED[cid]=Date.now();MS[cid]=MS[cid]||[];
+  const r=db.ref('chats/'+cid),q=db.ref('messages/'+cid).limitToLast(300);
+  const onC=s=>{CH[cid]=s.val()||null;members(cid).forEach(loadUser);refreshAll();};
+  r.on('value',onC,()=>{CH[cid]=null;refreshAll();});
+  const put=s=>{const v=s.val()||{};const m=Object.assign({},v,{id:s.key});const a=MS[cid];const i=a.findIndex(x=>x.id===m.id);
+    if(i>=0){m._showTr=a[i]._showTr;m._hideTr=a[i]._hideTr;a[i]=m;}else{a.push(m);a.sort((x,y)=>x.t-y.t);if(m.user!==ME.uid&&!m.sys&&m.t>STARTED[cid]-5000)alertNew(cid,m);}
+    loadUser(m.user);autoTr(cid,m);refreshAll();};
+  q.on('child_added',put,()=>{});q.on('child_changed',put,()=>{});
+  q.on('child_removed',s=>{MS[cid]=(MS[cid]||[]).filter(x=>x.id!==s.key);refreshAll();},()=>{});
+  listening[cid]={off:()=>{r.off('value',onC);q.off();}};
+}
+function unlistenChat(cid){if(listening[cid])listening[cid].off();delete listening[cid];delete CH[cid];delete MS[cid];}
+function markRead(){
+  if(screen!=='chat'||document.hidden||!curId||!CH[curId])return;
+  const t=lastT(curId);if(t>lastRead(curId))db.ref('chats/'+curId+'/read/'+ME.uid).set(t).catch(()=>{});
+}
+
+/* ---------- Hinweise, Ruhezeiten ---------- */
+function inQuiet(cid){const f=(SET.folders||[]).find(x=>x.name===folderOf(cid));if(!f||!f.quiet)return false;const n=fmtHM(Date.now());return f.from<=f.to?(n>=f.from&&n<f.to):(n>=f.from||n<f.to);}
+function alertNew(cid,m){
+  if(inQuiet(cid))return;
+  if(screen==='chat'&&curId===cid&&!document.hidden)return;
+  try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}
+  if(!document.hidden)toast(chatName(cid)+': '+(m.text||'Foto').slice(0,70));
+}
+
+/* ---------- Übersetzung ---------- */
+async function translate(text,from,to){
+  if(!text||from===to)return null;
+  const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+from+'|'+to);
+  const j=await r.json();
+  if(+j.responseStatus===200&&j.responseData&&j.responseData.translatedText)return decodeEntities(j.responseData.translatedText);
+  throw new Error(j.responseDetails||'Übersetzung nicht möglich');
+}
+const trBusy={};
+async function autoTr(cid,m,force){
+  if(m.user===ME.uid||m.sys||!m.text||m.deleted)return;
+  if(!force&&!autoTrOn(cid))return;
+  const from=userLang(m.user);if(from===ME.lang)return;
+  const k=trKey(m);if(TR[k]||trBusy[k])return;trBusy[k]=1;
+  try{TR[k]=await translate(m.text,from,ME.lang);saveTR();refreshAll();}catch(e){if(force)toast('Übersetzung nicht möglich (Internet oder Tageslimit)');}
+  delete trBusy[k];
+}
+
+/* ---------- Senden ---------- */
+function cleanFields(f){const o={};for(const k in f){const v=f[k];if(v===undefined||v===null||v===''||v===false)continue;o[k]=v;}return o;}
+function sendMsg(cid,fields){
+  const r=db.ref('messages/'+cid).push();const t=Date.now();
+  const m=Object.assign({user:ME.uid,name:ME.name,t:t},cleanFields(fields));
+  PEND[r.key]=1;
+  r.set(m).then(()=>{delete PEND[r.key];refreshAll();}).catch(e=>{delete PEND[r.key];toast('Senden fehlgeschlagen: '+e.message);refreshAll();});
+  if(!fields.sys){
+    if(!isGroup(cid)){const o=others(cid)[0];if(o)db.ref('userChats/'+o+'/'+cid+'/added').set(t).catch(()=>{});}
+    db.ref('userChats/'+ME.uid+'/'+cid+'/added').set(t).catch(()=>{});
+  }
+  if(screen==='chat'&&curId===cid)setTimeout(()=>refreshMsgs(true),40);
+}
+function setSetting(path,val){return db.ref('settings/'+ME.uid+'/'+path).set(val===undefined?null:val).catch(e=>toast('Speichern fehlgeschlagen: '+e.message));}
+
+/* ---------- Chats anlegen ---------- */
+async function startDirect(u){
+  const cid='d_'+[ME.uid,u].sort().join('_');
+  if(UC[cid]&&CH[cid]){closeSheet(()=>go('chat',cid));return;}
+  let exists=false;
+  try{const s=await db.ref('chats/'+cid+'/members/'+ME.uid).once('value');exists=s.exists();}catch(e){exists=false;}
+  const t=Date.now(),up={};
+  if(!exists){up['chats/'+cid+'/info']={group:false,created:t,by:ME.uid};up['chats/'+cid+'/members/'+ME.uid]=true;up['chats/'+cid+'/members/'+u]=true;up['userChats/'+u+'/'+cid+'/added']=t;}
+  up['userChats/'+ME.uid+'/'+cid+'/added']=t;
+  try{await db.ref().update(up);UC[cid]=UC[cid]||{added:t};listenChat(cid);closeSheet(()=>go('chat',cid));}
+  catch(e){toast('Chat konnte nicht erstellt werden: '+e.message);}
+}
+async function createGroup(name,uids){
+  const cid='g'+db.ref('chats').push().key.replace(/[^A-Za-z0-9_-]/g,'');const t=Date.now(),up={};
+  up['chats/'+cid+'/info']={group:true,name:name,created:t,by:ME.uid};
+  [ME.uid].concat(uids).forEach(u=>{up['chats/'+cid+'/members/'+u]=true;up['userChats/'+u+'/'+cid+'/added']=t;});
+  try{await db.ref().update(up);UC[cid]=UC[cid]||{added:t};CH[cid]=CH[cid]||{info:{group:true,name:name},members:Object.fromEntries([ME.uid].concat(uids).map(u=>[u,true]))};listenChat(cid);sendMsg(cid,{sys:true,text:ME.name+' hat die Gruppe «'+name+'» erstellt'});closeSheet(()=>go('chat',cid));}
+  catch(e){toast('Gruppe konnte nicht erstellt werden: '+e.message);}
+}
+async function addMember(cid,u){
+  if(members(cid).includes(u)){toast('Diese Person ist schon dabei');return;}
+  const up={};up['chats/'+cid+'/members/'+u]=true;up['userChats/'+u+'/'+cid+'/added']=Date.now();
+  try{await db.ref().update(up);sendMsg(cid,{sys:true,text:ME.name+' hat '+userName(u)+' hinzugefügt'});closeSheet();toast(userName(u)+' hinzugefügt');}
+  catch(e){toast('Hinzufügen fehlgeschlagen: '+e.message);}
+}
+async function leaveGroup(cid){
+  sendMsg(cid,{sys:true,text:ME.name+' hat die Gruppe verlassen'});
+  const up={};up['chats/'+cid+'/members/'+ME.uid]=null;up['userChats/'+ME.uid+'/'+cid]=null;
+  try{await db.ref().update(up);}catch(e){toast('Verlassen fehlgeschlagen: '+e.message);}
+}
+function contacts(){const s={};for(const cid of chatIds())if(!isGroup(cid))others(cid).forEach(u=>s[u]=1);return Object.keys(s).sort((a,b)=>userName(a).localeCompare(userName(b),'de'));}
+
+/* ---------- Navigation ---------- */
+function go(s,c){screen=s;curId=c||null;history.pushState({s:s,c:c||null},'');render();}
+function sheet(html,cls){const el=$('#sheet');el.innerHTML='<div class="ov" data-act="close"></div><div class="sh '+(cls||'')+'">'+html+'</div>';el.hidden=false;if(!modalOpen){modalOpen=true;history.pushState({m:1},'');}}
+function closeSheet(then){if(modalOpen){afterClose=then||null;history.back();}else if(then)then();}
+window.addEventListener('popstate',e=>{
+  if(modalOpen){modalOpen=false;const el=$('#sheet');el.hidden=true;el.innerHTML='';const f=afterClose;afterClose=null;if(f)f();return;}
+  if(rec){try{rec.stop();}catch(x){}}
+  if(!ME){render();return;}
+  const st=e.state||{};screen=st.s||'list';curId=st.c||null;render();
+});
+
+/* ---------- Darstellung ---------- */
+function render(){
+  const app=$('#app');
+  if(!ME){app.innerHTML=screen==='setup'?viewSetup():viewLogin();renderNav();return;}
+  if(screen==='setup'){app.innerHTML=viewSetup();renderNav();return;}
+  if(screen==='chat'&&!UC[curId])screen='list';
+  if(screen==='list')app.innerHTML=viewList();
+  else if(screen==='chat'){app.innerHTML=viewChat(curId);const b=$('#msgs');if(b)b.scrollTop=b.scrollHeight;markRead();}
+  else if(screen==='later')app.innerHTML=viewLater();
+  else if(screen==='me')app.innerHTML=viewMe();
+  renderNav();
+}
+function renderNav(){
+  const n=$('#nav'),f=$('#foot');
+  if(!ME||screen==='chat'||screen==='setup'){n.hidden=true;f.hidden=screen==='chat';return;}
+  n.hidden=false;f.hidden=false;
+  const un=chatIds().reduce((a,c)=>a+unread(c),0),due=Object.values(SET.later||{}).filter(l=>l&&l.done).length;
+  n.innerHTML=[['list','Chats',IC.chat,un],['later','Später',IC.clock,due],['me','Ich',IC.user,0]].map(t=>'<button data-act="tab" data-s="'+t[0]+'" class="'+(screen===t[0]?'on':'')+'">'+t[2]+'<span>'+t[1]+'</span>'+(t[3]?'<span class="badge">'+t[3]+'</span>':'')+'</button>').join('');
+}
+function viewLogin(){
+  const local=location.protocol!=='https:'&&location.hostname!=='localhost';
+  return '<div class="setup"><div class="logo">'+LOGO+'<span>Plapp</span></div>'+
+  '<p style="margin:0;font-size:17px;line-height:1.5;color:#2C3946">Dein Messenger mit Übersetzung, Später-Senden und Ruhezeiten.</p>'+
+  (FBERR?'<p class="hint" style="color:#B42318;font-weight:700">Verbindung zu Firebase fehlt: '+esc(FBERR)+'</p>':'')+
+  (local?'<div class="card"><p><b>Wichtig:</b> Die Anmeldung geht nur, wenn Plapp über seine Internet-Adresse geöffnet wird:</p><p style="word-break:break-all"><b>'+esc(APP.url)+'</b></p><button class="btn sec sm" data-act="copyurl">'+IC.copy+'Adresse kopieren</button></div>':'')+
+  '<button class="btn" data-act="login" style="height:54px;font-size:16px">'+GLOGO+'Mit Google anmelden</button>'+
+  '<p class="hint" style="margin:0;font-size:13px;color:#4A5866">Kein Passwort nötig, wenn du auf dem Handy schon bei Google angemeldet bist.</p>'+
+  '</div>';
+}
+function viewSetup(){
+  return '<div class="setup"><div class="logo">'+LOGO+'<span>Plapp</span></div>'+
+  '<p style="margin:0;font-size:16px;line-height:1.5;color:#2C3946">Fast fertig – nur einmal kurz einrichten.</p>'+
+  '<label class="f">Dein Name (sehen deine Kontakte)<input id="suName" value="'+esc(ME?ME.name:'')+'" autocomplete="name"></label>'+
+  '<label class="f">Deine Handynummer<input id="suPhone" type="tel" inputmode="tel" value="'+esc(ME&&ME.phone?showPhone(ME.phone):'')+'" placeholder="z. B. 079 123 45 67 oder +34 600 …"></label>'+
+  '<p class="hint" style="margin:0;font-size:13px;color:#4A5866">Damit dich andere in Plapp finden. Schweizer Nummern ohne Vorwahl werden mit +41 ergänzt. Die Nummer ist nicht öffentlich – nur wer sie schon kennt, findet dich.</p>'+
+  '<label class="f">Meine Sprache<select id="suLang">'+langOpts(ME?ME.lang:'de')+'</select></label>'+
+  '<button class="btn" data-act="setup">Los geht’s</button><button class="btn sec sm" data-act="logout">Abmelden</button></div>';
+}
+function langOpts(sel){return Object.keys(LANGS).map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+LANGS[k]+'</option>').join('');}
+function folderOpts(sel){return '<option value="">Kein Ordner</option>'+(SET.folders||[]).map(f=>'<option'+(f.name===sel?' selected':'')+'>'+esc(f.name)+'</option>').join('');}
+function viewList(){
+  const pills=['Alle','Ungelesen'].concat((SET.folders||[]).map(f=>f.name)).map(f=>'<button class="pill'+(f===folder?' on':'')+'" data-act="folder" data-f="'+esc(f)+'">'+esc(f)+'</button>').join('');
+  return '<header class="top"><div class="row"><div class="logo">'+LOGO+'<span>Plapp</span></div><span class="conn'+(connOk?' online':'')+'">'+(connOk?'online':'offline')+'</span></div>'+
+  '<label class="search">'+IC.search+'<input id="q" placeholder="In allen Chats suchen" value="'+esc(query)+'" aria-label="Suchen"></label>'+
+  '<div class="pills">'+pills+'</div></header>'+
+  '<div class="body list" id="listBody">'+listBody()+'</div>'+
+  '<button class="fab" data-act="fab" aria-label="Neuer Chat">'+IC.plus+'</button>';
+}
+function filtered(){
+  const q=query.trim().toLowerCase();
+  return chatIds().filter(cid=>{
+    if(folder==='Ungelesen'&&!unread(cid))return false;
+    if(folder!=='Alle'&&folder!=='Ungelesen'&&folderOf(cid)!==folder)return false;
+    if(!q)return true;
+    return (chatName(cid)+' '+msgsOf(cid).map(m=>(m.text||'')+' '+(trOf(m)||'')).join(' ')).toLowerCase().includes(q);
+  }).sort((a,b)=>lastT(b)-lastT(a));
+}
+function preview(cid){
+  const a=msgsOf(cid),m=a[a.length-1];
+  if(!m)return 'Noch keine Nachrichten';
+  if(m.sys)return m.text;if(m.deleted)return 'Nachricht gelöscht';
+  const who=m.user===ME.uid?'Du: ':(isGroup(cid)?userName(m.user)+': ':'');
+  const t=trShown(cid,m)?trOf(m):m.text;
+  return who+(m.img?'[Foto] ':'')+(t||'');
+}
+function listBody(){
+  const l=filtered();
+  if(!l.length)return '<div class="empty">'+(chatIds().length?'Keine Chats gefunden.':'Noch keine Chats.<br>Tippe unten rechts auf <b>+</b> und such eine Person über ihre <b>Telefonnummer</b>.')+'</div>';
+  return l.map(cid=>{const n=chatName(cid),u=unread(cid);const tag=[isGroup(cid)?'Gruppe':'',folderOf(cid),inQuiet(cid)?'stumm':''].filter(Boolean).join(' · ');
+    return '<button class="item" data-act="open" data-id="'+cid+'"><div class="av" style="background:'+colorOf(n)+'">'+esc(ini(n))+'</div><div class="it"><div class="r"><b>'+esc(n)+'</b><small>'+listTime(lastT(cid))+'</small></div><div class="r"><span class="pv">'+esc(preview(cid))+'</span>'+(u?'<span class="badge">'+u+'</span>':'')+'</div>'+(tag?'<span class="tag">'+esc(tag)+'</span>':'')+'</div></button>';}).join('');
+}
+function chatSub(cid){
+  if(isGroup(cid)){const n=members(cid).length;return n+' Mitglieder';}
+  const o=others(cid)[0];if(!o)return '';const l=userLang(o);
+  return (l!==ME.lang?LANGS[l]+(autoTrOn(cid)?' › '+LANGS[ME.lang]:''):'')||'Chat';
+}
+function updChatHead(){const n=chatName(curId);const b=$('#chName');if(b)b.textContent=n;const s=$('#chSub');if(s)s.textContent=chatSub(curId);const av=$('#chAv');if(av){av.textContent=ini(n);av.style.background=colorOf(n);}const t=$('#trBtn');if(t){const tl=targetLang(curId);t.hidden=tl===ME.lang;t.innerHTML=IC.globe+'Auf '+LANGS[tl];}}
+function viewChat(cid){
+  const n=chatName(cid),tl=targetLang(cid);
+  return '<header class="top chat"><button class="ib" data-act="back" aria-label="Zurück">'+IC.back+'</button>'+
+  '<div class="av" id="chAv" style="background:'+colorOf(n)+'">'+esc(ini(n))+'</div>'+
+  '<div class="ct"><b id="chName">'+esc(n)+'</b><small id="chSub">'+esc(chatSub(cid))+'</small></div>'+
+  '<button class="ib" data-act="chatmenu" aria-label="Chat-Menü">'+IC.dots+'</button></header>'+
+  '<div class="body msgs" id="msgs">'+msgsHtml(cid)+'</div>'+
+  '<div class="tools"><button data-act="plan">'+IC.clock+'Später senden</button>'+
+  '<button data-act="trdraft" id="trBtn"'+(tl===ME.lang?' hidden':'')+'>'+IC.globe+'Auf '+LANGS[tl]+'</button>'+
+  '<button data-act="dict" id="dictBtn">'+IC.mic+'Diktieren</button></div>'+
+  '<div id="replyWrap">'+replyBar(cid)+'</div>'+
+  '<div class="comp"><button class="ib soft" data-act="attach" aria-label="Foto senden">'+IC.cam+'</button>'+
+  '<textarea id="draft" rows="1" placeholder="Nachricht" aria-label="Nachricht">'+esc(drafts[cid]||'')+'</textarea>'+
+  '<button class="ib sendb" data-act="send" aria-label="Senden">'+IC.send+'</button></div>';
+}
+function replyBar(cid){const r=replyTo[cid];if(!r)return '';return '<div id="replyBar"><div class="rb"><b>Antwort an '+esc(r.user===ME.uid?'dich':r.name)+':</b> '+esc(r.text)+'</div><button class="ib" data-act="noreply" aria-label="Antwort abbrechen">'+IC.x+'</button></div>';}
+function ticks(cid,m){
+  if(PEND[m.id])return ' · …';
+  const rd=(CH[cid]&&CH[cid].read)||{};const os=others(cid);
+  if(os.length&&os.every(u=>(rd[u]||0)>=m.t))return ' <span class="seen">✓✓</span>';
+  return ' ✓';
+}
+function msgsHtml(cid){
+  let h='<div class="lockline">Gespeichert in deiner Plapp-Datenbank · nur Chat-Mitglieder können mitlesen</div>',lastDay='';
+  for(const m of msgsOf(cid)){
+    const d=dayLabel(m.t);if(d!==lastDay){h+='<div class="day">'+d+'</div>';lastDay=d;}
+    if(m.sys){h+='<div class="sys">'+esc(m.text)+'</div>';continue;}
+    const mine=m.user===ME.uid;let inner='';
+    if(isGroup(cid)&&!mine)inner+='<div class="nm">'+esc(userName(m.user))+'</div>';
+    if(m.fwd&&!m.deleted)inner+='<div class="fw">Weitergeleitet</div>';
+    if(m.rp&&!m.deleted)inner+='<div class="q"><b>'+esc(m.rp.user===ME.uid?'Du':m.rp.name)+'</b>'+esc(m.rp.text)+'</div>';
+    if(m.deleted)inner+='<div class="del">Nachricht gelöscht</div>';
+    else{
+      if(m.img&&String(m.img).startsWith('data:image/'))inner+='<img src="'+m.img+'" alt="Foto" data-act="photo" data-id="'+m.id+'">';
+      if(m.text){const st=trShown(cid,m);inner+='<div class="tx">'+esc(st?trOf(m):m.text)+'</div>';if(st)inner+='<div class="orig">Original: '+esc(m.text)+'</div>';}
+    }
+    inner+='<div class="meta">'+(m.edited&&!m.deleted?'bearbeitet · ':'')+fmtHM(m.t)+(mine?ticks(cid,m):'')+'</div>';
+    h+='<div class="m'+(mine?' me':'')+'"><div class="bub" data-act="msg" data-id="'+m.id+'">'+inner+'</div></div>';
+  }
+  return h;
+}
+function refreshMsgs(scroll){const b=$('#msgs');if(!b)return;const atB=b.scrollHeight-b.scrollTop-b.clientHeight<90;b.innerHTML=msgsHtml(curId);if(scroll||atB)b.scrollTop=b.scrollHeight;}
+function laterList(){return Object.keys(SET.later||{}).map(k=>Object.assign({id:k},SET.later[k])).filter(l=>l&&l.at).sort((a,b)=>a.at-b.at);}
+function viewLater(){
+  const items=laterList().map(l=>{
+    const kind=l.type==='send'?'GEPLANT':(l.done?'ERINNERUNG – FÄLLIG':'ERINNERUNG');
+    return '<div class="card"><div class="lrow"><div class="tx"><span class="kind'+(l.done?' due':'')+'">'+kind+'</span><b style="font-size:15px">'+esc(UC[l.cid]?chatName(l.cid):'(Chat gelöscht)')+'</b><span style="font-size:14px;color:#2C3946;white-space:pre-wrap">'+esc(l.text)+'</span><span style="font-size:12px;color:#1D5C8C;font-weight:700">'+(l.type==='send'?'Senden am ':'Am ')+fmtD(l.at)+' um '+fmtHM(l.at)+'</span></div>'+
+    '<button class="mini b" data-act="lateredit" data-id="'+l.id+'" aria-label="Bearbeiten">'+IC.edit+'</button><button class="mini" data-act="laterdel" data-id="'+l.id+'" aria-label="Löschen">'+IC.x+'</button></div>'+
+    (l.done&&UC[l.cid]?'<button class="btn sec sm" data-act="open" data-id="'+l.cid+'">Zum Chat</button>':'')+'</div>';
+  }).join('');
+  return '<header class="top"><div class="row"><div class="logo" style="font-size:22px">'+IC.clock+'<span>Später</span></div></div><span style="font-size:13px;opacity:.9">Geplante Nachrichten und Erinnerungen – auf all deinen Geräten</span></header>'+
+  '<div class="body"><div class="pad">'+(items||'<div class="empty">Nichts geplant.<br>Im Chat: «Später senden» oder Nachricht antippen › «Erinnern».</div>')+
+  '<p style="font-size:12px;color:#5B6875;margin:4px 2px;line-height:1.45">Hinweis: Geplantes wird gesendet, sobald Plapp auf einem deiner Geräte offen ist – zur Zeit oder beim nächsten Öffnen.</p></div></div>';
+}
+function viewMe(){
+  const folders=(SET.folders||[]).map((f,i)=>'<div class="lrow"><div class="tx"><b style="font-size:15px">'+esc(f.name)+'</b><span style="font-size:13px;color:#4A5866">'+(f.quiet?'Ruhezeit '+f.from+'–'+f.to+' (stumm)':'Keine Ruhezeit')+'</span></div><button class="mini b" data-act="folderedit" data-i="'+i+'" aria-label="Ordner bearbeiten">'+IC.edit+'</button><button class="mini" data-act="folderdel" data-i="'+i+'" aria-label="Ordner löschen">'+IC.x+'</button></div>').join('');
+  const nMsg=chatIds().reduce((a,c)=>a+msgsOf(c).length,0);
+  return '<header class="top"><div class="row"><div style="display:flex;gap:12px;align-items:center"><div class="av" style="background:#C25E1F;width:56px;height:56px;border-radius:28px;font-size:22px">'+esc(ini(ME.name))+'</div><div style="display:flex;flex-direction:column"><b style="font-size:18px">'+esc(ME.name)+'</b><span style="font-size:13px;opacity:.9">'+esc(showPhone(ME.phone))+'</span></div></div></div></header>'+
+  '<div class="body"><div class="pad">'+
+  '<div class="card"><h3>Profil</h3><label class="f">Name<input id="pName" value="'+esc(ME.name)+'"></label><label class="f">Handynummer<input id="pPhone" type="tel" inputmode="tel" value="'+esc(showPhone(ME.phone))+'"></label><label class="f">Meine Sprache<select id="pLang">'+langOpts(ME.lang)+'</select></label><button class="btn" data-act="profile">Profil speichern</button><p>Angemeldet mit Google: '+esc(ME.email||'')+'</p></div>'+
+  '<div class="card"><h3>Ordner und Ruhezeiten</h3>'+(folders||'<p>Keine Ordner.</p>')+'<div class="two"><button class="btn sec sm" data-act="folderadd">'+IC.plus+'Ordner</button><button class="btn sec sm" data-act="folderreset">Original</button></div></div>'+
+  '<div class="card"><h3>Status</h3><p>Verbindung: <b class="conn" style="background:none;padding:0;color:inherit">'+(connOk?'online':'offline')+'</b><br>Chats: '+chatIds().length+' · Nachrichten: '+nMsg+' · Geplant: '+laterList().length+'</p></div>'+
+  '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
+  '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
+  '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Hinweise auf neue Nachrichten kommen, solange Plapp offen ist.<br>• Übersetzung über den Gratis-Dienst MyMemory (Tageslimit).</p></div>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v3 · Stand 15.12.2026</button>'+
+  '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
+}
+
+/* ---------- Bögen ---------- */
+function sheetNew(){sheet('<h2>Neu</h2><button class="opt" data-act="findchat">'+IC.phone+'Person über Telefonnummer suchen</button><button class="opt" data-act="newgroup">'+IC.group+'Gruppe erstellen</button><button class="opt" data-act="invitelink">'+IC.share+'Plapp weiterempfehlen</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetFind(mode,cid){
+  const title={chat:'Person suchen',add:'Person hinzufügen',group:'Person für die Gruppe'}[mode];
+  sheet('<h2>'+title+'</h2><label class="f">Telefonnummer<input id="fPhone" type="tel" inputmode="tel" placeholder="z. B. 079 123 45 67 oder +34 600 …"></label><p class="hint">Schweizer Nummern ohne Vorwahl werden mit +41 ergänzt. Für andere Länder mit + und Landesvorwahl.</p><button class="btn" data-act="dofind" data-mode="'+mode+'" data-cid="'+(cid||'')+'">'+IC.search+'Suchen</button><div id="fRes"></div>'+
+  (mode!=='group'&&contacts().length?'<p class="hint" style="margin-top:6px">Oder aus deinen Kontakten:</p>'+contacts().filter(u=>!(cid&&members(cid).includes(u))).map(u=>'<button class="opt" data-act="'+(mode==='add'?'doadd':'dostart')+'" data-u="'+u+'" data-cid="'+(cid||'')+'"><span class="av" style="width:36px;height:36px;font-size:15px;background:'+colorOf(userName(u))+'">'+esc(ini(userName(u)))+'</span>'+esc(userName(u))+'</button>').join(''):'')+
+  '<button class="btn sec" data-act="close">Abbrechen</button>');
+  setTimeout(()=>{const i=$('#fPhone');if(i)i.focus();},150);
+}
+let grpSel=[];
+function sheetGroup(pre){
+  if(pre)grpSel=pre.slice();
+  const cs=contacts();
+  sheet('<h2>Gruppe erstellen</h2><label class="f">Name der Gruppe<input id="gName" placeholder="z. B. Familie Coruña" value="'+esc(($('#gName')||{}).value||'')+'"></label>'+
+  '<p class="hint">Mitglieder antippen:</p>'+(cs.length?cs.map(u=>'<label class="chk" style="border-bottom:1px solid #E1E6EB"><input type="checkbox" class="gsel" value="'+u+'"'+(grpSel.includes(u)?' checked':'')+'><span class="av" style="width:36px;height:36px;font-size:15px;background:'+colorOf(userName(u))+'">'+esc(ini(userName(u)))+'</span>'+esc(userName(u))+'</label>').join(''):'<p class="hint">Noch keine Kontakte. Füge Personen über ihre Nummer hinzu:</p>')+
+  grpSel.filter(u=>!cs.includes(u)).map(u=>'<label class="chk" style="border-bottom:1px solid #E1E6EB"><input type="checkbox" class="gsel" value="'+u+'" checked><span class="av" style="width:36px;height:36px;font-size:15px;background:'+colorOf(userName(u))+'">'+esc(ini(userName(u)))+'</span>'+esc(userName(u))+'</label>').join('')+
+  '<p class="hint" style="margin:4px 0 0">Weitere Person über Telefonnummer:</p><div style="display:flex;gap:8px"><input id="gPhone" type="tel" inputmode="tel" placeholder="z. B. 079 123 45 67" style="flex:1;min-width:0;height:46px;border:1px solid #C9D3DC;border-radius:10px;padding:0 12px;font-size:16px"><button class="btn sec sm" data-act="gaddphone" aria-label="Person hinzufügen" style="flex-shrink:0;width:52px;padding:0">'+IC.plus+'</button></div>'+
+  '<button class="btn" data-act="docreategroup">'+IC.group+'Gruppe erstellen</button><button class="btn sec" data-act="close">Abbrechen</button>');
+}
+function sheetChatMenu(cid){
+  let h='<h2>'+esc(chatName(cid))+'</h2>';
+  h+='<button class="opt" data-act="members">'+IC.group+(isGroup(cid)?'Mitglieder ('+members(cid).length+')':'Kontakt-Info')+'</button>';
+  h+='<button class="opt" data-act="addperson">'+IC.adduser+(isGroup(cid)?'Person hinzufügen':'Gruppe mit dieser Person erstellen')+'</button>';
+  if(targetLang(cid)!==ME.lang||others(cid).some(u=>userLang(u)!==ME.lang))h+='<button class="opt" data-act="togtr">'+IC.globe+'Automatisch übersetzen: <b style="margin-left:4px">'+(autoTrOn(cid)?'AN':'AUS')+'</b></button>';
+  h+='<button class="opt" data-act="editchat">'+IC.edit+(isGroup(cid)?'Gruppenname und Ordner':'Anzeigename und Ordner')+'</button>';
+  h+='<button class="opt red" data-act="clearchat">'+IC.trash+'Chat leeren (nur bei mir)</button>';
+  h+=isGroup(cid)?'<button class="opt red" data-act="leavegroup">'+IC.out+'Gruppe verlassen</button>':'<button class="opt red" data-act="delchat">'+IC.trash+'Chat löschen (nur bei mir)</button>';
+  h+='<button class="btn sec" data-act="close">Schliessen</button>';sheet(h);
+}
+function sheetMembers(cid){
+  let h='<h2>'+(isGroup(cid)?'Mitglieder – ':'')+esc(chatName(cid))+'</h2>';
+  h+=members(cid).map(u=>'<div class="mem"><div class="av" style="background:'+colorOf(userName(u))+'">'+esc(ini(userName(u)))+'</div><div><b>'+esc(u===ME.uid?'Du':userName(u))+'</b><br><small style="color:#4A5866">Sprache: '+esc(LANGS[userLang(u)]||userLang(u))+'</small></div></div>').join('');
+  if(isGroup(cid))h+='<button class="btn" data-act="addperson">'+IC.adduser+'Person hinzufügen</button>';
+  h+='<button class="btn sec" data-act="close">Schliessen</button>';sheet(h);
+}
+function sheetEditChat(cid){
+  const g=isGroup(cid);
+  sheet('<h2>'+(g?'Gruppe bearbeiten':'Chat bearbeiten')+'</h2><label class="f">'+(g?'Gruppenname (für alle)':'Anzeigename (nur bei dir)')+'<input id="eName" value="'+esc(g?(CH[cid].info.name||''):((UC[cid]||{}).alias||''))+'" placeholder="'+esc(g?'':chatName(cid))+'"></label><label class="f">Ordner (nur bei dir)<select id="eFolder">'+folderOpts(folderOf(cid))+'</select></label><button class="btn" data-act="doeditchat">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');
+}
+function sheetMsg(cid,m){
+  const mine=m.user===ME.uid;let h='<h2>Nachricht</h2>';
+  if(!m.deleted)h+='<button class="opt" data-act="mreply">'+IC.reply+'Antworten</button><button class="opt" data-act="mfwd">'+IC.fwd+'Weiterleiten (an Plapp-Chats)</button><button class="opt" data-act="mshare">'+IC.share+'Teilen (WhatsApp, Mail …)</button>';
+  if(!m.deleted&&m.text)h+='<button class="opt" data-act="mcopy">'+IC.copy+'Kopieren</button>';
+  if(!m.deleted&&m.text&&!mine&&userLang(m.user)!==ME.lang)h+='<button class="opt" data-act="mtr">'+IC.globe+(trShown(cid,m)?'Original anzeigen':'Übersetzen')+'</button>';
+  if(!m.deleted&&m.text&&mine)h+='<button class="opt" data-act="medit">'+IC.edit+'Bearbeiten</button>';
+  if(!m.deleted)h+='<button class="opt" data-act="mremind">'+IC.bell+'Erinnern (später antworten)</button>';
+  if(mine&&!m.deleted)h+='<button class="opt red" data-act="mdelall">'+IC.trash+'Für alle löschen</button>';
+  h+='<button class="opt red" data-act="mdelme">'+IC.trash+'Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>';
+  sheet(h);
+}
+function sheetForward(){const l=chatIds().sort((a,b)=>lastT(b)-lastT(a));sheet('<h2>Weiterleiten an</h2><p class="hint">Einen oder mehrere Chats antippen.</p>'+l.map(x=>'<label class="chk" style="border-bottom:1px solid #E1E6EB"><input type="checkbox" class="fwdc" value="'+x+'"><span class="av" style="width:36px;height:36px;font-size:15px;background:'+colorOf(chatName(x))+'">'+esc(ini(chatName(x)))+'</span>'+esc(chatName(x))+'</label>').join('')+'<button class="btn" data-act="dofwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function timeForm(at,text,label){return '<label class="f">'+label+'<textarea id="tText">'+esc(text)+'</textarea></label><div class="two"><label class="f">Datum<input type="date" id="tDate" value="'+isoDate(at)+'"></label><label class="f">Uhrzeit<input type="time" id="tTime" value="'+fmtHM(at)+'"></label></div>';}
+function readTime(){const d=$('#tDate').value,t=$('#tTime').value;if(!d||!t)return null;const p=d.split('-'),q=t.split(':');return new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]).getTime();}
+function nextHour(){const d=new Date(Date.now()+3600e3);d.setMinutes(0,0,0);return d.getTime();}
+let editLaterId=null;
+function sheetPlan(cid){editLaterId=null;sheet('<h2>Später senden an '+esc(chatName(cid))+'</h2>'+timeForm(nextHour(),($('#draft')||{}).value||'','Nachricht')+'<button class="btn" data-act="doplan">'+IC.clock+'Planen</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetLaterEdit(l){editLaterId=l.id;sheet('<h2>'+(l.type==='send'?'Geplante Nachricht':'Erinnerung')+' bearbeiten</h2>'+timeForm(l.at,l.text,l.type==='send'?'Nachricht':'Notiz')+'<button class="btn" data-act="dolater">Speichern</button><button class="btn red" data-act="laterdel" data-id="'+l.id+'">Löschen</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetRemind(cid,m){sheet('<h2>Erinnerung</h2>'+timeForm(nextHour(),'Antworten an '+chatName(cid)+': «'+(m.text||'Foto').slice(0,60)+'»','Notiz')+'<button class="btn" data-act="doremind">'+IC.bell+'Erinnerung speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetPhoto(){sheet('<h2>Foto senden</h2><button class="opt" data-act="pickcam">'+IC.cam+'Kamera – Foto aufnehmen</button><button class="opt" data-act="pickgal">'+IC.img+'Galerie – Foto auswählen</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetPhotoPreview(){sheet('<h2>Foto prüfen</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
+function sheetViewer(cid,m){sheet('<div class="viewer"><img src="'+m.img+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall">Für alle löschen</button>':'')+'<button class="btn red" data-act="mdelme">Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>');}
+function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
+function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Telefonnummer-Suche, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
+function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
+
+/* ---------- Kopieren / Teilen ---------- */
+async function copyText(text,okMsg){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);toast(okMsg||'Kopiert');return;}}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);const ok=document.execCommand('copy');ta.remove();if(ok){toast(okMsg||'Kopiert');return;}}catch(e){}
+  sheet('<h2>Text kopieren</h2><p class="hint">Automatisches Kopieren geht hier nicht. Lange auf den Text tippen › «Alles auswählen» › «Kopieren».</p><div class="code">'+esc(text).replace(/\n/g,'<br>')+'</div><button class="btn sec" data-act="close">Schliessen</button>');
+}
+async function shareText(text,title){
+  if(navigator.share){try{await navigator.share({title:title||'Plapp',text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  copyText(text,'Text kopiert – jetzt in der anderen App einfügen.');
+}
+
+/* ---------- Diktieren ---------- */
+function dictate(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Diktieren geht in diesem Browser nicht – bitte in Chrome öffnen.');return;}
+  if(rec){try{rec.stop();}catch(e){}return;}
+  try{
+    rec=new SR();rec.lang=SPEECH[ME.lang]||'de-CH';rec.interimResults=false;rec.continuous=false;
+    rec.onresult=e=>{const t=Array.from(e.results).map(r=>r[0].transcript).join(' ');const d=$('#draft');if(d){d.value=(d.value?d.value+' ':'')+t;drafts[curId]=d.value;}};
+    rec.onerror=e=>toast('Diktieren: '+(e.error==='not-allowed'?'Mikrofon nicht erlaubt':e.error));
+    rec.onend=()=>{rec=null;const b=$('#dictBtn');if(b)b.classList.remove('rec');};
+    rec.start();const b=$('#dictBtn');if(b)b.classList.add('rec');toast('Sprich jetzt …');
+  }catch(e){rec=null;toast('Diktieren konnte nicht starten.');}
+}
+
+/* ---------- Foto ---------- */
+function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const mx=1000;const s=Math.min(1,mx/Math.max(im.width,im.height));const w=Math.round(im.width*s),h=Math.round(im.height*s);const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res(cv.toDataURL('image/jpeg',0.6));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+async function onPhoto(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{pendingPhoto=await compress(f);sheetPhotoPreview();}catch(x){toast('Foto konnte nicht geladen werden.');}}
+$('#camIn').addEventListener('change',onPhoto);
+$('#galIn').addEventListener('change',onPhoto);
+
+/* ---------- Geplantes ---------- */
+function tick(){
+  if(!ME||!dataStarted)return;const now=Date.now();
+  for(const l of laterList()){
+    if(l.at>now||l.done)continue;
+    if(l.type==='send'){
+      const ref=db.ref('settings/'+ME.uid+'/later/'+l.id);
+      ref.transaction(c=>{if(c===null)return;return null;}).then(r=>{if(r&&r.committed&&UC[l.cid]){sendMsg(l.cid,{text:l.text});toast('Geplante Nachricht an '+chatName(l.cid)+' gesendet');}}).catch(()=>{});
+    }else{
+      db.ref('settings/'+ME.uid+'/later/'+l.id+'/done').set(true).catch(()=>{});
+      try{navigator.vibrate&&navigator.vibrate([120,80,120]);}catch(e){}toast('Erinnerung: '+String(l.text).slice(0,80));
+    }
+  }
+}
+
+/* ---------- Anmeldung ---------- */
+async function login(){
+  if(!auth){toast('Firebase nicht geladen – Internet prüfen.');return;}
+  const p=new firebase.auth.GoogleAuthProvider();try{p.setCustomParameters({prompt:'select_account'});}catch(e){}
+  try{await auth.signInWithPopup(p);}
+  catch(e){
+    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){try{await auth.signInWithRedirect(p);}catch(x){loginErr(x);}}
+    else if(!e||(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'))loginErr(e);
+  }
+}
+function loginErr(e){const c=e&&e.code||'';toast(c==='auth/unauthorized-domain'?'Diese Adresse ist in Firebase nicht freigegeben (Authentication › Einstellungen › Autorisierte Domains).':c==='auth/operation-not-allowed'?'Google-Anmeldung ist in Firebase nicht eingeschaltet.':'Anmeldung fehlgeschlagen: '+((e&&e.message)||c));}
+async function onUser(u){
+  if(!u){if(ME){location.reload();return;}ME=null;screen='login';render();return;}
+  try{
+    const [p,ph]=await Promise.all([db.ref('users/'+u.uid).once('value'),db.ref('settings/'+u.uid+'/phone').once('value')]);
+    const pv=p.val();
+    ME={uid:u.uid,name:(pv&&pv.name)||u.displayName||'',lang:(pv&&pv.lang)||'de',phone:ph.val()||'',email:u.email||''};
+    USERS[u.uid]={name:ME.name,lang:ME.lang};
+    if(!pv||!ph.val()){screen='setup';render();return;}
+    screen='list';history.replaceState({s:'list'},'');render();startData();
+  }catch(e){toast('Datenbank nicht erreichbar: '+e.message);ME=null;screen='login';render();}
+}
+async function claimPhone(key){const r=await db.ref('phones/'+key).transaction(c=>{if(c===null||c===ME.uid)return ME.uid;return;});return !!(r&&r.committed);}
+
+/* ---------- Klicks ---------- */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,cid=curId;
+  const M=()=>cid&&(MS[cid]||[]).find(x=>x.id===window._mid);
+  switch(a){
+  case 'close':closeSheet();break;
+  case 'login':login();break;
+  case 'copyurl':copyText(APP.url,'Adresse kopiert – in Chrome einfügen');break;
+  case 'logout':if(confirm('Abmelden?')){try{await auth.signOut();}catch(x){}location.reload();}break;
+  case 'setup':{
+    const n=$('#suName').value.trim(),k=normPhone($('#suPhone').value),l=$('#suLang').value;
+    if(!n){toast('Bitte Namen eingeben');return;}if(!k){toast('Bitte gültige Handynummer eingeben');return;}
+    el.disabled=true;
+    try{
+      ME.name=n;ME.lang=l;
+      if(!(await claimPhone(k))){toast('Diese Nummer ist schon bei einem anderen Plapp-Konto. Bitte prüfen.');el.disabled=false;return;}
+      if(ME.phone&&ME.phone!==k)await db.ref('phones/'+ME.phone).remove().catch(()=>{});
+      ME.phone=k;
+      await db.ref('users/'+ME.uid).set({name:n,lang:l,created:Date.now()});
+      await db.ref('settings/'+ME.uid+'/phone').set(k);
+      USERS[ME.uid]={name:n,lang:l};screen='list';history.replaceState({s:'list'},'');render();startData();toast('Willkommen bei Plapp!');
+    }catch(x){toast('Speichern fehlgeschlagen: '+x.message);el.disabled=false;}
+    break;}
+  case 'tab':if(el.dataset.s!==screen)go(el.dataset.s);break;
+  case 'folder':folder=el.dataset.f;render();break;
+  case 'open':closeSheet(()=>go('chat',el.dataset.id));break;
+  case 'back':history.back();break;
+  case 'fab':sheetNew();break;
+  case 'findchat':sheetFind('chat');break;
+  case 'newgroup':grpSel=[];sheetGroup();break;
+  case 'invitelink':shareText('Hallo! Ich schreibe jetzt mit Plapp – mit automatischer Übersetzung. Hol es dir hier (mit Google anmelden): '+APP.url+'\nMeine Nummer in Plapp: '+showPhone(ME.phone),'Plapp');break;
+  case 'dofind':{
+    const k=normPhone($('#fPhone').value),mode=el.dataset.mode,tc=el.dataset.cid,res=$('#fRes');
+    if(!k){toast('Bitte gültige Nummer eingeben');return;}
+    if(k===ME.phone){toast('Das ist deine eigene Nummer');return;}
+    res.innerHTML='<p class="hint">Suche …</p>';
+    try{
+      const s=await db.ref('phones/'+k).once('value');const u=s.val();
+      if(!u){res.innerHTML='<p class="hint"><b>'+esc(showPhone(k))+'</b> ist noch nicht bei Plapp.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Plapp empfehlen</button>';return;}
+      const p=(await db.ref('users/'+u).once('value')).val()||{name:'Unbekannt',lang:'de'};USERS[u]=p;loadUser(u);
+      const act=mode==='add'?'doadd':mode==='group'?'gpick':'dostart',lbl=mode==='add'?'Zur Gruppe hinzufügen':mode==='group'?'Auswählen':'Chat starten';
+      res.innerHTML='<div class="mem"><div class="av" style="background:'+colorOf(p.name)+'">'+esc(ini(p.name))+'</div><div><b>'+esc(p.name)+'</b><br><small style="color:#4A5866">'+esc(showPhone(k))+'</small></div></div><button class="btn" data-act="'+act+'" data-u="'+u+'" data-cid="'+(tc||'')+'">'+IC.chat+lbl+'</button>';
+    }catch(x){res.innerHTML='';toast('Suche fehlgeschlagen: '+x.message);}
+    break;}
+  case 'dostart':startDirect(el.dataset.u);break;
+  case 'doadd':addMember(el.dataset.cid||cid,el.dataset.u);break;
+  case 'gaddphone':{
+    const k=normPhone($('#gPhone').value);if(!k){toast('Bitte gültige Nummer eingeben');return;}if(k===ME.phone){toast('Du bist automatisch dabei');return;}
+    try{const u=(await db.ref('phones/'+k).once('value')).val();if(!u){toast(showPhone(k)+' ist noch nicht bei Plapp');return;}
+      const p=(await db.ref('users/'+u).once('value')).val()||{name:'Unbekannt'};USERS[u]=p;loadUser(u);
+      grpSel=Array.from(document.querySelectorAll('.gsel:checked')).map(x=>x.value);if(!grpSel.includes(u))grpSel.push(u);sheetGroup();toast(p.name+' ausgewählt');
+    }catch(x){toast('Suche fehlgeschlagen: '+x.message);}break;}
+  case 'docreategroup':{
+    const n=$('#gName').value.trim(),sel=Array.from(document.querySelectorAll('.gsel:checked')).map(x=>x.value);
+    if(!n){toast('Bitte Gruppennamen eingeben');return;}if(!sel.length){toast('Bitte mindestens eine Person wählen');return;}
+    el.disabled=true;createGroup(n,sel);break;}
+  case 'chatmenu':sheetChatMenu(cid);break;
+  case 'members':sheetMembers(cid);break;
+  case 'addperson':if(isGroup(cid))sheetFind('add',cid);else{grpSel=others(cid);sheetGroup();}break;
+  case 'togtr':{const v=!autoTrOn(cid);db.ref('userChats/'+ME.uid+'/'+cid+'/autoTr').set(v).catch(x=>toast(x.message));UC[cid]=Object.assign({},UC[cid],{autoTr:v});closeSheet(()=>{render();if(v)(MS[cid]||[]).forEach(m=>autoTr(cid,m));});break;}
+  case 'editchat':sheetEditChat(cid);break;
+  case 'doeditchat':{
+    const n=$('#eName').value.trim(),f=$('#eFolder').value,up={};
+    if(isGroup(cid)){if(!n){toast('Bitte Gruppennamen eingeben');return;}if(n!==CH[cid].info.name){up['chats/'+cid+'/info/name']=n;}}
+    else up['userChats/'+ME.uid+'/'+cid+'/alias']=n||null;
+    up['userChats/'+ME.uid+'/'+cid+'/folder']=f||null;
+    try{await db.ref().update(up);if(isGroup(cid)&&up['chats/'+cid+'/info/name'])sendMsg(cid,{sys:true,text:ME.name+' hat die Gruppe in «'+n+'» umbenannt'});closeSheet(()=>render());}catch(x){toast('Speichern fehlgeschlagen: '+x.message);}
+    break;}
+  case 'clearchat':if(confirm('Alle Nachrichten in «'+chatName(cid)+'» bei dir löschen? Bei den anderen bleiben sie.')){setSetting('cleared/'+cid,Date.now());closeSheet(()=>render());}break;
+  case 'delchat':if(confirm('Chat «'+chatName(cid)+'» bei dir löschen? Schreibt die Person wieder, erscheint er neu.')){const up={};up['userChats/'+ME.uid+'/'+cid]=null;up['settings/'+ME.uid+'/cleared/'+cid]=Date.now();db.ref().update(up).catch(x=>toast(x.message));closeSheet(()=>history.back());}break;
+  case 'leavegroup':if(confirm('Gruppe «'+chatName(cid)+'» verlassen?')){closeSheet(()=>{history.back();leaveGroup(cid);});}break;
+  case 'send':{const d=$('#draft');const t=d.value.trim();if(!t)return;d.value='';d.style.height='';drafts[cid]='';const rp=replyTo[cid]||null;delete replyTo[cid];const w=$('#replyWrap');if(w)w.innerHTML='';sendMsg(cid,rp?{text:t,rp:{id:rp.id,user:rp.user,name:rp.name,text:rp.text}}:{text:t});d.focus();break;}
+  case 'attach':sheetPhoto();break;
+  case 'pickcam':$('#camIn').click();break;
+  case 'pickgal':$('#galIn').click();break;
+  case 'sendphoto':if(pendingPhoto){const cap=$('#phCap').value.trim();const img=pendingPhoto;pendingPhoto=null;const d=$('#draft');if(cap&&d&&d.value.trim()===cap){d.value='';drafts[cid]='';}closeSheet(()=>sendMsg(cid,{img:img,text:cap}));}break;
+  case 'plan':sheetPlan(cid);break;
+  case 'doplan':{const t=$('#tText').value.trim(),at=readTime();if(!t){toast('Bitte Nachricht eingeben');return;}if(!at||at<=Date.now()){toast('Bitte eine Zeit in der Zukunft wählen');return;}
+    setSetting('later/'+uid8(),{type:'send',cid:cid,text:t,at:at});const d=$('#draft');if(d&&d.value.trim()===t){d.value='';drafts[cid]='';}closeSheet();toast('Geplant: '+fmtD(at)+' um '+fmtHM(at));break;}
+  case 'trdraft':{const d=$('#draft');const t=d.value.trim();if(!t){toast('Zuerst Nachricht schreiben');return;}toast('Übersetze …');try{const r=await translate(t,ME.lang,targetLang(cid));d.value=r;drafts[cid]=r;toast('Übersetzt – prüfen und senden');}catch(x){toast('Übersetzung nicht möglich (Internet oder Tageslimit)');}break;}
+  case 'dict':dictate();break;
+  case 'msg':{const m=(MS[cid]||[]).find(x=>x.id===el.dataset.id);if(m){window._mid=m.id;sheetMsg(cid,m);}break;}
+  case 'photo':{const m=(MS[cid]||[]).find(x=>x.id===el.dataset.id);if(m){window._mid=m.id;sheetViewer(cid,m);}break;}
+  case 'mreply':{const m=M();if(m){replyTo[cid]={id:m.id,user:m.user,name:userName(m.user),text:(m.text||(m.img?'Foto':'')).slice(0,120)};closeSheet(()=>{const w=$('#replyWrap');if(w)w.innerHTML=replyBar(cid);const d=$('#draft');if(d)d.focus();});}break;}
+  case 'noreply':{delete replyTo[cid];const w=$('#replyWrap');if(w)w.innerHTML='';break;}
+  case 'mcopy':{const m=M();if(m)copyText(trShown(cid,m)?trOf(m):m.text);closeSheet();break;}
+  case 'mtr':{const m=M();if(!m)break;closeSheet();if(trShown(cid,m)){m._hideTr=true;m._showTr=false;refreshMsgs();break;}m._hideTr=false;m._showTr=true;if(trOf(m)){refreshMsgs();break;}toast('Übersetze …');autoTr(cid,m,true);break;}
+  case 'medit':{const m=M();if(m)sheet('<h2>Nachricht bearbeiten</h2><label class="f">Text<textarea id="meText">'+esc(m.text)+'</textarea></label><button class="btn" data-act="domedit">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');break;}
+  case 'domedit':{const m=M();const t=$('#meText').value.trim();if(!m||!t)return;db.ref('messages/'+cid+'/'+m.id).update({text:t,edited:true,user:ME.uid}).catch(x=>toast('Ändern fehlgeschlagen: '+x.message));closeSheet();break;}
+  case 'mremind':{const m=M();if(m)sheetRemind(cid,m);break;}
+  case 'doremind':{const t=$('#tText').value.trim(),at=readTime();if(!at||at<=Date.now()){toast('Bitte eine Zeit in der Zukunft wählen');return;}setSetting('later/'+uid8(),{type:'remind',cid:cid,text:t||'Antworten',at:at});closeSheet();toast('Erinnerung am '+fmtD(at)+' um '+fmtHM(at));break;}
+  case 'mdelall':{const m=M();if(!m||!confirm('Diese Nachricht für alle löschen?'))return;db.ref('messages/'+cid+'/'+m.id).update({deleted:true,text:'',img:null,rp:null,fwd:null,user:ME.uid}).catch(x=>toast('Löschen fehlgeschlagen: '+x.message));closeSheet();break;}
+  case 'mdelme':{const m=M();if(!m)return;setSetting('hidden/'+cid+'/'+m.id,true);closeSheet();break;}
+  case 'mfwd':sheetForward();break;
+  case 'dofwd':{const m=M();const ids=Array.from(document.querySelectorAll('.fwdc:checked')).map(x=>x.value);if(!m){closeSheet();break;}if(!ids.length){toast('Bitte mindestens einen Chat antippen');return;}closeSheet(()=>{ids.forEach(id=>sendMsg(id,{text:m.text||'',img:m.img||'',fwd:true}));toast('Weitergeleitet an '+ids.length+' Chat'+(ids.length>1?'s':''));});break;}
+  case 'mshare':{const m=M();if(!m)break;const txt=(trShown(cid,m)?trOf(m):m.text)||'';try{if(m.img&&navigator.canShare){const b=await (await fetch(m.img)).blob();const f=new File([b],'Plapp Foto '+fmtD(m.t)+'.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}if(navigator.share&&txt){await navigator.share({text:txt});closeSheet();break;}}catch(x){if(x&&x.name==='AbortError')break;}if(txt)copyText(txt,'Text kopiert – jetzt in der anderen App einfügen');else toast('Teilen geht in diesem Browser nicht – bitte in Chrome öffnen.');break;}
+  case 'lateredit':{const l=laterList().find(x=>x.id===el.dataset.id);if(l)sheetLaterEdit(l);break;}
+  case 'dolater':{const l=laterList().find(x=>x.id===editLaterId);const t=$('#tText').value.trim(),at=readTime();if(!l)return;if(!t){toast('Bitte Text eingeben');return;}if(!at){toast('Bitte Datum und Zeit wählen');return;}setSetting('later/'+l.id,{type:l.type,cid:l.cid,text:t,at:at,done:(l.type==='remind'&&at<=Date.now())?!!l.done:null});closeSheet();break;}
+  case 'laterdel':{setSetting('later/'+el.dataset.id,null);closeSheet();break;}
+  case 'profile':{
+    const n=$('#pName').value.trim(),k=normPhone($('#pPhone').value),l=$('#pLang').value;
+    if(!n){toast('Bitte Namen eingeben');return;}if(!k){toast('Bitte gültige Handynummer eingeben');return;}
+    try{
+      if(k!==ME.phone){if(!(await claimPhone(k))){toast('Diese Nummer gehört schon zu einem anderen Konto');return;}await db.ref('phones/'+ME.phone).remove().catch(()=>{});await db.ref('settings/'+ME.uid+'/phone').set(k);ME.phone=k;}
+      await db.ref('users/'+ME.uid).update({name:n,lang:l});ME.name=n;ME.lang=l;USERS[ME.uid]={name:n,lang:l};render();toast('Profil gespeichert');
+    }catch(x){toast('Speichern fehlgeschlagen: '+x.message);}
+    break;}
+  case 'folderadd':sheetFolder(-1);break;
+  case 'folderedit':sheetFolder(+el.dataset.i);break;
+  case 'dofolder':{
+    const i=+el.dataset.i,n=$('#fName').value.trim();if(!n){toast('Bitte Namen eingeben');return;}
+    const fs=(SET.folders||[]).slice();if(fs.some((f,j)=>f.name===n&&j!==i)){toast('Diesen Ordner gibt es schon');return;}
+    const nf={name:n,quiet:$('#fQuiet').checked,from:$('#fFrom').value||'20:00',to:$('#fTo').value||'07:00'};const up={};
+    if(i>=0){const old=fs[i].name;fs[i]=nf;if(old!==n)for(const c in UC)if(UC[c].folder===old)up['userChats/'+ME.uid+'/'+c+'/folder']=n;if(folder===old)folder=n;}else fs.push(nf);
+    up['settings/'+ME.uid+'/folders']=fs;db.ref().update(up).catch(x=>toast(x.message));closeSheet();break;}
+  case 'folderdel':{const i=+el.dataset.i,fs=(SET.folders||[]).slice(),f=fs[i];if(!f||!confirm('Ordner «'+f.name+'» löschen? Die Chats bleiben erhalten.'))return;fs.splice(i,1);const up={};for(const c in UC)if(UC[c].folder===f.name)up['userChats/'+ME.uid+'/'+c+'/folder']=null;up['settings/'+ME.uid+'/folders']=fs;if(folder===f.name)folder='Alle';db.ref().update(up).catch(x=>toast(x.message));break;}
+  case 'folderreset':if(confirm('Ordner auf Original (Familie, Arbeit, Freunde) zurücksetzen?')){setSetting('folders',DEF_FOLDERS);}break;
+  case 'resetset':if(confirm('Einstellungen auf Original? Ordner, Geplantes, ausgeblendete Nachrichten und geleerte Chats werden zurückgesetzt. Deine Chats bleiben.')){const up={};up['settings/'+ME.uid+'/folders']=DEF_FOLDERS;up['settings/'+ME.uid+'/later']=null;up['settings/'+ME.uid+'/hidden']=null;up['settings/'+ME.uid+'/cleared']=null;db.ref().update(up).then(()=>toast('Zurückgesetzt')).catch(x=>toast(x.message));}break;
+  case 'delaccount':if(confirm('Dein Plapp-Konto löschen? Deine Nummer, dein Profil und deine Chat-Liste werden gelöscht. Nachrichten bei den anderen bleiben.')&&confirm('Sicher? Das kann nicht rückgängig gemacht werden.')){
+    try{for(const c of chatIds())if(isGroup(c))await db.ref('chats/'+c+'/members/'+ME.uid).remove().catch(()=>{});
+      const up={};up['phones/'+ME.phone]=null;up['users/'+ME.uid]=null;up['settings/'+ME.uid]=null;up['userChats/'+ME.uid]=null;await db.ref().update(up);await auth.signOut();location.reload();}
+    catch(x){toast('Löschen fehlgeschlagen: '+x.message);}}break;
+  case 'ver':sheetHandover();break;
+  case 'hcopy':copyText(handoverText(),'Übergabetext kopiert');break;
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){query=e.target.value;const lb=$('#listBody');if(lb)lb.innerHTML=listBody();}
+  if(e.target.id==='draft'){drafts[curId]=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px';}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fPhone'){e.preventDefault();const b=document.querySelector('[data-act=dofind]');if(b)b.click();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){markRead();tick();}});
+
+/* ---------- Start ---------- */
+history.replaceState({s:'login'},'');
+render();
+if(auth){auth.onAuthStateChanged(onUser);try{auth.getRedirectResult().catch(loginErr);}catch(e){}}
+setInterval(tick,15000);setTimeout(tick,3000);
+</script>
+</body>
+</html>
