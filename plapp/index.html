@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v9 15.12.2026">
+<meta name="app-version" content="Plapp v10 16.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -160,6 +160,12 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 .seen{color:#1D8CE0;font-weight:800}
 .pbar{background:#FFF4EC;border-bottom:1px solid #F0D5C2;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .pbar p{margin:0;font-size:14px;line-height:1.4}
+.dpick{position:relative;width:40px;height:40px;margin-right:-8px;display:flex;align-items:center;justify-content:center;color:var(--b);flex-shrink:0}
+.dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0}
+.dpick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.sx{border:0;background:none;width:36px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--mut);flex-shrink:0}
+.shead{padding:12px 14px 8px;font-size:13px;font-weight:700;color:var(--b);background:#fff;border-bottom:1px solid var(--line)}
+.m.hit .bub{box-shadow:0 0 0 3px var(--o)}
 .linkbtn{border:0;background:none;color:#5B6875;font-size:11px;text-decoration:underline dotted;padding:4px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -169,7 +175,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v9 · Stand 15.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v10 · Stand 16.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -178,8 +184,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v9 · Stand 15.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v9',date:'15.12.2026',file:'Plapp v9 15.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v10 · Stand 16.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v10',date:'16.12.2026',file:'Plapp v10 16.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -215,6 +221,7 @@ join:'<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 
 };
 const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H18l-9 7v-7H8a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z" fill="#C25E1F"/><circle cx="13" cy="17" r="2.6" fill="#fff"/><circle cx="20" cy="17" r="2.6" fill="#fff"/><circle cx="27" cy="17" r="2.6" fill="#fff"/></svg>';
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true" style="width:22px;height:22px;background:#fff;border-radius:11px;padding:2px;stroke:none"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+IC.cal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 IC.phone='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
 IC.play='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
 IC.pause='<svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor"/></svg>';
@@ -281,7 +288,7 @@ function members(cid){return Object.keys((CH[cid]&&CH[cid].members)||{});}
 function others(cid){return members(cid).filter(u=>u!==ME.uid);}
 function isGroup(cid){return !!(CH[cid]&&CH[cid].info&&CH[cid].info.group);}
 function chatName(cid){const uc=UC[cid]||{};if(uc.alias)return uc.alias;const c=CH[cid];if(!c||!c.info)return 'Lädt …';if(c.info.group)return c.info.name||'Gruppe';const o=others(cid)[0];return o?userName(o):'Nur ich';}
-function msgsOf(cid){const a=MS[cid]||[];const h=(SET.hidden&&SET.hidden[cid])||{};const cl=(SET.cleared&&SET.cleared[cid])||0;return a.filter(m=>!h[m.id]&&m.t>cl);}
+function msgsOf(cid){const a=MS[cid]||[];const h=(SET.hidden&&SET.hidden[cid])||{};const cl=(SET.cleared&&SET.cleared[cid])||0;return a.filter(m=>!h[m.id]&&!m.deleted&&m.t>cl);}
 function lastRead(cid){return (CH[cid]&&CH[cid].read&&CH[cid].read[ME.uid])||0;}
 function unread(cid){const lr=lastRead(cid);return msgsOf(cid).filter(m=>m.user!==ME.uid&&!m.sys&&m.t>lr).length;}
 function lastT(cid){const a=msgsOf(cid);return a.length?a[a.length-1].t:((UC[cid]&&UC[cid].added)||0);}
@@ -318,11 +325,30 @@ function listenChat(cid){
   r.on('value',onC,()=>{CH[cid]=null;refreshAll();});
   const put=s=>{const v=s.val()||{};const m=Object.assign({},v,{id:s.key});const a=MS[cid];const i=a.findIndex(x=>x.id===m.id);
     if(i>=0){m._showTr=a[i]._showTr;m._hideTr=a[i]._hideTr;a[i]=m;}else{a.push(m);a.sort((x,y)=>x.t-y.t);if(m.user!==ME.uid&&!m.sys&&m.t>STARTED[cid]-5000)alertNew(cid,m);}
+    if(m.deleted&&m.user===ME.uid){db.ref('messages/'+cid+'/'+m.id).remove().catch(()=>{});return;}
     loadUser(m.user);autoTr(cid,m);refreshAll();};
   q.on('child_added',put,()=>{});q.on('child_changed',put,()=>{});
-  q.on('child_removed',s=>{MS[cid]=(MS[cid]||[]).filter(x=>x.id!==s.key);refreshAll();},()=>{});
+  q.on('child_removed',s=>{const a=MS[cid]||[],id=s.key;if(a.length>=300&&a.filter(x=>x.id<id).length<=a.length-300){db.ref('messages/'+cid+'/'+id).once('value').then(x=>{if(!x.exists())goneMsg(cid,id);}).catch(()=>{});return;}goneMsg(cid,id);},()=>{});
   const offCall=callsListen(cid);
   listening[cid]={off:()=>{r.off('value',onC);q.off();offCall();}};
+}
+function goneMsg(cid,id){
+  if(PEND[id])return;
+  const old=(MS[cid]||[]).find(x=>x.id===id);MS[cid]=(MS[cid]||[]).filter(x=>x.id!==id);delete FILES[id];
+  if(AUDID===id&&AUD){AUD.pause();AUD=null;AUDID=null;}
+  for(const k in TR)if(k.startsWith(id+'|'))delete TR[k];saveTR();
+  if(replyTo[cid]&&replyTo[cid].id===id){delete replyTo[cid];const w=$('#replyWrap');if(w&&curId===cid)w.innerHTML='';}
+  if(window._mid===id&&modalOpen&&curId===cid){window._mid=null;closeSheet();}
+  MS[cid].forEach(m=>{if(m.rp&&m.rp.id===id){if(m.user===ME.uid)db.ref('messages/'+cid+'/'+m.id+'/rp').remove().catch(()=>{});m.rp=null;}});
+  if(old&&old.user!==ME.uid&&old.t>lastRead(cid))clearNotes('msg_'+cid);
+  refreshAll();
+}
+function quoteGone(cid,m){const a=MS[cid]||[];return !!(m.rp&&m.rp.id&&a.length&&m.rp.id>a[0].id&&!a.some(x=>x.id===m.rp.id));}
+async function delMine(cid){
+  const v=(await db.ref('messages/'+cid).once('value')).val()||{};const ids=Object.keys(v).filter(k=>v[k]&&v[k].user===ME.uid);
+  for(let i=0;i<ids.length;i+=200){const up={};ids.slice(i,i+200).forEach(k=>{up['messages/'+cid+'/'+k]=null;});await db.ref().update(up);}
+  for(const k of ids)if(v[k].file)await db.ref('files/'+cid+'/'+k).remove().catch(()=>{});
+  if(ids.length)pushTo(cid,'del',{i:'*'});return ids.length;
 }
 function unlistenChat(cid){if(listening[cid])listening[cid].off();delete listening[cid];delete CH[cid];delete MS[cid];}
 function markRead(){
@@ -411,9 +437,10 @@ function contacts(){const s={};for(const cid of chatIds())if(!isGroup(cid))other
 /* ---------- Navigation ---------- */
 function go(s,c){screen=s;curId=c||null;history.pushState({s:s,c:c||null},'');render();}
 function sheet(html,cls){const el=$('#sheet');el.innerHTML='<div class="ov" data-act="close"></div><div class="sh '+(cls||'')+'">'+html+'</div>';el.hidden=false;if(!modalOpen){modalOpen=true;history.pushState({m:1},'');}}
-function closeSheet(then){if(modalOpen){afterClose=then||null;history.back();}else if(then)then();}
+let sheetClosing=false;
+function closeSheet(then){if(sheetClosing){if(then)afterClose=then;return;}if(modalOpen){sheetClosing=true;afterClose=then||null;history.back();}else if(then)then();}
 window.addEventListener('popstate',e=>{
-  if(modalOpen){modalOpen=false;const el=$('#sheet');el.hidden=true;el.innerHTML='';const f=afterClose;afterClose=null;if(f)f();return;}
+  if(modalOpen){modalOpen=false;sheetClosing=false;const el=$('#sheet');el.hidden=true;el.innerHTML='';const f=afterClose;afterClose=null;if(f)f();return;}
   if(rec){try{rec.stop();}catch(x){}}
   if(REC)stopRec(false);if(AUD){AUD.pause();AUD=null;AUDID=null;}
   if(!ME){render();return;}
@@ -464,7 +491,7 @@ function folderOpts(sel){return '<option value="">Kein Ordner</option>'+(SET.fol
 function viewList(){
   const pills=['Alle','Ungelesen'].concat((SET.folders||[]).map(f=>f.name)).map(f=>'<button class="pill'+(f===folder?' on':'')+'" data-act="folder" data-f="'+esc(f)+'">'+esc(f)+'</button>').join('');
   return '<header class="top"><div class="row"><div class="logo">'+LOGO+'<span>Plapp</span></div><span class="conn'+(connOk?' online':'')+'">'+(connOk?'online':'offline')+'</span></div>'+
-  '<label class="search">'+IC.search+'<input id="q" placeholder="In allen Chats suchen" value="'+esc(query)+'" aria-label="Suchen"></label>'+
+  '<div class="search">'+IC.search+'<input id="q" placeholder="Text oder Datum (TT.MM.JJJJ)" value="'+esc(query)+'" aria-label="Suchen"><button class="sx" id="qx" data-act="sclear" aria-label="Suche löschen"'+(query?'':' hidden')+'>'+IC.x+'</button><span class="dpick">'+IC.cal+'<input type="date" id="qd" max="'+isoDate(Date.now())+'" aria-label="Datum wählen"></span></div>'+
   '<div class="pills">'+pills+'</div></header>'+
   '<div class="body list" id="listBody">'+listBody()+'</div>'+
   '<button class="fab" data-act="fab" aria-label="Neuer Chat">'+IC.plus+'</button>';
@@ -486,7 +513,33 @@ function preview(cid){
   const t=trShown(cid,m)?trOf(m):m.text;
   return who+(m.img?'[Foto] ':'')+(m.kind?kindLabel(m)+' ':'')+(t||'');
 }
+/* ---------- Suche nach Datum ---------- */
+let DS=null,HIT='';
+function parseDate(q){q=q.trim().toLowerCase();const day=(y,m,d)=>{const a=new Date(y,m-1,d);return a.getFullYear()===y&&a.getMonth()===m-1&&a.getDate()===d?{from:a.getTime(),to:new Date(y,m-1,d+1).getTime(),day:1,label:pad(d)+'.'+pad(m)+'.'+y}:null;};
+  const n=new Date();if(q==='heute')return day(n.getFullYear(),n.getMonth()+1,n.getDate());if(q==='gestern'){const g=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);return day(g.getFullYear(),g.getMonth()+1,g.getDate());}
+  let x=q.match(/^(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4}|\d{2})$/);if(x)return day(+x[3]<100?2000+ +x[3]:+x[3],+x[2],+x[1]);
+  x=q.match(/^(\d{1,2})\.\s?(\d{4})$/);if(x&&+x[1]>=1&&+x[1]<=12)return {from:new Date(+x[2],x[1]-1,1).getTime(),to:new Date(+x[2],+x[1],1).getTime(),label:pad(+x[1])+'.'+x[2]};
+  x=q.match(/^(\d{1,2})\.\s?(\d{1,2})\.$/)||q.match(/^(\d{1,2})\.(\d{2})$/);if(x){let y=n.getFullYear();const d=day(y,+x[2],+x[1]);return d&&d.from>Date.now()?day(y-1,+x[2],+x[1]):d;}
+  return null;}
+function pushKey(t){const C='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';let s='';t=Math.max(0,Math.floor(t));for(let i=0;i<8;i++){s=C[t%64]+s;t=Math.floor(t/64);}return s;}
+function mergeMsgs(cid,v){const a=MS[cid]=MS[cid]||[];for(const k in v)if(v[k]&&!a.some(x=>x.id===k))a.push(Object.assign({},v[k],{id:k}));a.sort((x,y)=>x.t-y.t);}
+/* Aeltere Nachrichten nachladen: die Liste haelt sonst nur die letzten 300 pro Chat */
+async function loadSince(cid,from){const a=MS[cid]||[];if(a.length<290||a[0].t<=from)return;const s=await db.ref('messages/'+cid).orderByKey().startAt(pushKey(from-6e5)).endAt(a[0].id).once('value');mergeMsgs(cid,s.val()||{});}
+function dateHits(d){const o=[];for(const cid of chatIds())for(const m of msgsOf(cid))if(!m.sys&&m.t>=d.from&&m.t<d.to)o.push({cid:cid,m:m});return o.sort((a,b)=>a.m.t-b.m.t);}
+function dateBody(d){
+  if(!DS||DS.k!==d.label){const me=DS={k:d.label,busy:true};Promise.all(chatIds().map(c=>loadSince(c,d.from).catch(()=>{}))).then(()=>{me.busy=false;if(DS===me)refreshAll();});}
+  const l=dateHits(d);
+  return '<div class="shead">'+(l.length?l.length+(l.length===1?' Nachricht':' Nachrichten')+(d.day?' vom ':' im ')+d.label:(DS.busy?'Suche …':'Keine Nachrichten'+(d.day?' vom ':' im ')+d.label))+'</div>'+l.slice(0,300).map(h=>{const n=chatName(h.cid),m=h.m,x=(m.user===ME.uid?'Du: ':isGroup(h.cid)?userName(m.user)+': ':'')+(m.img?'[Foto] ':'')+(m.kind?kindLabel(m)+' ':'')+((trShown(h.cid,m)?trOf(m):m.text)||'');
+    return '<button class="item" data-act="hit" data-id="'+h.cid+'" data-t="'+m.t+'" data-m="'+m.id+'">'+av(n,chatPhoto(h.cid),48)+'<div class="it"><div class="r"><b>'+esc(n)+'</b><small>'+fmtD(m.t)+' '+fmtHM(m.t)+'</small></div><div class="r"><span class="pv">'+esc(x)+'</span></div></div></button>';}).join('');}
+async function openAt(cid,t,id){
+  if(screen!=='chat'||curId!==cid)go('chat',cid);
+  try{await loadSince(cid,t);}catch(e){toast('Ältere Nachrichten nicht geladen: '+e.message);}
+  if(screen!=='chat'||curId!==cid)return;const m=id?msgsOf(cid).find(x=>x.id===id):msgsOf(cid).find(x=>!x.sys&&x.t>=t);
+  if(!m){toast('Keine Nachrichten ab '+fmtD(t));return;}
+  if(!id&&fmtD(m.t)!==fmtD(t))toast('Am '+fmtD(t)+' keine Nachrichten – nächste am '+fmtD(m.t));
+  HIT=m.id;refreshMsgs();const show=()=>{const el=document.querySelector('.bub[data-id="'+m.id+'"]');if(el)el.scrollIntoView({block:'center'});};show();setTimeout(show,250);setTimeout(()=>{if(HIT===m.id){HIT='';refreshMsgs();}},3500);}
 function listBody(){
+  const dq=parseDate(query);if(dq)return dateBody(dq);
   const l=filtered();
   if(!l.length)return pushBar()+'<div class="empty">'+(chatIds().length?'Keine Chats gefunden.':'Noch keine Chats.<br>Tippe unten rechts auf <b>+</b> und such eine Person über ihre <b>Telefonnummer</b>.')+'</div>';
   return pushBar()+l.map(cid=>{const n=chatName(cid),u=unread(cid);const tag=[isGroup(cid)?'Gruppe':'',folderOf(cid),inQuiet(cid)?'stumm':''].filter(Boolean).join(' · ');
@@ -532,7 +585,7 @@ function msgsHtml(cid){
     const mine=m.user===ME.uid;let inner='';
     if(isGroup(cid)&&!mine)inner+='<div class="nm">'+esc(userName(m.user))+'</div>';
     if(m.fwd&&!m.deleted)inner+='<div class="fw">Weitergeleitet</div>';
-    if(m.rp&&!m.deleted)inner+='<div class="q"><b>'+esc(m.rp.user===ME.uid?'Du':m.rp.name)+'</b>'+esc(m.rp.text)+'</div>';
+    if(m.rp&&!m.deleted&&!quoteGone(cid,m))inner+='<div class="q"><b>'+esc(m.rp.user===ME.uid?'Du':m.rp.name)+'</b>'+esc(m.rp.text)+'</div>';
     if(m.deleted)inner+='<div class="del">Nachricht gelöscht</div>';
     else{
       if(m.img&&String(m.img).startsWith('data:image/'))inner+='<img src="'+m.img+'" alt="Foto" data-act="photo" data-id="'+m.id+'">';
@@ -540,7 +593,7 @@ function msgsHtml(cid){
       if(m.text){const st=trShown(cid,m);inner+='<div class="tx">'+esc(st?trOf(m):m.text)+'</div>';if(st)inner+='<div class="orig">Original: '+esc(m.text)+'</div>';}
     }
     inner+='<div class="meta">'+(m.edited&&!m.deleted?'bearbeitet · ':'')+fmtHM(m.t)+(mine?ticks(cid,m):'')+'</div>';
-    h+='<div class="m'+(mine?' me':'')+'"><div class="bub" data-act="msg" data-id="'+m.id+'">'+inner+'</div></div>';
+    h+='<div class="m'+(mine?' me':'')+(m.id===HIT?' hit':'')+'"><div class="bub" data-act="msg" data-id="'+m.id+'">'+inner+'</div></div>';
   }
   return h;
 }
@@ -579,8 +632,8 @@ function viewMe(){
   '<div class="card"><h3>Status</h3><p>Verbindung: <b class="conn" style="background:none;padding:0;color:inherit">'+(connOk?'online':'offline')+'</b><br>Chats: '+chatIds().length+' · Nachrichten: '+nMsg+' · Geplant: '+laterList().length+'</p></div>'+
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
-  '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, der Dienst kann ihn nicht lesen. Es gibt ein Tageslimit.<br>• Übersetzung über den Gratis-Dienst MyMemory (Tageslimit).</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v9 · Stand 15.12.2026</button>'+
+  '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, der Dienst kann ihn nicht lesen. Höchstens 250 Meldungen pro Tag; danach kommen Nachrichten ohne Meldung an.<br>• Übersetzung über den Gratis-Dienst MyMemory, höchstens 5000 Zeichen pro Tag.<br>• «Bei allen löschen» entfernt die Nachricht ohne Hinweis. Weitergeleitete Kopien bleiben.</p></div>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v10 · Stand 16.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -610,7 +663,9 @@ function sheetChatMenu(cid){
   h+='<button class="opt" data-act="addperson">'+IC.adduser+(isGroup(cid)?'Person hinzufügen':'Gruppe mit dieser Person erstellen')+'</button>';
   if(targetLang(cid)!==ME.lang||others(cid).some(u=>userLang(u)!==ME.lang))h+='<button class="opt" data-act="togtr">'+IC.globe+'Automatisch übersetzen: <b style="margin-left:4px">'+(autoTrOn(cid)?'AN':'AUS')+'</b></button>';
   h+='<button class="opt" data-act="editchat">'+IC.edit+(isGroup(cid)?'Gruppenname und Ordner':'Anzeigename und Ordner')+'</button>';
+  h+='<button class="opt" data-act="godate">'+IC.cal+'Zu einem Datum springen</button>';
   h+='<button class="opt red" data-act="clearchat">'+IC.trash+'Chat leeren (nur bei mir)</button>';
+  h+='<button class="opt red" data-act="delboth">'+IC.trash+(isGroup(cid)?'Meine Nachrichten bei allen löschen (ohne Spur)':'Chat löschen – auch meine Nachrichten bei '+esc(chatName(cid))+' (ohne Spur)')+'</button>';
   h+=isGroup(cid)?'<button class="opt red" data-act="leavegroup">'+IC.out+'Gruppe verlassen</button>':'<button class="opt red" data-act="delchat">'+IC.trash+'Chat löschen (nur bei mir)</button>';
   h+='<button class="btn sec" data-act="close">Schliessen</button>';sheet(h);
 }
@@ -632,7 +687,7 @@ function sheetMsg(cid,m){
   if(!m.deleted&&m.text&&!mine&&userLang(m.user)!==ME.lang)h+='<button class="opt" data-act="mtr">'+IC.globe+(trShown(cid,m)?'Original anzeigen':'Übersetzen')+'</button>';
   if(!m.deleted&&m.text&&mine)h+='<button class="opt" data-act="medit">'+IC.edit+'Bearbeiten</button>';
   if(!m.deleted)h+='<button class="opt" data-act="mremind">'+IC.bell+'Erinnern (später antworten)</button>';
-  if(mine&&!m.deleted)h+='<button class="opt red" data-act="mdelall">'+IC.trash+'Für alle löschen</button>';
+  if(mine&&!m.deleted)h+='<button class="opt red" data-act="mdelall">'+IC.trash+'Bei allen löschen (ohne Spur)</button>';
   h+='<button class="opt red" data-act="mdelme">'+IC.trash+'Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>';
   sheet(h);
 }
@@ -650,7 +705,7 @@ function sheetAvatar(t){const i=avTargetInfo(t);sheet('<h2>'+esc(i.title)+'</h2>
 async function saveAvatar(t,data){try{if(t==='me'){await db.ref('users/'+ME.uid+'/photo').set(data||null);ME.photo=data||'';USERS[ME.uid]=Object.assign({},USERS[ME.uid],{photo:ME.photo});}else if(t.startsWith('contact:')){await db.ref('settings/'+ME.uid+'/cphotos/'+t.slice(8)).set(data||null);}else{const c=t.slice(6);await db.ref('chats/'+c+'/info/photo').set(data||null);if(data)sendMsg(c,{sys:true,text:ME.name+' hat das Gruppenbild geändert'});}toast(data?'Bild gespeichert':'Bild entfernt');refreshAll();if(screen==='me')render();}catch(e){toast('Speichern fehlgeschlagen: '+e.message);}}
 function sheetContactPick(){const cs=contacts();sheet('<h2>Kontakt senden</h2>'+(cs.length?cs.map(u=>'<button class="opt" data-act="dosendcontact" data-u="'+u+'">'+av(userName(u),userPhoto(u),36)+esc(userName(u))+'</button>').join(''):'<p class="hint">Noch keine Kontakte.</p>')+'<button class="btn sec" data-act="close">Abbrechen</button>');}
 function sheetPhotoPreview(){sheet('<h2>'+(pendingGif?'GIF prüfen':'Foto prüfen')+'</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
-function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall">Für alle löschen</button>':'')+'<button class="btn red" data-act="mdelme">Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>');}
+function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall">Bei allen löschen (ohne Spur)</button>':'')+'<button class="btn red" data-act="mdelme">Nur bei mir löschen</button><button class="btn sec" data-act="close">Schliessen</button>');}
 function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
 function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
 function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
@@ -812,6 +867,7 @@ async function flipCam(){
 
 /* ---------- Meldungen aufs Handy ---------- */
 const NTFY='https://ntfy.sh',VKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
+const PV=NAT&&parseFloat(NAT.version())<1.1?1:2;
 const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='',ACC=null;
 try{const q=new URLSearchParams(location.search);OPENCID=q.get('c')||'';if(q.get('a')&&OPENCID)ACC={c:OPENCID,id:q.get('a'),t:Date.now()};}catch(e){}
 function wantAccept(){if(NAT&&wantDecline())return true;if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
@@ -852,7 +908,7 @@ async function pushOff(){lsSet('plapp_push','0');PUSH.on=false;if(NAT){NAT.setPu
   if(sub){const j=sub.toJSON();try{await fetch(NTFY+'/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth})});}catch(e){}await sub.unsubscribe();}}
 function syncPush(){
   const c=SET.push;if(!c||!c.t)return;
-  for(const cid of chatIds()){const p=CH[cid].info.push&&CH[cid].info.push[ME.uid];if((!p||p.t!==c.t||p.k!==c.k)&&PUSH.sent[cid]!==c.t&&members(cid).includes(ME.uid)){PUSH.sent[cid]=c.t;db.ref('chats/'+cid+'/info/push/'+ME.uid).set({t:c.t,k:c.k}).catch(()=>{delete PUSH.sent[cid];});}}
+  for(const cid of chatIds()){const p=CH[cid].info.push&&CH[cid].info.push[ME.uid];if((!p||p.t!==c.t||p.k!==c.k||p.v!==PV)&&PUSH.sent[cid]!==c.t&&members(cid).includes(ME.uid)){PUSH.sent[cid]=c.t;db.ref('chats/'+cid+'/info/push/'+ME.uid).set({t:c.t,k:c.k,v:PV}).catch(()=>{delete PUSH.sent[cid];});}}
   if(!PUSH.on)return;
   const m={names:{},quiet:{}};for(const cid of chatIds()){const n=chatName(cid);if(n&&n!=='…'&&n!=='Lädt …')m.names[cid]=n;const f=(SET.folders||[]).find(x=>x.name===folderOf(cid));if(f&&f.quiet)m.quiet[cid]=[f.from,f.to];}
   const s=JSON.stringify(m);if(s!==PUSH.meta){PUSH.meta=s;if(NAT)NAT.setMeta(s);else kvPut('meta',m).catch(()=>{PUSH.meta='';});}
@@ -861,7 +917,7 @@ async function pushSend(p,o){const key=await crypto.subtle.importKey('raw',unb64
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(o))));const a=new Uint8Array(12+ct.length);a.set(iv);a.set(ct,12);
   return fetch(NTFY+'/'+p.t+'?firebase=no',{method:'POST',body:b64(a),keepalive:true});}
 function pushTo(cid,kind,x){const all=(CH[cid]&&CH[cid].info&&CH[cid].info.push)||{};const o=Object.assign({k:kind,c:cid,n:ME.name,t:Date.now()},x);if(isGroup(cid))o.g=chatName(cid);if(o.b)o.b=Array.from(o.b).slice(0,160).join('');
-  others(cid).forEach(u=>{const p=all[u];if(p&&p.t&&p.k)pushSend(p,o).catch(()=>{});});}
+  others(cid).forEach(u=>{const p=all[u];if(p&&p.t&&p.k&&(kind!=='del'||p.v>=2))pushSend(p,o).catch(()=>{});});}
 async function pushTest(){if(!SET.push){toast('Zuerst einschalten');return;}try{const r=await pushSend(SET.push,{k:'test',t:Date.now()});toast(r.ok?'Test gesendet – die Meldung sollte gleich oben erscheinen':r.status===429?'Tageslimit erreicht – morgen wieder möglich':'Test nicht möglich: '+r.status);}catch(e){toast('Test nicht möglich: '+e.message);}}
 function clearNotes(tag){if(NAT){NAT.clear(tag);return;}if(PUSH.reg&&PUSH.reg.getNotifications)PUSH.reg.getNotifications({tag:tag}).then(a=>a.forEach(n=>n.close())).catch(()=>{});}
 function openWanted(){if(!OPENCID||!UC[OPENCID]||!CH[OPENCID]||!CH[OPENCID].info)return;const c=OPENCID;OPENCID='';try{history.replaceState(history.state,'',location.pathname);}catch(e){}if(screen==='chat'&&curId===c)return;if(modalOpen)closeSheet(()=>go('chat',c));else go('chat',c);}
@@ -1153,7 +1209,16 @@ document.addEventListener('click',async e=>{
   case 'domedit':{const m=M();const t=$('#meText').value.trim();if(!m||!t)return;db.ref('messages/'+cid+'/'+m.id).update({text:t,edited:true,user:ME.uid}).catch(x=>toast('Ändern fehlgeschlagen: '+x.message));closeSheet();break;}
   case 'mremind':{const m=M();if(m)sheetRemind(cid,m);break;}
   case 'doremind':{const t=$('#tText').value.trim(),at=readTime();if(!at||at<=Date.now()){toast('Bitte eine Zeit in der Zukunft wählen');return;}setSetting('later/'+uid8(),{type:'remind',cid:cid,text:t||'Antworten',at:at});closeSheet();toast('Erinnerung am '+fmtD(at)+' um '+fmtHM(at));break;}
-  case 'mdelall':{const m=M();if(!m||!confirm('Diese Nachricht für alle löschen?'))return;db.ref('messages/'+cid+'/'+m.id).update({deleted:true,text:'',img:null,rp:null,fwd:null,kind:null,file:null,name:null,size:null,dur:null,lat:null,lng:null,acc:null,cu:null,cn:null,user:ME.uid}).catch(x=>toast('Löschen fehlgeschlagen: '+x.message));if(m.file){db.ref('files/'+cid+'/'+m.id).remove().catch(()=>{});delete FILES[m.id];}closeSheet();break;}
+  case 'mdelall':{const m=M();if(!m||!confirm('Diese Nachricht bei dir und bei allen anderen löschen? Es bleibt kein Hinweis zurück.'))return;db.ref('messages/'+cid+'/'+m.id).remove().then(()=>{toast('Bei allen gelöscht');pushTo(cid,'del',{i:m.id});}).catch(x=>toast('Löschen fehlgeschlagen: '+x.message));if(m.file){db.ref('files/'+cid+'/'+m.id).remove().catch(()=>{});delete FILES[m.id];}closeSheet();break;}
+  case 'delboth':{const g=isGroup(cid),n=chatName(cid);
+    if(!confirm(g?'Alle deine Nachrichten in «'+n+'» bei allen löschen? Es bleibt kein Hinweis zurück.':'Chat mit «'+n+'» löschen? Bei dir verschwindet alles. Bei '+n+' verschwinden alle Nachrichten, die du gesendet hast. Es bleibt kein Hinweis zurück.'))return;
+    toast('Wird gelöscht …');try{const z=await delMine(cid);
+      if(g){closeSheet();}else{const up={};up['userChats/'+ME.uid+'/'+cid]=null;up['settings/'+ME.uid+'/cleared/'+cid]=Date.now();await db.ref().update(up);closeSheet(()=>{if(screen==='chat'&&curId===cid)history.back();});}
+      toast(z+(z===1?' Nachricht':' Nachrichten')+' bei allen gelöscht');}catch(x){toast('Löschen fehlgeschlagen: '+x.message);}break;}
+  case 'sclear':query='';DS=null;render();break;
+  case 'hit':openAt(el.dataset.id,+el.dataset.t,el.dataset.m);break;
+  case 'godate':sheet('<h2>Zu einem Datum springen</h2><label class="f">Datum<input type="date" id="jDate" value="'+isoDate(Date.now())+'" max="'+isoDate(Date.now())+'"></label><button class="btn" data-act="dogodate">Anzeigen</button><button class="btn sec" data-act="close">Abbrechen</button>');break;
+  case 'dogodate':{const p=$('#jDate').value.split('-');if(p.length!==3){toast('Bitte Datum wählen');return;}const t=new Date(+p[0],p[1]-1,+p[2]).getTime();closeSheet(()=>openAt(cid,t,''));break;}
   case 'mdelme':{const m=M();if(!m)return;setSetting('hidden/'+cid+'/'+m.id,true);closeSheet();break;}
   case 'mfwd':sheetForward();break;
   case 'dofwd':{const m=M();const ids=Array.from(document.querySelectorAll('.fwdc:checked')).map(x=>x.value);if(!m){closeSheet();break;}if(!ids.length){toast('Bitte mindestens einen Chat antippen');return;}let pl=null;if(m.file){try{const f=await getFile(cid,m.id);if(f)pl={data:f.data,mime:f.mime||''};}catch(x){}if(!pl){toast('Datei nicht gefunden');return;}}closeSheet(()=>{ids.forEach(id=>sendMsg(id,Object.assign(copyFields(m),{fwd:true}),pl));toast('Weitergeleitet an '+ids.length+' Chat'+(ids.length>1?'s':''));});break;}
@@ -1195,9 +1260,10 @@ document.addEventListener('click',async e=>{
   }
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='q'){query=e.target.value;const lb=$('#listBody');if(lb)lb.innerHTML=listBody();}
+  if(e.target.id==='q'){query=e.target.value;DS=null;const x=$('#qx');if(x)x.hidden=!query;const lb=$('#listBody');if(lb)lb.innerHTML=listBody();}
   if(e.target.id==='draft'){drafts[curId]=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(130,e.target.scrollHeight)+'px';}
 });
+document.addEventListener('change',e=>{if(e.target.id==='qd'&&e.target.value){const p=e.target.value.split('-');query=p[2]+'.'+p[1]+'.'+p[0];DS=null;render();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fPhone'){e.preventDefault();const b=document.querySelector('[data-act=dofind]');if(b)b.click();}});
 window.addEventListener('pagehide',()=>{if(CALL)hangUp();});
 document.addEventListener('paste',e=>{if(!e.target||e.target.id!=='draft')return;const fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length&&String(fs[0].type).startsWith('image/')){e.preventDefault();pickTarget='msg';handleImage(fs[0]);}});

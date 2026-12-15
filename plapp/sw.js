@@ -1,4 +1,4 @@
-// Plapp v9 – Meldungen aufs Handy. © F. Diliberto
+// Plapp v10 – Meldungen aufs Handy. © F. Diliberto
 'use strict';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
@@ -17,6 +17,7 @@ async function onPush(e){
   if(j&&j.event==='subscription_expiring'){return self.registration.showNotification('Plapp',Object.assign({},BASE,{body:'Bitte Plapp einmal öffnen, damit Meldungen weiter ankommen.',tag:'exp',data:{}}));}
   try{p=await decode(j.message.message);}catch(x){}
   if(!p)return self.registration.showNotification('Plapp',Object.assign({},BASE,{body:'Neue Nachricht',tag:'neu',data:{}}));
+  if(p.k==='del'){const ns=await self.registration.getNotifications({tag:'msg_'+p.c});for(const n of ns){const ids=(n.data&&n.data.ids)||[];if(p.i==='*'||ids.includes(p.i))n.close();}return;}
   const apple=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&!/Chrome|Firefox/.test(navigator.userAgent);
   const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   if(p.k!=='test'&&!apple&&cs.some(c=>c.visibilityState==='visible'))return;
@@ -41,7 +42,7 @@ async function onPush(e){
       await self.registration.showNotification(name,o);
     }
   }
-  o.tag='msg_'+p.c;const old=await self.registration.getNotifications({tag:o.tag});if(old.length)o.data.n=((old[0].data&&old[0].data.n)||1)+1;
+  o.tag='msg_'+p.c;const old=await self.registration.getNotifications({tag:o.tag});o.data.ids=((old[0]&&old[0].data&&old[0].data.ids)||[]).concat(p.i||'');if(old.length)o.data.n=((old[0].data&&old[0].data.n)||1)+1;
   o.body=(p.g?p.n+': ':'')+(p.b||'Neue Nachricht');
   if(q)o.silent=true;else{o.renotify=true;o.vibrate=[200,100,200];}
   return self.registration.showNotification(name+(o.data.n>1?' ('+o.data.n+' neue)':''),o);
