@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Me estoy cagando</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Encuentra gratis el váter más cercano donde te dejan entrar.">
+<meta name="app-version" content="v2"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
+<meta name="theme-color" content="#ffcf24"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Me cago">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ama:#ffcf24;--tin:#3f1f0a;--mar:#5b2f12;--gris:#6f5440;--raya:#e4d3bf;--cla:#f6e9d8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tin);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%;background:var(--ama) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='%23f6bd00'%3E%3Cg id='a'%3E%3Cellipse cx='38' cy='52' rx='24' ry='9'/%3E%3Cellipse cx='38' cy='39' rx='17' ry='8'/%3E%3Cpath d='M27 31q0-7 9-9 6-2 4-9 11 5 10 15-2 7-12 7-11 0-11-4z'/%3E%3C/g%3E%3Cuse href='%23a' transform='translate(75 72) rotate(12 38 38)'/%3E%3C/svg%3E")}
+main{max-width:520px;margin:0 auto;padding:12px 16px 28px}
+button,.btn,input,textarea,select{font:inherit;border-radius:14px;min-height:48px}
+button,.btn{border:0;cursor:pointer;font-weight:700;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:var(--mar);color:#fff;line-height:1.25}
+:focus-visible{outline:3px solid #0a4fa8;outline-offset:2px}
+[hidden]{display:none!important}
+.barra{display:flex;justify-content:space-between;gap:10px}
+select{border:0;background:#fff;color:var(--tin);font-weight:700;padding:8px 10px;max-width:60%}
+h1{font-size:34px;line-height:1.05;margin:14px 0 4px;font-weight:900;text-align:center}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;overflow-wrap:anywhere}h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 10px}
+.caca{display:block;width:100%;background:none;color:var(--tin);padding:0 0 4px}
+.caca svg{display:block;width:min(270px,74vw);height:auto;margin:0 auto}
+.caca b{display:block;background:var(--mar);color:#fff;border-radius:18px;font-size:25px;font-weight:900;padding:18px 12px;line-height:1.15}
+.caca:active svg{transform:scale(.95)}
+.tar{background:#fff;border-radius:22px;padding:18px;margin-top:14px}
+.centro{text-align:center}
+.mini{display:block;width:104px;height:auto;margin:0 auto 8px}
+.tiembla{animation:t .35s ease-in-out infinite alternate}@keyframes t{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.ciudad{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.ciudad span{overflow-wrap:anywhere;min-width:0}.ciudad button{flex:none;min-height:44px}
+.dist{font-size:52px;font-weight:900;line-height:1}
+.sub{color:var(--gris);font-weight:700;margin-bottom:10px}
+.A{color:#0b7034}.B{color:#075c9c}.C{color:#a33f00}.acc{font-weight:800;margin-bottom:4px}
+.det{color:var(--gris);font-size:15px}
+.lleva{width:100%;font-size:25px;font-weight:900;min-height:76px}
+.fila{display:flex;gap:8px;margin-top:8px}.fila>*{flex:1 1 0;min-width:0;padding:8px 5px;font-size:15px}
+.claro{background:var(--cla);color:var(--tin)}.sel{background:var(--mar);color:#fff}
+.ancho{width:100%;margin-top:8px}
+.nota{background:var(--cla);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.av{background:#ffe3d6;border-radius:12px;padding:10px 12px;font-size:15px}
+ul{list-style:none;margin:0;padding:0}
+#lista button{width:100%;background:none;color:var(--tin);border-radius:0;border-bottom:1px solid var(--raya);justify-content:space-between;text-align:left;gap:12px;padding:11px 0}
+#lista b{flex:none;font-size:19px}#lista small{display:block;font-weight:400;font-size:15px;color:var(--gris)}#lista span{min-width:0;overflow-wrap:anywhere}
+input[type=text],textarea{width:100%;border:2px solid #a58a72;padding:10px 12px;background:#fff;color:var(--tin)}textarea{min-height:96px;display:block}
+label.op{display:flex;gap:12px;align-items:center;min-height:48px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--mar);flex:none;margin:0}
+.mio{border-bottom:1px solid var(--raya);padding:12px 0;overflow-wrap:anywhere}
+.capa{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
+.capa>div{max-width:520px;margin:0 auto;padding:14px 16px 40px}.capa h1{font-size:28px;text-align:left}
+.cierra{width:100%;margin-top:22px}
+.frase{background:var(--ama);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:22px;font-weight:800;line-height:1.25}.frase small{display:block;font-size:14px;font-weight:600}
+footer{text-align:center;margin-top:20px;font-size:14px}footer button{background:none;color:var(--tin);text-decoration:underline;font-weight:400;font-size:14px}footer a{color:var(--tin)}
+@media(prefers-reduced-motion:reduce){.tiembla{animation:none}}
+@media print{.capa,button,.btn,select{display:none!important}footer button{display:inline!important}body{background:#fff}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mierda" viewBox="0 0 240 206">
+<g fill="#8a4b1f"><rect x="14" y="134" width="212" height="66" rx="33"/><rect x="38" y="90" width="164" height="62" rx="31"/><path d="M66 82c0-24 22-29 38-36 13-6 13-21 7-40 32 8 54 32 50 60 12 6 17 15 13 25-5 12-28 16-54 16-32 0-54-6-54-25z"/></g>
+<g fill="none" stroke="#6b3613" stroke-width="7" stroke-linecap="round"><path d="M50 146q62 16 132 0"/><path d="M78 102q44 12 84-2"/></g>
+<g fill="none" stroke="#b9743f" stroke-width="8" stroke-linecap="round"><path d="M34 160q2-9 11-12"/><path d="M57 112q2-8 9-10"/><path d="M86 76q3-9 14-13"/></g>
+<circle cx="92" cy="122" r="19" fill="#fff"/><circle cx="150" cy="122" r="19" fill="#fff"/><circle cx="96" cy="126" r="8" fill="#2a1204"/><circle cx="146" cy="126" r="8" fill="#2a1204"/>
+<g stroke="#2a1204" stroke-width="7" stroke-linecap="round"><path d="M72 94l28 9M170 94l-28 9"/></g>
+<rect x="88" y="158" width="66" height="26" rx="11" fill="#fff" stroke="#2a1204" stroke-width="6"/><path d="M105 158v26M121 158v26M137 158v26M89 171h64" stroke="#2a1204" stroke-width="4"/>
+<path d="M206 62q16 20 0 28-16-8 0-28zM30 70q13 17 0 23-13-6 0-23z" fill="#36a3e0"/></symbol></svg>
+<main>
+<div class="barra"><select id="len" aria-label="Idioma / Sprache / Language"><option value="es">Español</option><option value="de">Deutsch</option><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option></select><button id="menu" type="button" data-t="aj"></button></div>
+<h1>Me estoy cagando</h1>
+<section id="inicio"><button class="caca" id="ya" type="button"><svg viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><b data-t="ya"></b></button>
+ <form class="tar" id="fdir"><label for="dir"><b data-t="enque"></b></label><input type="text" id="dir" autocomplete="off" style="margin-top:8px"><button class="ancho claro" type="submit" data-t="buscaahi"></button></form></section>
+<section class="tar centro" id="busca" aria-live="polite" hidden><svg class="mini tiembla" viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><h2 id="paso"></h2><p class="det" data-t="aprieta"></p></section>
+<section class="tar" id="fallo" aria-live="polite" hidden><h2 id="ftit"></h2><p id="ftxt"></p><button class="ancho" id="volver" type="button" data-t="atras"></button></section>
+<section id="res" hidden>
+ <div class="tar"><div class="ciudad"><span id="donde"></span><button class="claro" id="cambia" type="button" data-t="cambiar"></button></div></div>
+ <div class="tar"><p class="av" id="aviso" hidden></p><div class="dist" id="d"></div><p class="sub" id="m"></p><h2 id="n"></h2><p class="acc" id="a"></p><p class="det" id="x"></p><p class="nota" id="minota" hidden></p>
+  <a class="btn lleva" id="ir" target="_blank" rel="noopener" data-t="lleva"></a>
+  <div class="fila"><button class="claro" id="otro" type="button" data-t="otro"></button><button class="claro" id="pide" type="button" data-t="frase"></button></div></div>
+ <div class="tar"><h2 data-t="como"></h2><div class="fila" id="notas"><button class="claro" data-v="3" type="button" data-t="v3"></button><button class="claro" data-v="2" type="button" data-t="v2"></button><button class="claro" data-v="1" type="button" data-t="v1"></button></div>
+  <div id="escribe" hidden><textarea id="txt" maxlength="400" style="margin-top:8px"></textarea><div class="fila"><button id="gnota" type="button" data-t="guardar"></button><button class="claro" id="comp" type="button" data-t="compartir"></button></div></div>
+  <button class="ancho claro" id="mal" type="button" data-t="nodejan"></button><p id="nmsg" role="status"></p></div>
+ <div class="tar"><h2 data-t="cerca"></h2><ul id="lista"></ul><button class="ancho claro" id="denuevo" type="button" data-t="denuevo"></button></div>
+</section>
+<button class="ancho" id="bares" type="button" style="margin-top:14px" hidden></button>
+<a class="btn ancho" id="gm" target="_blank" rel="noopener" style="margin-top:14px" data-t="gm"></a>
+<footer><button id="ver" type="button">Me estoy cagando v2 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+</main>
+<div class="capa" id="c-pedir" hidden><div><h1 data-t="ensena"></h1><div id="frases"></div><button class="cierra" type="button" data-t="atras"></button></div></div>
+<div class="capa" id="c-ajustes" hidden><div><h1 data-t="aj"></h1>
+ <h3 data-t="para"></h3><label class="op"><input type="radio" name="sx" value="h"><span data-t="hom"></span></label><label class="op"><input type="radio" name="sx" value="m"><span data-t="muj"></span></label><label class="op"><input type="radio" name="sx" value="t"><span data-t="todos"></span></label>
+ <h3 data-t="dinero"></h3><label class="op"><input type="checkbox" id="fG"><span data-t="solog"></span></label>
+ <h3 data-t="sitios"></h3><div id="mios"></div>
+ <h3 data-t="nuevo"></h3><form id="fg"><input type="text" id="gn" autocomplete="off"><button class="ancho" type="submit" data-t="gsitio"></button></form><p id="gmsg" role="status"></p>
+ <h3 data-t="pasar"></h3><button class="ancho" id="cop" type="button" style="margin:0 0 8px" data-t="copiar"></button><textarea id="pega"></textarea><button class="ancho" id="mete" type="button" data-t="anadir"></button><p id="cmsg" role="status"></p>
+ <h3 data-t="cero"></h3><button class="ancho" id="cero" type="button" style="margin:0" data-t="borratodo"></button>
+ <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v2 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+<div class="capa" id="c-version" hidden><div><h1 data-t="seguir"></h1><p data-t="seguir2"></p><textarea id="vt" readonly style="min-height:200px"></textarea><button class="ancho" id="vc" type="button" data-t="copiatxt"></button><p id="vmsg" role="status"></p><a class="btn ancho" id="vapp" target="_blank" rel="noopener" data-t="capp"></a><a class="btn ancho" href="https://claude.ai/new" target="_blank" rel="noopener" data-t="cweb"></a><button class="cierra" type="button" data-t="atras"></button></div></div>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},V='v2',ST='18.12.2026',K='mecago_v2';
+// ---- idiomas: es, de, en, it, fr
+var LE=['es','de','en','it','fr'],X={
+aj:['Ajustes','Einstellungen','Settings','Impostazioni','Réglages'],
+ya:['¡Busca un váter ya!','Sofort ein WC finden!','Find a toilet now!','Trova subito un bagno!','Trouver un WC, vite !'],
+enque:['¿En qué ciudad estás?','In welcher Stadt bist du?','Which city are you in?','In che città sei?','Dans quelle ville es-tu ?'],
+ejem:['Ciudad, o calle y ciudad','Stadt oder Strasse und Stadt','City, or street and city','Città, o via e città','Ville, ou rue et ville'],
+buscaahi:['Buscar en esta ciudad','In dieser Stadt suchen','Search in this city','Cerca in questa città','Chercher dans cette ville'],
+aprieta:['Aprieta. Son unos segundos.','Halt durch. Es dauert nur Sekunden.','Hold on. Just a few seconds.','Resisti. Bastano pochi secondi.','Tiens bon. Quelques secondes.'],
+b1:['Buscando dónde estás …','Ich suche deinen Standort …','Finding where you are …','Cerco dove sei …','Je cherche où tu es …'],
+b2:['Buscando un váter …','Ich suche ein WC …','Looking for a toilet …','Cerco un bagno …','Je cherche un WC …'],
+b3:['Nada muy cerca. Miro más lejos …','Nichts ganz nah. Ich suche weiter weg …','Nothing very close. Looking further …','Niente di vicino. Cerco più lontano …','Rien tout près. Je cherche plus loin …'],
+b4:['Buscando la ciudad …','Ich suche die Stadt …','Finding the city …','Cerco la città …','Je cherche la ville …'],
+atras:['Volver','Zurück','Back','Indietro','Retour'],
+cambiar:['Cambiar','Ändern','Change','Cambia','Changer'],
+estas:['Estás en','Du bist in','You are in','Sei a','Tu es à'],
+busen:['Buscando en','Suche in','Searching in','Ricerca a','Recherche à'],
+tuub:['Tu ubicación','Dein Standort','Your location','La tua posizione','Ta position'],
+lleva:['Llévame','Bring mich hin','Take me there','Portami lì','Emmène-moi'],
+otro:['Otro váter','Anderes WC','Another one','Un altro','Un autre'],
+frase:['Pedir permiso','Um Erlaubnis bitten','Ask politely','Chiedi il permesso','Demander la permission'],
+como:['¿Cómo estaba?','Wie war es?','How was it?','Com’era?','C’était comment ?'],
+v3:['Limpio','Sauber','Clean','Pulito','Propre'],v2:['Regular','Geht so','So-so','Così così','Moyen'],v1:['Asqueroso','Eklig','Disgusting','Schifoso','Dégoûtant'],
+escr:['Escribe algo, si quieres','Schreib etwas dazu, wenn du willst','Write something if you like','Scrivi qualcosa, se vuoi','Écris quelque chose si tu veux'],
+guardar:['Guardar nota','Bewertung speichern','Save rating','Salva voto','Enregistrer'],compartir:['Compartir','Teilen','Share','Condividi','Partager'],
+guardado:['Guardado.','Gespeichert.','Saved.','Salvato.','Enregistré.'],noguarda:['Este móvil no deja guardar datos.','Dieses Handy lässt kein Speichern zu.','This phone does not allow saving.','Questo telefono non permette di salvare.','Ce téléphone ne permet pas d’enregistrer.'],
+nodejan:['No me dejaron entrar','Ich durfte nicht rein','They did not let me in','Non mi hanno fatto entrare','On ne m’a pas laissé entrer'],
+cerca:['Otros cerca','Weitere in der Nähe','Others nearby','Altri vicino','Autres à proximité'],ningun:['No hay más.','Keine weiteren.','No others.','Non ce ne sono altri.','Aucun autre.'],
+denuevo:['Buscar otra vez','Neu suchen','Search again','Cerca di nuovo','Chercher à nouveau'],
+bsi:['Enseñar también bares y restaurantes','Auch Bars und Restaurants zeigen','Show bars and restaurants too','Mostra anche bar e ristoranti','Montrer aussi bars et restaurants'],bno:['Quitar bares y restaurantes','Bars und Restaurants ausblenden','Hide bars and restaurants','Nascondi bar e ristoranti','Masquer bars et restaurants'],
+gm:['Buscar en Google Maps','In Google Maps suchen','Search in Google Maps','Cerca su Google Maps','Chercher sur Google Maps'],
+gratisapp:['App gratis. Datos:','Gratis-App. Daten:','Free app. Data:','App gratuita. Dati:','Appli gratuite. Données :'],
+ensena:['Enseña esta pantalla','Zeig diesen Bildschirm','Show this screen','Mostra questa schermata','Montre cet écran'],
+para:['Váteres para','WCs für','Toilets for','Bagni per','Toilettes pour'],hom:['Hombres','Männer','Men','Uomini','Hommes'],muj:['Mujeres','Frauen','Women','Donne','Femmes'],todos:['Enseñar todos','Alle zeigen','Show all','Mostra tutti','Tout montrer'],
+dinero:['Precio','Preis','Price','Prezzo','Prix'],solog:['Solo váteres gratis','Nur kostenlose WCs','Free toilets only','Solo bagni gratis','Seulement les WC gratuits'],
+sitios:['Mis notas y sitios','Meine Bewertungen und Orte','My ratings and places','I miei voti e luoghi','Mes notes et lieux'],nada:['Todavía no hay ninguno.','Noch keine vorhanden.','None yet.','Ancora nessuno.','Aucun pour l’instant.'],
+nuevo:['Añadir un váter donde estoy ahora','WC an meinem Standort hinzufügen','Add a toilet where I am now','Aggiungi un bagno dove sono ora','Ajouter un WC là où je suis'],nomb:['Nombre del sitio','Name des Ortes','Name of the place','Nome del posto','Nom du lieu'],gsitio:['Guardar este sitio','Diesen Ort speichern','Save this place','Salva questo posto','Enregistrer ce lieu'],mivat:['Mi váter','Mein WC','My toilet','Il mio bagno','Mon WC'],noub:['No llega tu ubicación.','Kein Standort verfügbar.','No location available.','Posizione non disponibile.','Position indisponible.'],
+pasar:['Pasar mis notas a otro móvil','Bewertungen auf ein anderes Handy übertragen','Move my ratings to another phone','Passa i voti a un altro telefono','Transférer mes notes sur un autre téléphone'],copiar:['Copiar mis notas','Meine Bewertungen kopieren','Copy my ratings','Copia i miei voti','Copier mes notes'],pegaq:['En el otro móvil, pega aquí el texto copiado','Auf dem anderen Handy den kopierten Text hier einfügen','On the other phone, paste the copied text here','Sull’altro telefono, incolla qui il testo copiato','Sur l’autre téléphone, colle ici le texte copié'],anadir:['Añadir el texto pegado','Eingefügten Text übernehmen','Add the pasted text','Aggiungi il testo incollato','Ajouter le texte collé'],anadido:['Añadido.','Übernommen.','Added.','Aggiunto.','Ajouté.'],novale:['Ese texto no vale. Cópialo otra vez.','Dieser Text passt nicht. Bitte neu kopieren.','That text does not work. Copy it again.','Testo non valido. Copialo di nuovo.','Ce texte ne convient pas. Copie-le à nouveau.'],
+copiado:['Copiado.','Kopiert.','Copied.','Copiato.','Copié.'],nocopia:['No se pudo copiar.','Kopieren ging nicht.','Could not copy.','Copia non riuscita.','Copie impossible.'],
+cero:['Empezar de cero','Von vorne beginnen','Start over','Ricomincia da zero','Recommencer à zéro'],borratodo:['Borrar todo lo guardado','Alles Gespeicherte löschen','Delete everything saved','Cancella tutto','Tout supprimer'],seguro:['¿Seguro? Pulsa otra vez','Sicher? Nochmals tippen','Sure? Tap again','Sicuro? Tocca di nuovo','Sûr ? Touche encore'],borrado:['Todo borrado','Alles gelöscht','All deleted','Tutto cancellato','Tout est supprimé'],
+priv:['Tu ubicación se envía a servicios de mapas (OpenStreetMap) solo para buscar. Tus notas se quedan en este móvil.','Dein Standort geht nur für die Suche an Kartendienste (OpenStreetMap). Deine Bewertungen bleiben auf diesem Handy.','Your location is sent to map services (OpenStreetMap) only to search. Your ratings stay on this phone.','La tua posizione va ai servizi di mappe (OpenStreetMap) solo per la ricerca. I tuoi voti restano su questo telefono.','Ta position est envoyée aux services de cartes (OpenStreetMap) uniquement pour chercher. Tes notes restent sur ce téléphone.'],
+seguir:['Seguir con esta app','An dieser App weiterarbeiten','Keep working on this app','Continua con questa app','Continuer cette appli'],seguir2:['Copia este texto y pégalo en Claude.','Kopiere diesen Text und füge ihn in Claude ein.','Copy this text and paste it into Claude.','Copia questo testo e incollalo in Claude.','Copie ce texte et colle-le dans Claude.'],copiatxt:['Copiar el texto','Text kopieren','Copy the text','Copia il testo','Copier le texte'],capp:['Abrir la app de Claude','Claude-App öffnen','Open the Claude app','Apri l’app Claude','Ouvrir l’appli Claude'],cweb:['Claude en el navegador','Claude im Browser','Claude in the browser','Claude nel browser','Claude dans le navigateur'],
+f1:['No sé dónde estás','Ich weiss nicht, wo du bist','I can’t tell where you are','Non so dove sei','Je ne sais pas où tu es'],f1a:['El móvil no deja ver tu ubicación. Vuelve y escribe tu ciudad, o usa Google Maps.','Das Handy gibt den Standort nicht frei. Geh zurück und schreib deine Stadt, oder nimm Google Maps.','The phone is not sharing your location. Go back and type your city, or use Google Maps.','Il telefono non mostra la posizione. Torna indietro e scrivi la città, o usa Google Maps.','Le téléphone ne partage pas ta position. Reviens et écris ta ville, ou utilise Google Maps.'],f1b:['No llega la señal. Mira si la ubicación está encendida, o vuelve y escribe tu ciudad.','Kein Signal. Prüfe, ob der Standort eingeschaltet ist, oder geh zurück und schreib deine Stadt.','No signal. Check that location is on, or go back and type your city.','Nessun segnale. Controlla che la posizione sia attiva, o torna indietro e scrivi la città.','Pas de signal. Vérifie que la position est activée, ou reviens et écris ta ville.'],
+f2:['No encuentro esa ciudad','Ich finde diese Stadt nicht','I can’t find that city','Non trovo quella città','Je ne trouve pas cette ville'],f2a:['Vuelve y escríbela de otra forma, o usa Google Maps.','Geh zurück und schreib sie anders, oder nimm Google Maps.','Go back and spell it differently, or use Google Maps.','Torna indietro e scrivila in un altro modo, o usa Google Maps.','Reviens et écris-la autrement, ou utilise Google Maps.'],
+f3:['No hay conexión con el mapa','Keine Verbindung zur Karte','No connection to the map','Nessuna connessione alla mappa','Pas de connexion à la carte'],f3a:['Usa Google Maps aquí abajo, o prueba otra vez.','Nimm unten Google Maps oder versuch es nochmals.','Use Google Maps below, or try again.','Usa Google Maps qui sotto, o riprova.','Utilise Google Maps ci-dessous, ou réessaie.'],
+f4:['No encuentro ninguno cerca','Ich finde keins in der Nähe','I can’t find one nearby','Non ne trovo nessuno vicino','Je n’en trouve aucun à proximité'],f4a:['Aquí no hay ninguno apuntado que encaje. Prueba los botones de abajo.','Hier ist kein passendes eingetragen. Versuch die Knöpfe unten.','No matching one is listed here. Try the buttons below.','Qui non ce n’è uno adatto. Prova i pulsanti qui sotto.','Aucun ne correspond ici. Essaie les boutons ci-dessous.'],
+av1:['Sin conexión: esto es de tu última búsqueda.','Keine Verbindung: Das ist von deiner letzten Suche.','Offline: this is from your last search.','Senza connessione: è la tua ultima ricerca.','Hors ligne : c’est ta dernière recherche.'],av2:['Cerca no encuentro ninguno abierto ahora. Prueba también Google Maps.','In der Nähe ist jetzt keins offen. Versuch auch Google Maps.','None nearby is open now. Try Google Maps too.','Vicino non ce n’è uno aperto ora. Prova anche Google Maps.','Aucun n’est ouvert à proximité. Essaie aussi Google Maps.'],av3:['Tu ubicación es poco exacta. La distancia puede fallar.','Dein Standort ist ungenau. Die Distanz kann falsch sein.','Your location is imprecise. The distance may be off.','La posizione è poco precisa. La distanza può essere sbagliata.','Ta position est peu précise. La distance peut être fausse.'],
+wc:['Váter público','Öffentliches WC','Public toilet','Bagno pubblico','Toilettes publiques'],wc2:['Váter','WC','Toilet','Bagno','Toilettes'],
+qlib:['Entrada libre','Freier Zutritt','Free to enter','Ingresso libero','Accès libre'],qpub:['Abierto al público, según el mapa','Laut Karte öffentlich','Public, according to the map','Pubblico, secondo la mappa','Public, d’après la carte'],qloc:['Deja usar el baño a todos','Alle dürfen das WC benutzen','Lets everyone use the toilet','Il bagno è aperto a tutti','WC ouvert à tous'],qcli:['Solo clientes: pide permiso o un café','Nur Gäste: frag oder bestell einen Kaffee','Customers only: ask, or buy a coffee','Solo clienti: chiedi o prendi un caffè','Clients seulement : demande ou prends un café'],qped:['Pide permiso o un café','Frag oder bestell einen Kaffee','Ask, or buy a coffee','Chiedi o prendi un caffè','Demande ou prends un café'],qsue:['Se suele poder entrar sin preguntar','Meist kann man ohne Fragen hinein','You can usually just walk in','Di solito si entra senza chiedere','On peut souvent entrer sans demander'],qsin:['baño sin confirmar','WC nicht bestätigt','toilet not confirmed','bagno non confermato','WC non confirmé'],qmio:['Guardado por ti','Von dir gespeichert','Saved by you','Salvato da te','Enregistré par toi'],
+cer:['Ahora cerrado','Jetzt geschlossen','Closed now','Ora chiuso','Fermé maintenant'],abi:['Abierto ahora','Jetzt offen','Open now','Aperto ora','Ouvert maintenant'],hsc:['Horario sin confirmar','Öffnungszeit nicht bestätigt','Hours not confirmed','Orario non confermato','Horaires non confirmés'],pag:['De pago','Kostet etwas','Paid','A pagamento','Payant'],gra:['Gratis','Gratis','Free','Gratis','Gratuit'],
+m1:['1 minuto andando','1 Minute zu Fuss','1 minute on foot','1 minuto a piedi','1 minute à pied'],mx:['unos # minutos andando','etwa # Minuten zu Fuss','about # minutes on foot','circa # minuti a piedi','environ # minutes à pied'],coche:['mejor en coche','besser mit dem Auto','better by car','meglio in auto','mieux en voiture'],desde:['desde','ab','from','da','depuis'],
+borrar:['Borrar','Löschen','Delete','Cancella','Supprimer'],cambn:['Cambiar','Ändern','Change','Cambia','Modifier'],otravez:['Volver a enseñarlo','Wieder zeigen','Show it again','Mostralo di nuovo','Montrer à nouveau'],
+restaurant:['Restaurante','Restaurant','Restaurant','Ristorante','Restaurant'],cafe:['Cafetería','Café','Café','Caffè','Café'],bar:['Bar','Bar','Bar','Bar','Bar'],pub:['Bar','Pub','Pub','Pub','Pub'],fast_food:['Comida rápida','Schnellimbiss','Fast food','Fast food','Restauration rapide'],hospital:['Hospital','Spital','Hospital','Ospedale','Hôpital'],library:['Biblioteca','Bibliothek','Library','Biblioteca','Bibliothèque'],townhall:['Ayuntamiento','Rathaus','Town hall','Municipio','Mairie'],fuel:['Gasolinera','Tankstelle','Petrol station','Benzinaio','Station-service'],department_store:['Grandes almacenes','Warenhaus','Department store','Grandi magazzini','Grand magasin'],mall:['Centro comercial','Einkaufszentrum','Shopping centre','Centro commerciale','Centre commercial'],station:['Estación','Bahnhof','Station','Stazione','Gare'],local:['Local','Lokal','Venue','Locale','Établissement']};
+var S={len:'es',sx:'t',c:false,g:false,notas:{},mal:{},mios:[],cache:null,permiso:false};
+try{var gu=JSON.parse(localStorage.getItem(K));if(gu)for(var k0 in S)if(gu[k0]!==undefined&&gu[k0]!==null)S[k0]=gu[k0]}catch(e){}
+if(LE.indexOf(S.len)<0)S.len='es';
+function guarda(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
+function t(k){return X[k]?X[k][LE.indexOf(S.len)]:''}
+function idioma(){document.documentElement.lang=S.len;$('len').value=S.len;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.getAttribute('data-t'))});
+ [['dir','ejem'],['txt','escr'],['gn','nomb'],['pega','pegaq']].forEach(function(p){$(p[0]).placeholder=t(p[1]);$(p[0]).setAttribute('aria-label',t(p[1]))});barra()}
+// ---- horarios: true abierto, false cerrado, null no se sabe
+var DI=['Su','Mo','Tu','We','Th','Fr','Sa'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function abierto(h,f){
+ if(!h)return null;h=h.trim();if(/^24\/7$/.test(h))return true;
+ var R=[],mal=false;
+ h.split(/\s*;\s*/).forEach(function(g){if(!g)return;
+  g.replace(/(\d\d:\d\d\+?)\s*,\s*(?=[A-Z])/g,'$1\u0001').split('\u0001').forEach(function(p,i){
+   p=p.trim().replace(/\b(PH|SH)\s*,\s*/g,'').replace(/,\s*(PH|SH)\b/g,'');
+   if(/^(PH|SH)\b/.test(p))return;
+   var r={add:i>0,mes:null,dias:null,t:[],off:false},m;
+   if(m=p.match(/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+\d{1,2})?)(?:\s*-\s*((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+\d{1,2})?|\d{1,2})))?\s*:?(?=\s|$)\s*/)){
+     var md=function(s,fin,b){var q=s.split(/\s+/);if(/^\d/.test(s))return [b[0],+s];return [ME.indexOf(q[0]),q[1]?+q[1]:fin?31:1]};
+     var a=md(m[1],false),z=m[2]?md(m[2],true,a):(/\d/.test(m[1])?a:[a[0],31]);r.mes=[a[0]*100+a[1],z[0]*100+z[1]];p=p.slice(m[0].length)}
+   if(m=p.match(/^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)(?![a-z\[])\s*:?\s*/)){
+     r.dias={};m[1].replace(/\s/g,'').split(',').forEach(function(d){var q=d.split('-'),a=DI.indexOf(q[0]),b=DI.indexOf(q[1]||q[0]);for(;;a=(a+1)%7){r.dias[a]=1;if(a===b)break}});p=p.slice(m[0].length)}
+   p=p.trim();
+   if(/^(off|closed)$/.test(p))r.off=true;
+   else if(p===''||p==='24/7'||p==='open'){if(!r.mes&&!r.dias&&p===''){mal=true;return}r.t.push([0,1440])}
+   else{var oks=p.split(/\s*,\s*/).every(function(x){var q=x.match(/^(\d{1,2}):(\d\d)\s*-\s*(\d{1,2}):(\d\d)$/);if(!q)return false;var a=q[1]*60+ +q[2],b=q[3]*60+ +q[4];if(b<=a)b+=1440;r.t.push([a,b]);return true});if(!oks){mal=true;return}}
+   R.push(r)})});
+ if(mal||!R.length)return null;
+ function dia(f,min){var md=f.getMonth()*100+f.getDate(),T=[],off=false;
+  R.forEach(function(r){if(r.dias&&!r.dias[f.getDay()])return;if(r.mes){var a=r.mes[0],b=r.mes[1];if(a<=b?(md<a||md>b):(md<a&&md>b))return}
+   if(r.off)T=[];else T=r.add?T.concat(r.t):r.t});
+  return T.some(function(t){return min>=t[0]&&min<t[1]})}
+ var min=f.getHours()*60+f.getMinutes(),ay=new Date(f);ay.setDate(ay.getDate()-1);
+ return dia(f,min)||dia(ay,min+1440)}
+
+// ---- clasificar: A entrada libre, B suele ser libre, C hay que pedir
+var TI=['restaurant','cafe','bar','pub','fast_food','hospital','library','townhall','fuel','department_store','mall'];
+function clase(e){var g=e.tags||{},c=e.center||e,wc=g.amenity==='toilets',ac=wc?g.access:g['toilets:access'],de=(g.description||'')+' '+(g.note||''),red=/nette.?toilette/i.test((g.network||'')+' '+(g.description||''))||g.nette_toilette==='yes';
+ if(typeof c.lat!=='number'||typeof c.lon!=='number')return null;
+ if(/^(private|no|permit|key|residents|employees|members|delivery)$/.test(ac||'')||g.toilets==='no')return null;
+ if(/closed at the moment|out of order|permanently closed|dauerhaft geschlossen|fuera de servicio|fuori servizio/i.test(de))return null;
+ var o={id:e.type+'/'+e.id,lat:c.lat,lon:c.lon,h:g.opening_hours||'',fee:g.fee==='yes'||(!!g.charge&&g.fee!=='no'),fk:!!g.fee,pr:g.charge||'',sx:'',ti:''},po=g['toilets:position']||'';
+ if(wc){if(po==='urinal'||(/pissoir|urinal|urinoir/i.test((g.name||'')+' '+(g.description||''))&&!/seated/.test(po)))return null;
+  if(g.unisex!=='yes'&&g.female==='yes'&&g.male!=='yes')o.sx='m';if(g.unisex!=='yes'&&g.male==='yes'&&g.female!=='yes')o.sx='h';
+  o.n=g.name||'';o.op=g.operator||'';
+  if(red){o.k='A';o.q='qloc';o.local=1;o.n=o.n||o.op}else if(ac==='customers'){o.k='C';o.q='qcli';o.n=o.n||o.op;o.ti='wc2'}else{o.k='A';o.q=ac?'qlib':'qpub'}
+  return o}
+ var ti=TI.indexOf(g.amenity)>=0?g.amenity:TI.indexOf(g.shop)>=0?g.shop:g.railway==='station'?'station':'local';o.n=g.name||'';o.ti=ti;
+ if(/^(yes|public|permissive|community)$/.test(ac||'')||red){o.k='A';o.q='qloc';o.local=1}
+ else if(ac==='customers'){o.k='C';o.q='qcli'}
+ else if(/^(hospital|library|townhall|department_store|mall|station)$/.test(ti)){o.k='B';o.q='qsue';o.sin=g.toilets!=='yes';if(ti==='hospital')o.h=o.h||'24/7'}
+ else{o.k='C';o.q='qped'}
+ return o}
+function nom(o){return o.n||(o.op?t('wc')+' ('+o.op+')':t(o.ti||'wc'))}
+function acc(o){return (o.ti&&o.ti!=='wc2'&&o.n?t(o.ti)+': ':'')+t(o.q)+(o.sin?' ('+t('qsin')+')':'')}
+// ---- buscar
+function metros(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371000}
+function pide(url,op,ms){op=op||{};var c=window.AbortController?new AbortController():null;if(c)op.signal=c.signal;
+ return new Promise(function(si,no){var t=setTimeout(function(){no(new Error('tiempo'));if(c)c.abort()},ms||13000);
+  fetch(url,op).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){clearTimeout(t);si(j)},function(e){clearTimeout(t);no(e)})})}
+function servidores(la,lo){var s=['https://ovp.dresel.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'],eu=la>34&&la<72&&lo>-25&&lo<45;
+ if(!eu)s.push(s.shift());if(la>45.8&&la<47.82&&lo>5.95&&lo<10.5)s.unshift('https://overpass.osm.ch/api/interpreter');return s}
+function overpass(q,la,lo){return new Promise(function(si,no){var s=servidores(la,lo),i=0,viv=0,fin=false,bien=false,tm;
+ function sig(){clearTimeout(tm);if(fin||i>=s.length)return;var u=s[i++];viv++;if(i<s.length)tm=setTimeout(sig,3500);
+  pide(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(function(j){viv--;if(fin)return;
+   if(!j||!Array.isArray(j.elements))throw 0;if(j.elements.length){fin=true;clearTimeout(tm);si(j.elements);return}
+   if(!j.remark)bien=true;acaba()}).catch(function(){if(viv>0)viv--;acaba()})}
+ function acaba(){if(fin)return;if(i<s.length)sig();else if(viv<=0){fin=true;bien?si([]):no(new Error('mapa'))}}
+ sig()})}
+function photon(la,lo){return pide('https://photon.komoot.io/reverse?lat='+la+'&lon='+lo+'&radius=5&limit=30&osm_tag=amenity:toilets').then(function(j){return (j.features||[]).map(function(f){var p=f.properties;return{type:{N:'node',W:'way',R:'relation'}[p.osm_type]||'node',id:p.osm_id,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],tags:{amenity:'toilets',name:p.name}}})})}
+function consulta(r,la,lo){var a='(around:'+r+','+la.toFixed(5)+','+lo.toFixed(5)+');',b='(around:450,'+la.toFixed(5)+','+lo.toFixed(5)+');';
+ if(r>1500)return '[out:json][timeout:12];(nwr[amenity=toilets]'+a+'nwr["toilets:access"~"^(yes|public|permissive|community)$"]'+a+');out center;';
+ return '[out:json][timeout:12];(nwr[amenity=toilets]'+a+'nwr["toilets:access"]'+a+'nwr[toilets=yes]'+a+'nwr[shop~"^(mall|department_store)$"]'+a+'nwr[amenity~"^(hospital|library|townhall)$"]'+a+'nwr[amenity~"^(restaurant|cafe|bar|pub|fast_food)$"]'+b+');out center;'}
+
+var yo=null,E=[],pos=0,fijo=null,viejo=false,vigila=null,turno=0,vista='inicio',err=null,pasok='b1',voto=0;
+function ver(id){vista=id;['inicio','busca','fallo','res'].forEach(function(x){$(x).hidden=x!==id});barra()}
+function paso(k){pasok=k;ver('busca');$('paso').textContent=t(k)}
+function fallo(a,b){err=[a,b];ver('fallo');$('ftit').textContent=t(a);$('ftxt').textContent=t(b)}
+function barra(){$('bares').hidden=!(vista==='res'||vista==='fallo'&&err&&err[0]==='f4');$('bares').textContent=t(S.c?'bno':'bsi');
+ $('gm').href='https://www.google.com/maps/search/'+(yo?encodeURIComponent('public toilet')+'/@'+yo.lat.toFixed(5)+','+yo.lon.toFixed(5)+',16z':'?api=1&query='+encodeURIComponent('public toilet near me'))}
+function ubica(){return new Promise(function(si,no){if(!navigator.geolocation)return no({code:0});
+ var g=navigator.geolocation;g.getCurrentPosition(si,function(e){if(e.code===1)return no(e);g.getCurrentPosition(si,no,{enableHighAccuracy:false,timeout:15000,maximumAge:300000})},{enableHighAccuracy:true,timeout:9000,maximumAge:15000})})}
+function aqui(p){return{lat:p.coords.latitude,lon:p.coords.longitude,ac:p.coords.accuracy,ciu:''}}
+function sigue(){if(vigila!==null||!navigator.geolocation)return;try{vigila=navigator.geolocation.watchPosition(function(p){if(!yo||yo.mano)return;var c=yo.ciu;yo=aqui(p);yo.ciu=c;if(vista==='res')pinta()},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}}
+function empieza(){var n=++turno;paso('b1');
+ ubica().then(function(p){if(n!==turno)return;yo=aqui(p);S.permiso=true;guarda();sigue();ciudad(n);busca(n)},function(e){if(n!==turno)return;var no=e&&e.code===1;if(no){S.permiso=false;guarda()}fallo('f1',no?'f1a':'f1b')})}
+function ciudad(n){var la=yo.lat,lo=yo.lon;
+ pide('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language='+S.len+'&lat='+la+'&lon='+lo,null,9000).then(function(j){var a=j.address||{},c=a.city||a.town||a.village||a.municipality||a.county||j.name;if(!c)throw 0;return c+(a.country?', '+a.country:'')}).catch(function(){return pide('https://photon.komoot.io/reverse?lat='+la+'&lon='+lo,null,9000).then(function(j){var p=j.features[0].properties;return (p.city||p.name)+(p.country?', '+p.country:'')})}).then(function(c){if(n!==turno||!yo||yo.mano)return;yo.ciu=c;if(vista==='res')lugar()},function(){})}
+function lugar(){$('donde').textContent=yo.ciu?t(yo.mano?'busen':'estas')+' '+yo.ciu:t('tuub')}
+function busca(n){var la=yo.lat,lo=yo.lon,radios=[1200,6000,25000],todo={};paso('b2');pos=0;fijo=null;viejo=false;E=[];
+ function mete(l){l.forEach(function(e){todo[e.type+e.id]=e});E=Object.keys(todo).map(function(k){return clase(todo[k])}).filter(Boolean)}
+ function va(i){return overpass(consulta(radios[i],la,lo),la,lo).then(function(l){if(n!==turno)return;mete(l);if(i<2&&!orden().some(function(o){return !o.cerr&&o.k!=='C'})){paso('b3');return va(i+1).catch(function(e){if(!E.length)throw e})}})}
+ va(0).catch(function(){return photon(la,lo).then(function(l){if(n!==turno)return;mete(l);if(!E.length)throw 0})}).then(function(){if(n!==turno)return;if(E.length)S.cache={lat:la,lon:lo,e:E.slice().sort(function(a,b){return metros(la,lo,a.lat,a.lon)-metros(la,lo,b.lat,b.lon)}).slice(0,200)};guarda();fin()},function(){if(n!==turno)return;
+   if(S.cache&&metros(la,lo,S.cache.lat,S.cache.lon)<3000){E=S.cache.e;viejo=true;fin()}else{E=[];if(orden().length)fin();else fallo('f3','f3a')}})}
+function fin(){if(!orden().length)return fallo('f4','f4a');ver('res');pinta()}
+function orden(){if(!yo)return[];var f=new Date(),noche=f.getHours()>=21||f.getHours()<7,L=E.concat(S.mios.filter(function(m){return metros(yo.lat,yo.lon,m.lat,m.lon)<25000}).map(function(m){return{id:m.id,lat:m.lat,lon:m.lon,n:m.n,k:'A',q:'qmio',h:'',ti:'',sx:'',mio:1}}));
+ L=L.filter(function(o){return !S.mal[o.id]&&!(S.sx==='h'&&o.sx==='m'||S.sx==='m'&&o.sx==='h')&&!(S.g&&o.fee)}).map(function(o){var r={};for(var k in o)r[k]=o[k];
+  var v=S.notas[o.id];r.d=metros(yo.lat,yo.lon,o.lat,o.lon);r.ab=abierto(o.h,f);r.cerr=r.ab===false;r.v=v?v.v:0;
+  var p={A:0,B:150,C:300}[r.k];if(r.fee)p+=50;p+={0:0,3:-100,2:0,1:400}[r.v];if(r.ab===null&&noche&&!r.mio)p+=r.k==='A'&&!r.local?100:700;if(r.cerr)p+=1e7;r.s=r.d+p;return r});
+ if(!S.c)L=L.filter(function(o){return o.k!=='C'});
+ L.sort(function(a,b){return a.s-b.s});var out=[];
+ L.forEach(function(o){if(!out.some(function(u){return !o.v&&u.k===o.k&&nom(u)===nom(o)&&metros(u.lat,u.lon,o.lat,o.lon)<20}))out.push(o)});return out}
+function dm(d){if(d<950)return Math.max(5,Math.round(d/10)*10)+' m';var s=(d/1000).toFixed(1);return (S.len==='en'?s:s.replace('.',','))+' km'}
+function mn(d){if(d>4000)return t('coche');var m=Math.max(1,Math.round(d*1.3/80));return m===1?t('m1'):t('mx').replace('#',m)}
+function hora(o){return o.mio?'':t(o.cerr?'cer':o.ab?'abi':'hsc')}
+function precio(o){return o.fee?t('pag')+(o.pr?': '+o.pr:''):o.fk?t('gra'):''}
+function une(a){return a.filter(Boolean).join(' · ')}
+function notat(v){return une([t('v'+v.v),v.f,v.t])}
+function pinta(){var L=orden();if(!L.length)return fin();
+ var o=null;if(fijo)L.forEach(function(x){if(x.id===fijo)o=x});if(!o){if(pos>=L.length)pos=0;o=L[pos];elige(o.id)}
+ lugar();$('d').textContent=dm(o.d);$('m').textContent=(yo.mano?t('desde')+' '+yo.ciu+' · ':'')+mn(o.d);$('n').textContent=nom(o);$('a').textContent=acc(o);$('a').className='acc '+o.k;
+ $('x').textContent=une([hora(o),precio(o),o.sx&&S.sx==='t'?t(o.sx==='m'?'muj':'hom'):'']);
+ $('ir').href='https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'&travelmode='+(o.d>4000?'driving':'walking');
+ var av=viejo?'av1':o.cerr&&L[0].cerr?'av2':yo.ac>300?'av3':'';$('aviso').textContent=t(av);$('aviso').hidden=!av;$('otro').disabled=L.length<2;
+ var v=S.notas[o.id];$('minota').hidden=!v;if(v)$('minota').textContent=notat(v);
+ var ul=$('lista'),R=L.filter(function(x){return x.id!==o.id}).slice(0,8);ul.textContent=R.length?'':t('ningun');R.forEach(function(x){var li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),z=document.createElement('small'),w=document.createElement('b');b.type='button';s.textContent=nom(x);z.textContent=une([x.v?t('v'+x.v):'',acc(x),hora(x),precio(x)]);s.appendChild(z);w.textContent=dm(x.d);b.appendChild(s);b.appendChild(w);b.onclick=function(){elige(x.id);pinta();window.scrollTo(0,0)};li.appendChild(b);ul.appendChild(li)});
+ barra()}
+function elige(id){fijo=id;var v=S.notas[id];marca(v?v.v:0);$('txt').value=v?v.t:'';$('nmsg').textContent=''}
+function marca(v){voto=v;$('escribe').hidden=!v;document.querySelectorAll('#notas button').forEach(function(b){var s=+b.getAttribute('data-v')===v;b.className=s?'sel':'claro';b.setAttribute('aria-pressed',s)})}
+function actual(){var r=null;orden().forEach(function(x){if(x.id===fijo)r=x});return r}
+function hoy(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
+function anota(){var o=actual();if(!o||!voto)return null;S.notas[o.id]={v:voto,t:$('txt').value.trim(),f:hoy(),n:nom(o),lat:o.lat,lon:o.lon};$('nmsg').textContent=t(guarda()?'guardado':'noguarda');pinta();return S.notas[o.id]}
+document.querySelectorAll('#notas button').forEach(function(b){b.onclick=function(){marca(+b.getAttribute('data-v'));anota()}});
+$('gnota').onclick=anota;
+$('comp').onclick=function(){var v=anota();if(!v)return;var s='Me estoy cagando: '+v.n+'\n'+une([t('v'+v.v),v.t])+'\nhttps://www.google.com/maps/search/?api=1&query='+v.lat+','+v.lon;
+ if(navigator.share)navigator.share({text:s}).catch(function(e){if(e.name!=='AbortError')copia(s,$('nmsg'))});else copia(s,$('nmsg'))};
+$('mal').onclick=function(){var o=actual();if(!o)return;S.mal[o.id]=nom(o);guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
+$('ya').onclick=empieza;$('denuevo').onclick=function(){if(yo&&yo.mano)busca(++turno);else empieza()};
+$('cambia').onclick=$('volver').onclick=function(){turno++;ver('inicio');window.scrollTo(0,0)};
+$('otro').onclick=function(){var L=orden(),i=0;L.forEach(function(x,j){if(x.id===fijo)i=j});elige(L[(i+1)%L.length].id);pinta()};
+$('bares').onclick=function(){S.c=!S.c;guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
+$('fdir').onsubmit=function(e){e.preventDefault();var q=$('dir').value.trim();if(!q){$('dir').focus();return}$('dir').blur();var n=++turno;paso('b4');
+ var ph=function(){return pide('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(q)).then(function(j){var c=j.features[0].geometry.coordinates,p=j.features[0].properties;return{lat:c[1],lon:c[0],ciu:p.name||q}})};
+ pide('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language='+S.len+'&q='+encodeURIComponent(q),null,8000).then(function(j){return{lat:+j[0].lat,lon:+j[0].lon,ciu:j[0].name||q}}).catch(ph).then(function(p){if(n!==turno)return;yo=p;yo.mano=1;busca(n)},function(){if(n===turno)fallo('f2','f2a')})};
+$('len').onchange=function(){S.len=this.value;guarda();idioma();if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1])};
+// ---- pantallas (la tecla Atrás las cierra)
+function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h?'hidden':'';if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
+window.addEventListener('hashchange',capas);
+document.querySelectorAll('.cierra').forEach(function(b){b.onclick=function(){history.back()}});
+$('menu').onclick=function(){location.hash='ajustes'};$('pide').onclick=function(){location.hash='pedir'};$('ver').onclick=function(){location.hash='version'};
+if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){location.hash=''}
+[['Deutsch','Entschuldigung, es ist dringend. Darf ich bitte Ihre Toilette benutzen?'],['Français','Excusez-moi, c’est urgent. Puis-je utiliser vos toilettes, s’il vous plaît ?'],['Italiano','Scusi, è urgente. Posso usare il bagno, per favore?'],['Español','Perdone, es urgente. ¿Puedo usar el baño, por favor?'],['Galego','Perdoe, é urxente. Podo usar o baño, por favor?'],['English','Excuse me, it’s urgent. May I use your toilet, please?'],['Português','Desculpe, é urgente. Posso usar a casa de banho, por favor?']].forEach(function(f){var d=document.createElement('p'),s=document.createElement('small');d.className='frase';s.textContent=f[0];d.appendChild(s);d.appendChild(document.createTextNode(f[1]));$('frases').appendChild(d)});
+function refresca(){if(yo&&(vista==='res'||vista==='fallo'&&err[0]==='f4')){fijo=null;pos=0;fin()}}
+document.querySelectorAll('[name=sx]').forEach(function(r){r.onchange=function(){S.sx=r.value;guarda();refresca()}});
+$('fG').onchange=function(){S.g=this.checked;guarda();refresca()};
+// ---- mis notas y sitios
+function boton(x,f){var b=document.createElement('button');b.type='button';b.className='claro';b.textContent=x;b.onclick=f;return b}
+function mios(){var c=$('mios'),hay=false;c.textContent='';function ya(){guarda();mios();refresca()}
+ function fila(a,sub,bs){hay=true;var d=document.createElement('div'),s=document.createElement('div'),w=document.createElement('b'),f=document.createElement('div');d.className='mio';w.textContent=a;s.appendChild(w);s.appendChild(document.createElement('br'));s.appendChild(document.createTextNode(sub));f.className='fila';bs.forEach(function(b){f.appendChild(b)});d.appendChild(s);d.appendChild(f);c.appendChild(d);return d}
+ function edita(d,val,et,ok,votos){d.textContent='';var i=document.createElement('textarea'),v=votos;i.value=val;i.style.minHeight='64px';i.setAttribute('aria-label',et);if(votos){var f=document.createElement('div');f.className='fila';f.style.marginBottom='8px';[3,2,1].forEach(function(z){var b=boton(t('v'+z),function(){v=z;f.childNodes.forEach(function(y){y.className='claro'});b.className='sel'});if(z===v)b.className='sel';f.appendChild(b)});d.appendChild(f)}d.appendChild(i);var b=boton(t('guardar'),function(){ok(i.value.trim(),v);ya()});b.className='ancho';if(!votos)b.textContent=t('gsitio');d.appendChild(b)}
+ Object.keys(S.notas).forEach(function(k){var n=S.notas[k],d=fila(n.n,notat(n),[boton(t('cambn'),function(){edita(d,n.t,t('escr'),function(x,v){n.t=x;n.v=v},n.v)}),boton(t('borrar'),function(){delete S.notas[k];ya()})])});
+ S.mios.forEach(function(m){var d=fila(m.n,t('qmio'),[boton(t('cambn'),function(){edita(d,m.n,t('nomb'),function(x){m.n=x||m.n})}),boton(t('borrar'),function(){S.mios=S.mios.filter(function(x){return x!==m});delete S.notas[m.id];ya()})])});
+ Object.keys(S.mal).forEach(function(k){fila(S.mal[k],t('nodejan'),[boton(t('otravez'),function(){delete S.mal[k];ya()})])});
+ if(!hay)c.textContent=t('nada')}
+$('fg').onsubmit=function(e){e.preventDefault();$('gmsg').textContent=t('b1');ubica().then(function(p){S.mios.push({id:'mio/'+Date.now(),n:$('gn').value.trim()||t('mivat'),lat:p.coords.latitude,lon:p.coords.longitude});$('gmsg').textContent=t(guarda()?'guardado':'noguarda');$('gn').value='';mios();refresca()},function(){$('gmsg').textContent=t('noub')})};
+function copia(x,msg){function dos(){var a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,x.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();msg.textContent=t(ok?'copiado':'nocopia')}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x).then(function(){msg.textContent=t('copiado')},dos);else dos()}
+$('cop').onclick=function(){copia(JSON.stringify({mecago:2,notas:S.notas,mal:S.mal,mios:S.mios}),$('cmsg'))};
+$('mete').onclick=function(){try{var o=JSON.parse($('pega').value);if(!o||!o.mecago)throw 0;var k;for(k in o.notas||{}){var n=o.notas[k];if([1,2,3].indexOf(n.v)>=0)S.notas[k]={v:n.v,t:String(n.t||''),f:String(n.f||''),n:String(n.n||''),lat:+n.lat,lon:+n.lon}}for(k in o.mal||{})S.mal[k]=String(o.mal[k]);(o.mios||[]).forEach(function(m){if(isFinite(m.lat)&&isFinite(m.lon)&&!S.mios.some(function(x){return x.id===m.id}))S.mios.push({id:String(m.id),n:String(m.n),lat:+m.lat,lon:+m.lon})});guarda();$('pega').value='';mios();refresca();$('cmsg').textContent=t('anadido')}catch(e){$('cmsg').textContent=t('novale')}};
+var seg=0;$('cero').onclick=function(){var b=this;if(!seg){b.textContent=t('seguro');seg=setTimeout(function(){seg=0;b.textContent=t('borratodo')},5000);return}clearTimeout(seg);seg=0;S.notas={};S.mal={};S.mios=[];S.cache=null;S.sx='t';S.c=S.g=false;guarda();capas();refresca();b.textContent=t('borrado');setTimeout(function(){b.textContent=t('borratodo')},2000)};
+function version(){$('vmsg').textContent='';$('vt').value='App: Me estoy cagando\nVersion: '+V+'\nStand: '+ST+'\nErfasste Daten: '+Object.keys(S.notas).length+' Bewertungen, '+S.mios.length+' eigene Orte, '+Object.keys(S.mal).length+' ausgeblendet\n\nIch will an dieser App weiterarbeiten. Änderung: ';
+ $('vapp').href=/Android/.test(navigator.userAgent)?'intent://claude.ai/new#Intent;scheme=https;package=com.anthropic.claude;end':'https://claude.ai/new'}
+$('vc').onclick=function(){copia($('vt').value,$('vmsg'))};
+idioma();window.__t={abierto:abierto,clase:clase,X:X};
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/me-estoy-cagando/.test(location.pathname))navigator.serviceWorker.register('sw.js').catch(function(){});
+if(S.permiso)empieza();
+})();
+</script></body></html>
