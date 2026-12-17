@@ -3,7 +3,7 @@
 <title>Me estoy cagando</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Encuentra gratis el váter más cercano donde te dejan entrar.">
-<meta name="app-version" content="v2"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
+<meta name="app-version" content="v3"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#ffcf24"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Me cago">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -38,7 +38,8 @@ p{margin:0 0 10px}
 .fila{display:flex;gap:8px;margin-top:8px}.fila>*{flex:1 1 0;min-width:0;padding:8px 5px;font-size:15px}
 .claro{background:var(--cla);color:var(--tin)}.sel{background:var(--mar);color:#fff}
 .ancho{width:100%;margin-top:8px}
-.nota{background:var(--cla);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.todos{font-weight:800;background:var(--ama);border-radius:12px;padding:8px 12px}
+.opi{border-bottom:1px solid var(--raya);padding:10px 0;overflow-wrap:anywhere}.opi:last-child{border:0}.opi p{margin:2px 0 0}.opi button{display:block;background:none;color:var(--gris);font-weight:400;font-size:14px;text-decoration:underline;padding:0;min-height:44px}
 .av{background:#ffe3d6;border-radius:12px;padding:10px 12px;font-size:15px}
 ul{list-style:none;margin:0;padding:0}
 #lista button{width:100%;background:none;color:var(--tin);border-radius:0;border-bottom:1px solid var(--raya);justify-content:space-between;text-align:left;gap:12px;padding:11px 0}
@@ -72,17 +73,18 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
 <section class="tar" id="fallo" aria-live="polite" hidden><h2 id="ftit"></h2><p id="ftxt"></p><button class="ancho" id="volver" type="button" data-t="atras"></button></section>
 <section id="res" hidden>
  <div class="tar"><div class="ciudad"><span id="donde"></span><button class="claro" id="cambia" type="button" data-t="cambiar"></button></div></div>
- <div class="tar"><p class="av" id="aviso" hidden></p><div class="dist" id="d"></div><p class="sub" id="m"></p><h2 id="n"></h2><p class="acc" id="a"></p><p class="det" id="x"></p><p class="nota" id="minota" hidden></p>
+ <div class="tar"><p class="av" id="aviso" hidden></p><div class="dist" id="d"></div><p class="sub" id="m"></p><h2 id="n"></h2><p class="acc" id="a"></p><p class="det" id="x"></p><p class="todos" id="media"></p>
   <a class="btn lleva" id="ir" target="_blank" rel="noopener" data-t="lleva"></a>
   <div class="fila"><button class="claro" id="otro" type="button" data-t="otro"></button><button class="claro" id="pide" type="button" data-t="frase"></button></div></div>
- <div class="tar"><h2 data-t="como"></h2><div class="fila" id="notas"><button class="claro" data-v="3" type="button" data-t="v3"></button><button class="claro" data-v="2" type="button" data-t="v2"></button><button class="claro" data-v="1" type="button" data-t="v1"></button></div>
-  <div id="escribe" hidden><textarea id="txt" maxlength="400" style="margin-top:8px"></textarea><div class="fila"><button id="gnota" type="button" data-t="guardar"></button><button class="claro" id="comp" type="button" data-t="compartir"></button></div></div>
+ <div class="tar"><h2 data-t="como"></h2><p class="det" data-t="publica"></p><div class="fila" id="notas"><button class="claro" data-v="3" type="button" data-t="v3"></button><button class="claro" data-v="2" type="button" data-t="v2"></button><button class="claro" data-v="1" type="button" data-t="v1"></button></div>
+  <div id="escribe" hidden><textarea id="txt" maxlength="400" style="margin-top:8px"></textarea><div class="fila"><button id="gnota" type="button" data-t="publicar"></button><button class="claro" id="comp" type="button" data-t="compartir"></button></div></div>
   <button class="ancho claro" id="mal" type="button" data-t="nodejan"></button><p id="nmsg" role="status"></p></div>
+ <div class="tar" id="gente" hidden><h2 data-t="opin"></h2><div id="opis"></div></div>
  <div class="tar"><h2 data-t="cerca"></h2><ul id="lista"></ul><button class="ancho claro" id="denuevo" type="button" data-t="denuevo"></button></div>
 </section>
 <button class="ancho" id="bares" type="button" style="margin-top:14px" hidden></button>
 <a class="btn ancho" id="gm" target="_blank" rel="noopener" style="margin-top:14px" data-t="gm"></a>
-<footer><button id="ver" type="button">Me estoy cagando v2 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+<footer><button id="ver" type="button">Me estoy cagando v3 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></footer>
 </main>
 <div class="capa" id="c-pedir" hidden><div><h1 data-t="ensena"></h1><div id="frases"></div><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-ajustes" hidden><div><h1 data-t="aj"></h1>
@@ -92,11 +94,11 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
  <h3 data-t="nuevo"></h3><form id="fg"><input type="text" id="gn" autocomplete="off"><button class="ancho" type="submit" data-t="gsitio"></button></form><p id="gmsg" role="status"></p>
  <h3 data-t="pasar"></h3><button class="ancho" id="cop" type="button" style="margin:0 0 8px" data-t="copiar"></button><textarea id="pega"></textarea><button class="ancho" id="mete" type="button" data-t="anadir"></button><p id="cmsg" role="status"></p>
  <h3 data-t="cero"></h3><button class="ancho" id="cero" type="button" style="margin:0" data-t="borratodo"></button>
- <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v2 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+ <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v3 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-version" hidden><div><h1 data-t="seguir"></h1><p data-t="seguir2"></p><textarea id="vt" readonly style="min-height:200px"></textarea><button class="ancho" id="vc" type="button" data-t="copiatxt"></button><p id="vmsg" role="status"></p><a class="btn ancho" id="vapp" target="_blank" rel="noopener" data-t="capp"></a><a class="btn ancho" href="https://claude.ai/new" target="_blank" rel="noopener" data-t="cweb"></a><button class="cierra" type="button" data-t="atras"></button></div></div>
 <script>
 (function(){'use strict';
-var $=function(i){return document.getElementById(i)},V='v2',ST='18.12.2026',K='mecago_v2';
+var $=function(i){return document.getElementById(i)},V='v3',ST='18.12.2026',K='mecago_v2';
 // ---- idiomas: es, de, en, it, fr
 var LE=['es','de','en','it','fr'],X={
 aj:['Ajustes','Einstellungen','Settings','Impostazioni','Réglages'],
@@ -136,7 +138,20 @@ nuevo:['Añadir un váter donde estoy ahora','WC an meinem Standort hinzufügen'
 pasar:['Pasar mis notas a otro móvil','Bewertungen auf ein anderes Handy übertragen','Move my ratings to another phone','Passa i voti a un altro telefono','Transférer mes notes sur un autre téléphone'],copiar:['Copiar mis notas','Meine Bewertungen kopieren','Copy my ratings','Copia i miei voti','Copier mes notes'],pegaq:['En el otro móvil, pega aquí el texto copiado','Auf dem anderen Handy den kopierten Text hier einfügen','On the other phone, paste the copied text here','Sull’altro telefono, incolla qui il testo copiato','Sur l’autre téléphone, colle ici le texte copié'],anadir:['Añadir el texto pegado','Eingefügten Text übernehmen','Add the pasted text','Aggiungi il testo incollato','Ajouter le texte collé'],anadido:['Añadido.','Übernommen.','Added.','Aggiunto.','Ajouté.'],novale:['Ese texto no vale. Cópialo otra vez.','Dieser Text passt nicht. Bitte neu kopieren.','That text does not work. Copy it again.','Testo non valido. Copialo di nuovo.','Ce texte ne convient pas. Copie-le à nouveau.'],
 copiado:['Copiado.','Kopiert.','Copied.','Copiato.','Copié.'],nocopia:['No se pudo copiar.','Kopieren ging nicht.','Could not copy.','Copia non riuscita.','Copie impossible.'],
 cero:['Empezar de cero','Von vorne beginnen','Start over','Ricomincia da zero','Recommencer à zéro'],borratodo:['Borrar todo lo guardado','Alles Gespeicherte löschen','Delete everything saved','Cancella tutto','Tout supprimer'],seguro:['¿Seguro? Pulsa otra vez','Sicher? Nochmals tippen','Sure? Tap again','Sicuro? Tocca di nuovo','Sûr ? Touche encore'],borrado:['Todo borrado','Alles gelöscht','All deleted','Tutto cancellato','Tout est supprimé'],
-priv:['Tu ubicación se envía a servicios de mapas (OpenStreetMap) solo para buscar. Tus notas se quedan en este móvil.','Dein Standort geht nur für die Suche an Kartendienste (OpenStreetMap). Deine Bewertungen bleiben auf diesem Handy.','Your location is sent to map services (OpenStreetMap) only to search. Your ratings stay on this phone.','La tua posizione va ai servizi di mappe (OpenStreetMap) solo per la ricerca. I tuoi voti restano su questo telefono.','Ta position est envoyée aux services de cartes (OpenStreetMap) uniquement pour chercher. Tes notes restent sur ce téléphone.'],
+priv:['Tu ubicación se envía a servicios de mapas (OpenStreetMap) y de notas (Mangrove Reviews) solo para buscar. Las notas que publicas las ve todo el mundo, sin tu nombre, y cualquiera puede usarlas (licencia CC BY 4.0). Puedes borrarlas aquí.','Dein Standort geht nur für die Suche an Kartendienste (OpenStreetMap) und an den Bewertungsdienst (Mangrove Reviews). Veröffentlichte Bewertungen sehen alle, ohne deinen Namen, und alle dürfen sie verwenden (Lizenz CC BY 4.0). Löschen kannst du sie hier.','Your location is sent to map services (OpenStreetMap) and the ratings service (Mangrove Reviews) only to search. Ratings you publish are visible to everyone, without your name, and anyone may reuse them (CC BY 4.0 licence). You can delete them here.','La tua posizione va ai servizi di mappe (OpenStreetMap) e di voti (Mangrove Reviews) solo per la ricerca. I voti pubblicati li vedono tutti, senza il tuo nome, e chiunque può usarli (licenza CC BY 4.0). Puoi cancellarli qui.','Ta position est envoyée aux services de cartes (OpenStreetMap) et de notes (Mangrove Reviews) uniquement pour chercher. Les notes publiées sont visibles par tous, sans ton nom, et réutilisables par tous (licence CC BY 4.0). Tu peux les supprimer ici.'],
+publica:['Tu nota la ven todos, sin tu nombre.','Deine Bewertung sehen alle, ohne deinen Namen.','Everyone sees your rating, without your name.','Il tuo voto lo vedono tutti, senza il tuo nome.','Tout le monde voit ta note, sans ton nom.'],
+publicar:['Publicar nota','Bewertung veröffentlichen','Publish rating','Pubblica voto','Publier la note'],
+pubsi:['Publicada. Ya la ven todos.','Veröffentlicht. Alle sehen sie jetzt.','Published. Everyone can see it now.','Pubblicato. Ora lo vedono tutti.','Publiée. Tout le monde la voit.'],
+pubya:['Publicando …','Wird veröffentlicht …','Publishing …','Pubblicazione …','Publication …'],
+pubno:['Sin conexión. Guardada aquí, se publicará la próxima vez.','Keine Verbindung. Hier gespeichert, wird beim nächsten Mal veröffentlicht.','No connection. Saved here, it will be published next time.','Nessuna connessione. Salvato qui, sarà pubblicato la prossima volta.','Pas de connexion. Enregistrée ici, elle sera publiée la prochaine fois.'],
+solom:['Solo en este móvil.','Nur auf diesem Handy.','Only on this phone.','Solo su questo telefono.','Seulement sur ce téléphone.'],
+pend:['Pendiente de publicar','Noch nicht veröffentlicht','Not published yet','Non ancora pubblicato','Pas encore publiée'],
+opin:['Lo que dice la gente','Das sagen die Leute','What people say','Cosa dice la gente','Ce que disent les gens'],
+sinn:['Todavía sin notas','Noch keine Bewertung','No ratings yet','Ancora nessun voto','Pas encore de note'],
+n1:['1 nota','1 Bewertung','1 rating','1 voto','1 note'],nx:['# notas','# Bewertungen','# ratings','# voti','# notes'],
+tuya:['tu nota','deine','yours','tuo','la tienne'],
+denun:['Denunciar','Melden','Report','Segnala','Signaler'],denunok:['Denunciada. Ya no la verás.','Gemeldet. Du siehst sie nicht mehr.','Reported. You will not see it again.','Segnalato. Non lo vedrai più.','Signalée. Tu ne la verras plus.'],
+
 seguir:['Seguir con esta app','An dieser App weiterarbeiten','Keep working on this app','Continua con questa app','Continuer cette appli'],seguir2:['Copia este texto y pégalo en Claude.','Kopiere diesen Text und füge ihn in Claude ein.','Copy this text and paste it into Claude.','Copia questo testo e incollalo in Claude.','Copie ce texte et colle-le dans Claude.'],copiatxt:['Copiar el texto','Text kopieren','Copy the text','Copia il testo','Copier le texte'],capp:['Abrir la app de Claude','Claude-App öffnen','Open the Claude app','Apri l’app Claude','Ouvrir l’appli Claude'],cweb:['Claude en el navegador','Claude im Browser','Claude in the browser','Claude nel browser','Claude dans le navigateur'],
 f1:['No sé dónde estás','Ich weiss nicht, wo du bist','I can’t tell where you are','Non so dove sei','Je ne sais pas où tu es'],f1a:['El móvil no deja ver tu ubicación. Vuelve y escribe tu ciudad, o usa Google Maps.','Das Handy gibt den Standort nicht frei. Geh zurück und schreib deine Stadt, oder nimm Google Maps.','The phone is not sharing your location. Go back and type your city, or use Google Maps.','Il telefono non mostra la posizione. Torna indietro e scrivi la città, o usa Google Maps.','Le téléphone ne partage pas ta position. Reviens et écris ta ville, ou utilise Google Maps.'],f1b:['No llega la señal. Mira si la ubicación está encendida, o vuelve y escribe tu ciudad.','Kein Signal. Prüfe, ob der Standort eingeschaltet ist, oder geh zurück und schreib deine Stadt.','No signal. Check that location is on, or go back and type your city.','Nessun segnale. Controlla che la posizione sia attiva, o torna indietro e scrivi la città.','Pas de signal. Vérifie que la position est activée, ou reviens et écris ta ville.'],
 f2:['No encuentro esa ciudad','Ich finde diese Stadt nicht','I can’t find that city','Non trovo quella città','Je ne trouve pas cette ville'],f2a:['Vuelve y escríbela de otra forma, o usa Google Maps.','Geh zurück und schreib sie anders, oder nimm Google Maps.','Go back and spell it differently, or use Google Maps.','Torna indietro e scrivila in un altro modo, o usa Google Maps.','Reviens et écris-la autrement, ou utilise Google Maps.'],
@@ -149,7 +164,7 @@ cer:['Ahora cerrado','Jetzt geschlossen','Closed now','Ora chiuso','Fermé maint
 m1:['1 minuto andando','1 Minute zu Fuss','1 minute on foot','1 minuto a piedi','1 minute à pied'],mx:['unos # minutos andando','etwa # Minuten zu Fuss','about # minutes on foot','circa # minuti a piedi','environ # minutes à pied'],coche:['mejor en coche','besser mit dem Auto','better by car','meglio in auto','mieux en voiture'],desde:['desde','ab','from','da','depuis'],
 borrar:['Borrar','Löschen','Delete','Cancella','Supprimer'],cambn:['Cambiar','Ändern','Change','Cambia','Modifier'],otravez:['Volver a enseñarlo','Wieder zeigen','Show it again','Mostralo di nuovo','Montrer à nouveau'],
 restaurant:['Restaurante','Restaurant','Restaurant','Ristorante','Restaurant'],cafe:['Cafetería','Café','Café','Caffè','Café'],bar:['Bar','Bar','Bar','Bar','Bar'],pub:['Bar','Pub','Pub','Pub','Pub'],fast_food:['Comida rápida','Schnellimbiss','Fast food','Fast food','Restauration rapide'],hospital:['Hospital','Spital','Hospital','Ospedale','Hôpital'],library:['Biblioteca','Bibliothek','Library','Biblioteca','Bibliothèque'],townhall:['Ayuntamiento','Rathaus','Town hall','Municipio','Mairie'],fuel:['Gasolinera','Tankstelle','Petrol station','Benzinaio','Station-service'],department_store:['Grandes almacenes','Warenhaus','Department store','Grandi magazzini','Grand magasin'],mall:['Centro comercial','Einkaufszentrum','Shopping centre','Centro commerciale','Centre commercial'],station:['Estación','Bahnhof','Station','Stazione','Gare'],local:['Local','Lokal','Venue','Locale','Établissement']};
-var S={len:'es',sx:'t',c:false,g:false,notas:{},mal:{},mios:[],cache:null,permiso:false};
+var S={len:'es',sx:'t',c:false,g:false,notas:{},mal:{},mios:[],cache:null,permiso:false,llave:null,llaves:{},quitar:[],oculto:{}};
 try{var gu=JSON.parse(localStorage.getItem(K));if(gu)for(var k0 in S)if(gu[k0]!==undefined&&gu[k0]!==null)S[k0]=gu[k0]}catch(e){}
 if(LE.indexOf(S.len)<0)S.len='es';
 function guarda(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
@@ -223,6 +238,30 @@ function consulta(r,la,lo){var a='(around:'+r+','+la.toFixed(5)+','+lo.toFixed(5
  if(r>1500)return '[out:json][timeout:12];(nwr[amenity=toilets]'+a+'nwr["toilets:access"~"^(yes|public|permissive|community)$"]'+a+');out center;';
  return '[out:json][timeout:12];(nwr[amenity=toilets]'+a+'nwr["toilets:access"]'+a+'nwr[toilets=yes]'+a+'nwr[shop~"^(mall|department_store)$"]'+a+'nwr[amenity~"^(hospital|library|townhall)$"]'+a+'nwr[amenity~"^(restaurant|cafe|bar|pub|fast_food)$"]'+b+');out center;'}
 
+// ---- notas para todos (Mangrove Reviews: abierto, gratis, sin cuenta; cada móvil firma con su propia llave)
+var API='https://api.mangrove.reviews',APP='https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/me-estoy-cagando/',puede=!!(window.isSecureContext&&window.crypto&&crypto.subtle&&window.TextEncoder),RV=[],IX={},ALG={name:'ECDSA',namedCurve:'P-256'};
+function b64(b){var u=new Uint8Array(b),x='',i;for(i=0;i<u.length;i++)x+=String.fromCharCode(u[i]);return btoa(x)}
+function b64u(b){return b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function llave(){if(S.llave&&S.llaves[S.llave])return Promise.resolve(S.llave);return crypto.subtle.generateKey(ALG,true,['sign','verify']).then(function(p){return crypto.subtle.exportKey('jwk',p.privateKey)}).then(function(j){var id=j.x.slice(0,16);S.llaves[id]={kty:j.kty,crv:j.crv,x:j.x,y:j.y,d:j.d};S.llave=id;guarda();return id})}
+function firma(kid,pay){var j=S.llaves[kid],pub={kty:j.kty,crv:j.crv,x:j.x,y:j.y},en=new TextEncoder(),cab;pay.iat=Math.floor(Date.now()/1000);
+ return crypto.subtle.importKey('jwk',pub,ALG,true,['verify']).then(function(k){return crypto.subtle.exportKey('spki',k)}).then(function(d){cab={alg:'ES256',typ:'JWT',kid:'-----BEGIN PUBLIC KEY-----'+b64(d)+'-----END PUBLIC KEY-----',jwk:JSON.stringify(pub)};return crypto.subtle.importKey('jwk',j,ALG,false,['sign'])}).then(function(k){var x=b64u(en.encode(JSON.stringify(cab)))+'.'+b64u(en.encode(JSON.stringify(pay)));return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,en.encode(x)).then(function(f){return x+'.'+b64u(f)})})}
+function manda(jwt){return new Promise(function(si,no){var tm=setTimeout(function(){no({})},15000);fetch(API+'/submit',{method:'POST',body:jwt}).then(function(r){clearTimeout(tm);r.ok?si():no({st:r.status})},function(){clearTimeout(tm);no({})})})}
+function existe(sig){return pide(API+'/reviews?examples=true&signature='+encodeURIComponent(sig)).then(function(j){return !!(j.reviews&&j.reviews.length)})}
+var cola=Promise.resolve();
+function sincro(){if(!puede)return cola;cola=cola.then(function(){
+  var p=Promise.resolve();
+  S.quitar.slice().forEach(function(q){p=p.then(function(){var fuera=function(){S.quitar=S.quitar.filter(function(x){return x!==q});RV=RV.filter(function(x){return x.s!==q.s});reparte();guarda()};if(!S.llaves[q.k])return fuera();return firma(q.k,{sub:'urn:maresi:'+q.s,action:'delete'}).then(manda).then(fuera,function(e){if(e.st===400||e.st===404)return existe(q.s).then(function(h){if(!h)fuera()})})})});
+  Object.keys(S.notas).forEach(function(id){var n=S.notas[id];if(!n.pu||n.sig&&!n.jwt)return;p=p.then(function(){if(S.notas[id]!==n)return;
+   return (n.jwt?Promise.resolve(n.jwt):llave().then(function(k){n.k=k;var y={sub:'geo:'+n.lat+','+n.lon+'?q='+encodeURIComponent('WC '+n.n.slice(0,90))+'&u=20',rating:(n.v-1)*50,metadata:{client_id:APP,osm_id:id,language:S.len}};if(n.t)y.opinion=n.t;return firma(k,y)})).then(function(jw){n.jwt=jw;n.sig=jw.split('.')[2];guarda();
+    var ok=function(){n.jwt='';if(S.notas[id]!==n&&!S.quitar.some(function(x){return x.s===n.sig}))S.quitar.push({s:n.sig,k:n.k});guarda()};
+    return manda(jw).then(ok,function(e){if(e.st>=400&&e.st<500&&e.st!==429)return existe(n.sig).then(function(h){if(h)ok();else{n.jwt=n.sig='';n.pu=0;guarda()}})})})})});
+  return p}).catch(function(){});return cola}
+function cargan(la,lo){RV=[];IX={};return pide(API+'/reviews?limit=1000&client_id='+encodeURIComponent(APP)+'&sub='+encodeURIComponent('geo:'+la.toFixed(5)+','+lo.toFixed(5)+'?u=10000'),null,9000).then(function(j){return (j.reviews||[]).map(function(r){var p=r.payload||{},g=(r.geo||{}).coordinates||{},m=p.metadata||{},d=new Date((p.iat||0)*1000);if(typeof p.rating!=='number')return null;return{s:r.signature,kid:r.kid,i:p.iat,v:p.rating>66?3:p.rating>33?2:1,t:String(p.opinion||'').slice(0,400),f:fecha(d),osm:String(m.osm_id||'').split('/').slice(0,2).join('/'),lat:g.lat,lon:g.lon}}).filter(Boolean)})}
+function reparte(){IX={};var hay={},vis={};E.forEach(function(o){hay[o.id]=1});RV.slice().sort(function(a,b){return b.i-a.i}).forEach(function(x){var id=x.osm;if(!hay[id]){id='';var m=15;E.forEach(function(o){var d=metros(x.lat,x.lon,o.lat,o.lon);if(d<m){m=d;id=o.id}})}if(!id||vis[x.kid+id])return;vis[x.kid+id]=1;(IX[id]=IX[id]||[]).push(x)})}
+function opiniones(id){var n=S.notas[id],fu={};S.quitar.forEach(function(q){fu[q.s]=1});var a=(IX[id]||[]).filter(function(x){return !S.oculto[x.s]&&!fu[x.s]&&!(n&&n.sig===x.s)});return n?[{v:n.v,t:n.t,f:n.f,mia:1,e:n.pu?(n.sig&&!n.jwt?'':'pend'):'solom'}].concat(a):a}
+function media(o){return o.nn?t('v'+o.v)+' · '+(o.nn===1?t('n1'):t('nx').replace('#',o.nn)):t('sinn')}
+function gente(o){var c=$('opis'),L=opiniones(o.id);c.textContent='';$('gente').hidden=!L.length;L.slice(0,10).forEach(function(x){var d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');d.className='opi';b.textContent=t('v'+x.v);s.className='det';s.textContent=' · '+une([x.f,x.mia?t('tuya'):'',x.e?t(x.e):'']);d.appendChild(b);d.appendChild(s);if(x.t){var p=document.createElement('p');p.textContent=x.t;d.appendChild(p)}
+ if(!x.mia&&x.t&&puede){var z=document.createElement('button');z.type='button';z.textContent=t('denun');z.onclick=function(){S.oculto[x.s]=1;guarda();llave().then(function(k){return firma(k,{sub:'urn:maresi:'+x.s,action:'report_abuse'})}).then(manda).catch(function(){});pinta();$('nmsg').textContent=t('denunok')};d.appendChild(z)}c.appendChild(d)})}
 var yo=null,E=[],pos=0,fijo=null,viejo=false,vigila=null,turno=0,vista='inicio',err=null,pasok='b1',voto=0;
 function ver(id){vista=id;['inicio','busca','fallo','res'].forEach(function(x){$(x).hidden=x!==id});barra()}
 function paso(k){pasok=k;ver('busca');$('paso').textContent=t(k)}
@@ -239,14 +278,16 @@ function ciudad(n){var la=yo.lat,lo=yo.lon;
  pide('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language='+S.len+'&lat='+la+'&lon='+lo,null,9000).then(function(j){var a=j.address||{},c=a.city||a.town||a.village||a.municipality||a.county||j.name;if(!c)throw 0;return c+(a.country?', '+a.country:'')}).catch(function(){return pide('https://photon.komoot.io/reverse?lat='+la+'&lon='+lo,null,9000).then(function(j){var p=j.features[0].properties;return (p.city||p.name)+(p.country?', '+p.country:'')})}).then(function(c){if(n!==turno||!yo||yo.mano)return;yo.ciu=c;if(vista==='res')lugar()},function(){})}
 function lugar(){$('donde').textContent=yo.ciu?t(yo.mano?'busen':'estas')+' '+yo.ciu:t('tuub')}
 function busca(n){var la=yo.lat,lo=yo.lon,radios=[1200,6000,25000],todo={};paso('b2');pos=0;fijo=null;viejo=false;E=[];
+ var notas=cargan(la,lo).then(function(l){if(n!==turno)return;RV=l;reparte();if(vista==='res')pinta()},function(){});sincro();
+ function listo(){return Promise.race([notas,new Promise(function(si){setTimeout(si,1500)})]).then(function(){if(n!==turno)return;reparte();fin()})}
  function mete(l){l.forEach(function(e){todo[e.type+e.id]=e});E=Object.keys(todo).map(function(k){return clase(todo[k])}).filter(Boolean)}
  function va(i){return overpass(consulta(radios[i],la,lo),la,lo).then(function(l){if(n!==turno)return;mete(l);if(i<2&&!orden().some(function(o){return !o.cerr&&o.k!=='C'})){paso('b3');return va(i+1).catch(function(e){if(!E.length)throw e})}})}
- va(0).catch(function(){return photon(la,lo).then(function(l){if(n!==turno)return;mete(l);if(!E.length)throw 0})}).then(function(){if(n!==turno)return;if(E.length)S.cache={lat:la,lon:lo,e:E.slice().sort(function(a,b){return metros(la,lo,a.lat,a.lon)-metros(la,lo,b.lat,b.lon)}).slice(0,200)};guarda();fin()},function(){if(n!==turno)return;
-   if(S.cache&&metros(la,lo,S.cache.lat,S.cache.lon)<3000){E=S.cache.e;viejo=true;fin()}else{E=[];if(orden().length)fin();else fallo('f3','f3a')}})}
+ va(0).catch(function(){return photon(la,lo).then(function(l){if(n!==turno)return;mete(l);if(!E.length)throw 0})}).then(function(){if(n!==turno)return;if(E.length)S.cache={lat:la,lon:lo,e:E.slice().sort(function(a,b){return metros(la,lo,a.lat,a.lon)-metros(la,lo,b.lat,b.lon)}).slice(0,200)};guarda();return listo()},function(){if(n!==turno)return;
+   if(S.cache&&metros(la,lo,S.cache.lat,S.cache.lon)<3000){E=S.cache.e;viejo=true;reparte();fin()}else{E=[];if(orden().length)fin();else fallo('f3','f3a')}})}
 function fin(){if(!orden().length)return fallo('f4','f4a');ver('res');pinta()}
 function orden(){if(!yo)return[];var f=new Date(),noche=f.getHours()>=21||f.getHours()<7,L=E.concat(S.mios.filter(function(m){return metros(yo.lat,yo.lon,m.lat,m.lon)<25000}).map(function(m){return{id:m.id,lat:m.lat,lon:m.lon,n:m.n,k:'A',q:'qmio',h:'',ti:'',sx:'',mio:1}}));
  L=L.filter(function(o){return !S.mal[o.id]&&!(S.sx==='h'&&o.sx==='m'||S.sx==='m'&&o.sx==='h')&&!(S.g&&o.fee)}).map(function(o){var r={};for(var k in o)r[k]=o[k];
-  var v=S.notas[o.id];r.d=metros(yo.lat,yo.lon,o.lat,o.lon);r.ab=abierto(o.h,f);r.cerr=r.ab===false;r.v=v?v.v:0;
+  var op=opiniones(o.id),su=0;op.forEach(function(x){su+=x.v});r.d=metros(yo.lat,yo.lon,o.lat,o.lon);r.ab=abierto(o.h,f);r.cerr=r.ab===false;r.nn=op.length;r.v=op.length?Math.round(su/op.length):0;
   var p={A:0,B:150,C:300}[r.k];if(r.fee)p+=50;p+={0:0,3:-100,2:0,1:400}[r.v];if(r.ab===null&&noche&&!r.mio)p+=r.k==='A'&&!r.local?100:700;if(r.cerr)p+=1e7;r.s=r.d+p;return r});
  if(!S.c)L=L.filter(function(o){return o.k!=='C'});
  L.sort(function(a,b){return a.s-b.s});var out=[];
@@ -263,17 +304,23 @@ function pinta(){var L=orden();if(!L.length)return fin();
  $('x').textContent=une([hora(o),precio(o),o.sx&&S.sx==='t'?t(o.sx==='m'?'muj':'hom'):'']);
  $('ir').href='https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'&travelmode='+(o.d>4000?'driving':'walking');
  var av=viejo?'av1':o.cerr&&L[0].cerr?'av2':yo.ac>300?'av3':'';$('aviso').textContent=t(av);$('aviso').hidden=!av;$('otro').disabled=L.length<2;
- var v=S.notas[o.id];$('minota').hidden=!v;if(v)$('minota').textContent=notat(v);
- var ul=$('lista'),R=L.filter(function(x){return x.id!==o.id}).slice(0,8);ul.textContent=R.length?'':t('ningun');R.forEach(function(x){var li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),z=document.createElement('small'),w=document.createElement('b');b.type='button';s.textContent=nom(x);z.textContent=une([x.v?t('v'+x.v):'',acc(x),hora(x),precio(x)]);s.appendChild(z);w.textContent=dm(x.d);b.appendChild(s);b.appendChild(w);b.onclick=function(){elige(x.id);pinta();window.scrollTo(0,0)};li.appendChild(b);ul.appendChild(li)});
+ $('media').textContent=media(o);gente(o);
+ var ul=$('lista'),R=L.filter(function(x){return x.id!==o.id}).slice(0,8);ul.textContent=R.length?'':t('ningun');R.forEach(function(x){var li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),z=document.createElement('small'),w=document.createElement('b');b.type='button';s.textContent=nom(x);z.textContent=une([x.v?media(x):'',acc(x),hora(x),precio(x)]);s.appendChild(z);w.textContent=dm(x.d);b.appendChild(s);b.appendChild(w);b.onclick=function(){elige(x.id);pinta();window.scrollTo(0,0)};li.appendChild(b);ul.appendChild(li)});
  barra()}
 function elige(id){fijo=id;var v=S.notas[id];marca(v?v.v:0);$('txt').value=v?v.t:'';$('nmsg').textContent=''}
 function marca(v){voto=v;$('escribe').hidden=!v;document.querySelectorAll('#notas button').forEach(function(b){var s=+b.getAttribute('data-v')===v;b.className=s?'sel':'claro';b.setAttribute('aria-pressed',s)})}
 function actual(){var r=null;orden().forEach(function(x){if(x.id===fijo)r=x});return r}
-function hoy(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
-function anota(){var o=actual();if(!o||!voto)return null;S.notas[o.id]={v:voto,t:$('txt').value.trim(),f:hoy(),n:nom(o),lat:o.lat,lon:o.lon};$('nmsg').textContent=t(guarda()?'guardado':'noguarda');pinta();return S.notas[o.id]}
-document.querySelectorAll('#notas button').forEach(function(b){b.onclick=function(){marca(+b.getAttribute('data-v'));anota()}});
+function hoy(){return fecha(new Date())}
+function fecha(d){var z=function(n){return(n<10?'0':'')+n};return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
+function ponnota(id,v,txt,b){var a=S.notas[id];if(a&&a.sig)S.quitar.push({s:a.sig,k:a.k});S.notas[id]={v:v,t:txt,f:hoy(),n:b.n,lat:b.lat,lon:b.lon,pu:b.pu,sig:'',jwt:'',k:''};return guarda()}
+function anota(){var o=actual();if(!o||!voto)return null;var a=S.notas[o.id],x=$('txt').value.trim();
+ if(!(a&&a.v===voto&&a.t===x&&(a.pu||o.mio||!puede))){if(!ponnota(o.id,voto,x,{n:nom(o),lat:o.lat,lon:o.lon,pu:o.mio||!puede?0:1})){$('nmsg').textContent=t('noguarda');return S.notas[o.id]}}
+ var n=S.notas[o.id];if(n.pu&&n.sig&&!n.jwt)$('nmsg').textContent=t('pubsi');else if(!n.pu)$('nmsg').textContent=t('guardado')+' '+t('solom');
+ else{$('nmsg').textContent=t('pubya');sincro().then(function(){if(fijo!==o.id||S.notas[o.id]!==n)return;$('nmsg').textContent=t(n.sig&&!n.jwt?'pubsi':n.pu?'pubno':'solom');pinta()})}
+ pinta();return n}
+document.querySelectorAll('#notas button').forEach(function(b){b.onclick=function(){marca(+b.getAttribute('data-v'));$('nmsg').textContent=''}});
 $('gnota').onclick=anota;
-$('comp').onclick=function(){var v=anota();if(!v)return;var s='Me estoy cagando: '+v.n+'\n'+une([t('v'+v.v),v.t])+'\nhttps://www.google.com/maps/search/?api=1&query='+v.lat+','+v.lon;
+$('comp').onclick=function(){var o=actual();if(!o||!voto)return;var s='Me estoy cagando: '+nom(o)+'\n'+une([t('v'+voto),$('txt').value.trim()])+'\nhttps://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lon;
  if(navigator.share)navigator.share({text:s}).catch(function(e){if(e.name!=='AbortError')copia(s,$('nmsg'))});else copia(s,$('nmsg'))};
 $('mal').onclick=function(){var o=actual();if(!o)return;S.mal[o.id]=nom(o);guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
 $('ya').onclick=empieza;$('denuevo').onclick=function(){if(yo&&yo.mano)busca(++turno);else empieza()};
@@ -283,7 +330,7 @@ $('bares').onclick=function(){S.c=!S.c;guarda();fijo=null;pos=0;fin();window.scr
 $('fdir').onsubmit=function(e){e.preventDefault();var q=$('dir').value.trim();if(!q){$('dir').focus();return}$('dir').blur();var n=++turno;paso('b4');
  var ph=function(){return pide('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(q)).then(function(j){var c=j.features[0].geometry.coordinates,p=j.features[0].properties;return{lat:c[1],lon:c[0],ciu:p.name||q}})};
  pide('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language='+S.len+'&q='+encodeURIComponent(q),null,8000).then(function(j){return{lat:+j[0].lat,lon:+j[0].lon,ciu:j[0].name||q}}).catch(ph).then(function(p){if(n!==turno)return;yo=p;yo.mano=1;busca(n)},function(){if(n===turno)fallo('f2','f2a')})};
-$('len').onchange=function(){S.len=this.value;guarda();idioma();if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1])};
+$('len').onchange=function(){S.len=this.value;guarda();idioma();$('nmsg').textContent='';if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1])};
 // ---- pantallas (la tecla Atrás las cierra)
 function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h?'hidden':'';if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
 window.addEventListener('hashchange',capas);
@@ -295,25 +342,27 @@ function refresca(){if(yo&&(vista==='res'||vista==='fallo'&&err[0]==='f4')){fijo
 document.querySelectorAll('[name=sx]').forEach(function(r){r.onchange=function(){S.sx=r.value;guarda();refresca()}});
 $('fG').onchange=function(){S.g=this.checked;guarda();refresca()};
 // ---- mis notas y sitios
+function quitan(id){var n=S.notas[id];if(n&&n.sig)S.quitar.push({s:n.sig,k:n.k});delete S.notas[id]}
 function boton(x,f){var b=document.createElement('button');b.type='button';b.className='claro';b.textContent=x;b.onclick=f;return b}
-function mios(){var c=$('mios'),hay=false;c.textContent='';function ya(){guarda();mios();refresca()}
+function mios(){var c=$('mios'),hay=false;c.textContent='';function ya(){guarda();mios();refresca();sincro().then(function(){if(!$('c-ajustes').hidden&&!$('mios').querySelector('textarea'))mios()})}
  function fila(a,sub,bs){hay=true;var d=document.createElement('div'),s=document.createElement('div'),w=document.createElement('b'),f=document.createElement('div');d.className='mio';w.textContent=a;s.appendChild(w);s.appendChild(document.createElement('br'));s.appendChild(document.createTextNode(sub));f.className='fila';bs.forEach(function(b){f.appendChild(b)});d.appendChild(s);d.appendChild(f);c.appendChild(d);return d}
  function edita(d,val,et,ok,votos){d.textContent='';var i=document.createElement('textarea'),v=votos;i.value=val;i.style.minHeight='64px';i.setAttribute('aria-label',et);if(votos){var f=document.createElement('div');f.className='fila';f.style.marginBottom='8px';[3,2,1].forEach(function(z){var b=boton(t('v'+z),function(){v=z;f.childNodes.forEach(function(y){y.className='claro'});b.className='sel'});if(z===v)b.className='sel';f.appendChild(b)});d.appendChild(f)}d.appendChild(i);var b=boton(t('guardar'),function(){ok(i.value.trim(),v);ya()});b.className='ancho';if(!votos)b.textContent=t('gsitio');d.appendChild(b)}
- Object.keys(S.notas).forEach(function(k){var n=S.notas[k],d=fila(n.n,notat(n),[boton(t('cambn'),function(){edita(d,n.t,t('escr'),function(x,v){n.t=x;n.v=v},n.v)}),boton(t('borrar'),function(){delete S.notas[k];ya()})])});
- S.mios.forEach(function(m){var d=fila(m.n,t('qmio'),[boton(t('cambn'),function(){edita(d,m.n,t('nomb'),function(x){m.n=x||m.n})}),boton(t('borrar'),function(){S.mios=S.mios.filter(function(x){return x!==m});delete S.notas[m.id];ya()})])});
+ Object.keys(S.notas).forEach(function(k){var n=S.notas[k],d=fila(n.n,une([notat(n),n.pu?(n.sig&&!n.jwt?'':t('pend')):t('solom')]),[boton(t('cambn'),function(){edita(d,n.t,t('escr'),function(x,v){if(x===n.t&&v===n.v)return;ponnota(k,v,x,n)},n.v)}),boton(t('borrar'),function(){quitan(k);ya()})])});
+ S.mios.forEach(function(m){var d=fila(m.n,t('qmio'),[boton(t('cambn'),function(){edita(d,m.n,t('nomb'),function(x){m.n=x||m.n})}),boton(t('borrar'),function(){S.mios=S.mios.filter(function(x){return x!==m});quitan(m.id);ya()})])});
  Object.keys(S.mal).forEach(function(k){fila(S.mal[k],t('nodejan'),[boton(t('otravez'),function(){delete S.mal[k];ya()})])});
  if(!hay)c.textContent=t('nada')}
 $('fg').onsubmit=function(e){e.preventDefault();$('gmsg').textContent=t('b1');ubica().then(function(p){S.mios.push({id:'mio/'+Date.now(),n:$('gn').value.trim()||t('mivat'),lat:p.coords.latitude,lon:p.coords.longitude});$('gmsg').textContent=t(guarda()?'guardado':'noguarda');$('gn').value='';mios();refresca()},function(){$('gmsg').textContent=t('noub')})};
 function copia(x,msg){function dos(){var a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,x.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();msg.textContent=t(ok?'copiado':'nocopia')}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x).then(function(){msg.textContent=t('copiado')},dos);else dos()}
-$('cop').onclick=function(){copia(JSON.stringify({mecago:2,notas:S.notas,mal:S.mal,mios:S.mios}),$('cmsg'))};
-$('mete').onclick=function(){try{var o=JSON.parse($('pega').value);if(!o||!o.mecago)throw 0;var k;for(k in o.notas||{}){var n=o.notas[k];if([1,2,3].indexOf(n.v)>=0)S.notas[k]={v:n.v,t:String(n.t||''),f:String(n.f||''),n:String(n.n||''),lat:+n.lat,lon:+n.lon}}for(k in o.mal||{})S.mal[k]=String(o.mal[k]);(o.mios||[]).forEach(function(m){if(isFinite(m.lat)&&isFinite(m.lon)&&!S.mios.some(function(x){return x.id===m.id}))S.mios.push({id:String(m.id),n:String(m.n),lat:+m.lat,lon:+m.lon})});guarda();$('pega').value='';mios();refresca();$('cmsg').textContent=t('anadido')}catch(e){$('cmsg').textContent=t('novale')}};
-var seg=0;$('cero').onclick=function(){var b=this;if(!seg){b.textContent=t('seguro');seg=setTimeout(function(){seg=0;b.textContent=t('borratodo')},5000);return}clearTimeout(seg);seg=0;S.notas={};S.mal={};S.mios=[];S.cache=null;S.sx='t';S.c=S.g=false;guarda();capas();refresca();b.textContent=t('borrado');setTimeout(function(){b.textContent=t('borratodo')},2000)};
+$('cop').onclick=function(){copia(JSON.stringify({mecago:3,llave:S.llave,llaves:S.llaves,notas:S.notas,mal:S.mal,mios:S.mios}),$('cmsg'))};
+$('mete').onclick=function(){try{var o=JSON.parse($('pega').value);if(!o||!o.mecago)throw 0;var k;for(k in o.llaves||{}){var q=o.llaves[k];if(q&&q.d&&q.x&&q.y)S.llaves[k]={kty:'EC',crv:'P-256',x:String(q.x),y:String(q.y),d:String(q.d)}}if(!S.llave&&S.llaves[o.llave])S.llave=o.llave;for(k in o.notas||{}){var n=o.notas[k];if([1,2,3].indexOf(n.v)>=0){var a=S.notas[k];if(a&&a.sig===n.sig&&a.sig)continue;if(a)quitan(k);S.notas[k]={v:n.v,t:String(n.t||'').slice(0,400),f:String(n.f||''),n:String(n.n||''),lat:+n.lat,lon:+n.lon,pu:n.pu?1:0,sig:String(n.sig||''),jwt:String(n.jwt||''),k:String(n.k||'')}}}for(k in o.mal||{})S.mal[k]=String(o.mal[k]);(o.mios||[]).forEach(function(m){if(isFinite(m.lat)&&isFinite(m.lon)&&!S.mios.some(function(x){return x.id===m.id}))S.mios.push({id:String(m.id),n:String(m.n),lat:+m.lat,lon:+m.lon})});guarda();$('pega').value='';mios();refresca();$('cmsg').textContent=t('anadido')}catch(e){$('cmsg').textContent=t('novale')}};
+var seg=0;$('cero').onclick=function(){var b=this;if(!seg){b.textContent=t('seguro');seg=setTimeout(function(){seg=0;b.textContent=t('borratodo')},5000);return}clearTimeout(seg);seg=0;Object.keys(S.notas).forEach(quitan);S.oculto={};S.mal={};S.mios=[];S.cache=null;S.sx='t';S.c=S.g=false;guarda();capas();refresca();sincro();b.textContent=t('borrado');setTimeout(function(){b.textContent=t('borratodo')},2000)};
 function version(){$('vmsg').textContent='';$('vt').value='App: Me estoy cagando\nVersion: '+V+'\nStand: '+ST+'\nErfasste Daten: '+Object.keys(S.notas).length+' Bewertungen, '+S.mios.length+' eigene Orte, '+Object.keys(S.mal).length+' ausgeblendet\n\nIch will an dieser App weiterarbeiten. Änderung: ';
  $('vapp').href=/Android/.test(navigator.userAgent)?'intent://claude.ai/new#Intent;scheme=https;package=com.anthropic.claude;end':'https://claude.ai/new'}
 $('vc').onclick=function(){copia($('vt').value,$('vmsg'))};
-idioma();window.__t={abierto:abierto,clase:clase,X:X};
+sincro();idioma();window.__t={abierto:abierto,clase:clase,X:X};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/me-estoy-cagando/.test(location.pathname))navigator.serviceWorker.register('sw.js').catch(function(){});
-if(S.permiso)empieza();
+if(location.search==='?prueba'){(function(){var m=$('donde'),sig,o=[];$('res').hidden=false;$('inicio').hidden=true;function d(x){o.push(x);m.textContent=o.join(' | ')}
+ llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))})})()}else if(S.permiso)empieza();
 })();
 </script></body></html>
