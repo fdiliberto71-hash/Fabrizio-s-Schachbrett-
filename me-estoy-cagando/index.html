@@ -3,7 +3,7 @@
 <title>Me estoy cagando</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Encuentra gratis el váter más cercano donde te dejan entrar.">
-<meta name="google" content="notranslate"><meta name="app-version" content="v5"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
+<meta name="google" content="notranslate"><meta name="app-version" content="v6"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#ffcf24"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Me cago">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -16,9 +16,11 @@ button,.btn,input,textarea,select{font:inherit;border-radius:14px;min-height:48p
 button,.btn{border:0;cursor:pointer;font-weight:700;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:var(--mar);color:#fff;line-height:1.25}
 :focus-visible{outline:3px solid #0a4fa8;outline-offset:2px}
 [hidden]{display:none!important}
-.barra{display:flex;justify-content:space-between;gap:10px}
-select{border:0;background:#fff;color:var(--tin);font-weight:700;padding:8px 10px;max-width:60%}
-h1{font-size:34px;line-height:1.05;margin:14px 0 4px;font-weight:900;text-align:center}
+#menu{position:absolute;top:8px;right:8px;width:48px;height:48px;padding:0;background:none;color:var(--mar)}
+main{position:relative}
+.ini{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:56px}.ini footer{margin-top:34px}.ini h1{font-size:40px;margin:0 0 22px}.ini .caca svg{width:min(330px,82vw);margin-bottom:18px}.ini .caca b{font-size:27px;padding:24px 12px}
+select{border:2px solid #a58a72;background:#fff;color:var(--tin);font-weight:700;padding:8px 10px;width:100%}
+h1{font-size:34px;line-height:1.05;margin:44px 0 4px;font-weight:900;text-align:center}
 h2{font-size:22px;line-height:1.2;margin:0 0 6px;overflow-wrap:anywhere}h3{font-size:19px;margin:24px 0 8px}
 p{margin:0 0 10px}
 .caca{display:block;width:100%;background:none;color:var(--tin);padding:0 0 4px}
@@ -49,7 +51,7 @@ label.op{display:flex;gap:12px;align-items:center;min-height:48px}
 input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--mar);flex:none;margin:0}
 .mio{border-bottom:1px solid var(--raya);padding:12px 0;overflow-wrap:anywhere}
 .capa{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
-.capa>div{max-width:520px;margin:0 auto;padding:14px 16px 40px}.capa h1{font-size:28px;text-align:left}
+.capa>div{max-width:520px;margin:0 auto;padding:14px 16px 40px}.capa h1{font-size:28px;text-align:left;margin-top:8px}
 .cierra{width:100%;margin-top:22px}
 .frase{background:var(--ama);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:22px;font-weight:800;line-height:1.25}.frase small{display:block;font-size:14px;font-weight:600}
 footer{text-align:center;margin-top:20px;font-size:14px}footer button{background:none;color:var(--tin);text-decoration:underline;font-weight:400;font-size:14px}footer a{color:var(--tin)}
@@ -65,12 +67,11 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
 <rect x="88" y="158" width="66" height="26" rx="11" fill="#fff" stroke="#2a1204" stroke-width="6"/><path d="M105 158v26M121 158v26M137 158v26M89 171h64" stroke="#2a1204" stroke-width="4"/>
 <path d="M206 62q16 20 0 28-16-8 0-28zM30 70q13 17 0 23-13-6 0-23z" fill="#36a3e0"/></symbol></svg>
 <main>
-<div class="barra"><select id="len" aria-label="Idioma / Sprache / Language"><option value="es">Español</option><option value="de">Deutsch</option><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option></select><button id="menu" type="button" data-t="aj"></button></div>
+<button id="menu" type="button"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M18.9 5.1l-2.1 2.1M7.2 16.8l-2.1 2.1"/></svg></button>
 <h1>Me estoy cagando</h1>
-<section id="inicio"><button class="caca" id="ya" type="button"><svg viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><b data-t="ya"></b></button>
- <form class="tar" id="fdir"><label for="dir"><b data-t="enque"></b></label><input type="text" id="dir" autocomplete="off" style="margin-top:8px"><button class="ancho claro" type="submit" data-t="buscaahi"></button></form></section>
+<section id="inicio"><button class="caca" id="ya" type="button"><svg viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><b data-t="ya"></b></button></section>
 <section class="tar centro" id="busca" aria-live="polite" hidden><svg class="mini tiembla" viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><h2 id="paso"></h2><p class="det" data-t="aprieta"></p></section>
-<section class="tar" id="fallo" aria-live="polite" hidden><h2 id="ftit"></h2><p id="ftxt"></p><button class="ancho" id="volver" type="button" data-t="atras"></button></section>
+<section class="tar" id="fallo" aria-live="polite" hidden><h2 id="ftit"></h2><p id="ftxt"></p><button class="ancho" id="elige" type="button" data-t="elegir"></button><button class="ancho claro" id="volver" type="button" data-t="atras"></button></section>
 <section id="res" hidden>
  <div class="tar"><div class="ciudad"><span id="donde"></span><button class="claro" id="cambia" type="button" data-t="cambiar"></button></div></div>
  <div class="tar"><p class="av" id="aviso" hidden></p><div class="dist" id="d"></div><p class="sub" id="m"></p><h2 id="n"></h2><p class="acc" id="a"></p><p class="det" id="x"></p><p class="todos" id="media"></p>
@@ -84,25 +85,28 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
 </section>
 <button class="ancho" id="bares" type="button" style="margin-top:14px" hidden></button>
 <a class="btn ancho" id="gm" target="_blank" rel="noopener" style="margin-top:14px" data-t="gm"></a>
-<footer><button id="ver" type="button">Me estoy cagando v5 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></footer>
+<footer><button id="ver" type="button">Me estoy cagando v6 · 18.12.2026 · © F. Diliberto</button><div id="cred" hidden><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></div></footer>
 </main>
 <div class="capa" id="c-pedir" hidden><div><h1 data-t="ensena"></h1><div id="frases"></div><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-ajustes" hidden><div><h1 data-t="aj"></h1>
+ <form id="fdir"><h3><label for="dir" data-t="enque"></label></h3><input type="text" id="dir" autocomplete="off"><button class="ancho" type="submit" data-t="buscaahi"></button></form>
+ <h3><label for="len" data-t="idi"></label></h3><select id="len"><option value="es">Español</option><option value="de">Deutsch</option><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option></select>
  <h3 data-t="para"></h3><label class="op"><input type="radio" name="sx" value="h"><span data-t="hom"></span></label><label class="op"><input type="radio" name="sx" value="m"><span data-t="muj"></span></label><label class="op"><input type="radio" name="sx" value="t"><span data-t="todos"></span></label>
- <h3 data-t="dinero"></h3><label class="op"><input type="checkbox" id="fG"><span data-t="solog"></span></label>
+ <h3 data-t="que"></h3><label class="op"><input type="checkbox" id="fC"><span data-t="bsi"></span></label><label class="op"><input type="checkbox" id="fG"><span data-t="solog"></span></label>
  <h3 data-t="sitios"></h3><div id="mios"></div>
  <h3 data-t="nuevo"></h3><form id="fg"><input type="text" id="gn" autocomplete="off"><button class="ancho" type="submit" data-t="gsitio"></button></form><p id="gmsg" role="status"></p>
  <h3 data-t="pasar"></h3><button class="ancho" id="cop" type="button" style="margin:0 0 8px" data-t="copiar"></button><textarea id="pega"></textarea><button class="ancho" id="mete" type="button" data-t="anadir"></button><p id="cmsg" role="status"></p>
  <h3 data-t="cero"></h3><button class="ancho" id="cero" type="button" style="margin:0" data-t="borratodo"></button>
- <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v5 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+ <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det"><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></p><p class="det">Me estoy cagando v6 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-version" hidden><div><h1 data-t="seguir"></h1><p data-t="seguir2"></p><textarea id="vt" readonly style="min-height:200px"></textarea><button class="ancho" id="vc" type="button" data-t="copiatxt"></button><p id="vmsg" role="status"></p><a class="btn ancho" id="vapp" target="_blank" rel="noopener" data-t="capp"></a><a class="btn ancho" href="https://claude.ai/new" target="_blank" rel="noopener" data-t="cweb"></a><button class="cierra" type="button" data-t="atras"></button></div></div>
 <script>
 (function(){'use strict';
-var $=function(i){return document.getElementById(i)},V='v5',ST='18.12.2026',K='mecago_v2';
+var $=function(i){return document.getElementById(i)},V='v6',ST='18.12.2026',K='mecago_v2';
 // ---- idiomas: es, de, en, it, fr
 var LE=['es','de','en','it','fr'],X={
 aj:['Ajustes','Einstellungen','Settings','Impostazioni','Réglages'],
 ya:['¡Busca un váter ya!','Sofort ein WC finden!','Find a toilet now!','Trova subito un bagno!','Trouver un WC, vite !'],
+elegir:['Elegir ciudad','Stadt wählen','Choose city','Scegli città','Choisir la ville'],idi:['Idioma','Sprache','Language','Lingua','Langue'],que:['Qué enseñar','Was anzeigen','What to show','Cosa mostrare','Quoi montrer'],
 enque:['¿En qué ciudad estás?','In welcher Stadt bist du?','Which city are you in?','In che città sei?','Dans quelle ville es-tu ?'],
 ejem:['Ciudad, o calle y ciudad','Stadt oder Strasse und Stadt','City, or street and city','Città, o via e città','Ville, ou rue et ville'],
 buscaahi:['Buscar en esta ciudad','In dieser Stadt suchen','Search in this city','Cerca in questa città','Chercher dans cette ville'],
@@ -153,8 +157,8 @@ tuya:['tu nota','deine','yours','tuo','la tienne'],
 denun:['Denunciar','Melden','Report','Segnala','Signaler'],denunok:['Denunciada. Ya no la verás.','Gemeldet. Du siehst sie nicht mehr.','Reported. You will not see it again.','Segnalato. Non lo vedrai più.','Signalée. Tu ne la verras plus.'],
 
 seguir:['Seguir con esta app','An dieser App weiterarbeiten','Keep working on this app','Continua con questa app','Continuer cette appli'],seguir2:['Copia este texto y pégalo en Claude.','Kopiere diesen Text und füge ihn in Claude ein.','Copy this text and paste it into Claude.','Copia questo testo e incollalo in Claude.','Copie ce texte et colle-le dans Claude.'],copiatxt:['Copiar el texto','Text kopieren','Copy the text','Copia il testo','Copier le texte'],capp:['Abrir la app de Claude','Claude-App öffnen','Open the Claude app','Apri l’app Claude','Ouvrir l’appli Claude'],cweb:['Claude en el navegador','Claude im Browser','Claude in the browser','Claude nel browser','Claude dans le navigateur'],
-f1:['No sé dónde estás','Ich weiss nicht, wo du bist','I can’t tell where you are','Non so dove sei','Je ne sais pas où tu es'],f1a:['El móvil no deja ver tu ubicación. Vuelve y escribe tu ciudad, o usa Google Maps.','Das Handy gibt den Standort nicht frei. Geh zurück und schreib deine Stadt, oder nimm Google Maps.','The phone is not sharing your location. Go back and type your city, or use Google Maps.','Il telefono non mostra la posizione. Torna indietro e scrivi la città, o usa Google Maps.','Le téléphone ne partage pas ta position. Reviens et écris ta ville, ou utilise Google Maps.'],f1b:['No llega la señal. Mira si la ubicación está encendida, o vuelve y escribe tu ciudad.','Kein Signal. Prüfe, ob der Standort eingeschaltet ist, oder geh zurück und schreib deine Stadt.','No signal. Check that location is on, or go back and type your city.','Nessun segnale. Controlla che la posizione sia attiva, o torna indietro e scrivi la città.','Pas de signal. Vérifie que la position est activée, ou reviens et écris ta ville.'],
-f2:['No encuentro esa ciudad','Ich finde diese Stadt nicht','I can’t find that city','Non trovo quella città','Je ne trouve pas cette ville'],f2a:['Vuelve y escríbela de otra forma, o usa Google Maps.','Geh zurück und schreib sie anders, oder nimm Google Maps.','Go back and spell it differently, or use Google Maps.','Torna indietro e scrivila in un altro modo, o usa Google Maps.','Reviens et écris-la autrement, ou utilise Google Maps.'],
+f1:['No sé dónde estás','Ich weiss nicht, wo du bist','I can’t tell where you are','Non so dove sei','Je ne sais pas où tu es'],f1a:['El móvil no deja ver tu ubicación. Elige tu ciudad o usa Google Maps.','Das Handy gibt den Standort nicht frei. Wähle deine Stadt oder nimm Google Maps.','The phone is not sharing your location. Choose your city or use Google Maps.','Il telefono non mostra la posizione. Scegli la città o usa Google Maps.','Le téléphone ne partage pas ta position. Choisis ta ville ou utilise Google Maps.'],f1b:['No llega la señal. Mira si la ubicación está encendida, o elige tu ciudad.','Kein Signal. Prüfe, ob der Standort eingeschaltet ist, oder wähle deine Stadt.','No signal. Check that location is on, or choose your city.','Nessun segnale. Controlla che la posizione sia attiva, o scegli la città.','Pas de signal. Vérifie que la position est activée, ou choisis ta ville.'],
+f2:['No encuentro esa ciudad','Ich finde diese Stadt nicht','I can’t find that city','Non trovo quella città','Je ne trouve pas cette ville'],f2a:['Escríbela de otra forma, o usa Google Maps.','Schreib sie anders oder nimm Google Maps.','Spell it differently, or use Google Maps.','Scrivila in un altro modo, o usa Google Maps.','Écris-la autrement, ou utilise Google Maps.'],
 f3:['No hay conexión con el mapa','Keine Verbindung zur Karte','No connection to the map','Nessuna connessione alla mappa','Pas de connexion à la carte'],f3a:['Usa Google Maps aquí abajo, o prueba otra vez.','Nimm unten Google Maps oder versuch es nochmals.','Use Google Maps below, or try again.','Usa Google Maps qui sotto, o riprova.','Utilise Google Maps ci-dessous, ou réessaie.'],
 f4:['No encuentro ninguno cerca','Ich finde keins in der Nähe','I can’t find one nearby','Non ne trovo nessuno vicino','Je n’en trouve aucun à proximité'],f4a:['Aquí no hay ninguno apuntado que encaje. Prueba los botones de abajo.','Hier ist kein passendes eingetragen. Versuch die Knöpfe unten.','No matching one is listed here. Try the buttons below.','Qui non ce n’è uno adatto. Prova i pulsanti qui sotto.','Aucun ne correspond ici. Essaie les boutons ci-dessous.'],
 av1:['Sin conexión: esto es de tu última búsqueda.','Keine Verbindung: Das ist von deiner letzten Suche.','Offline: this is from your last search.','Senza connessione: è la tua ultima ricerca.','Hors ligne : c’est ta dernière recherche.'],av2:['Cerca no encuentro ninguno abierto ahora. Prueba también Google Maps.','In der Nähe ist jetzt keins offen. Versuch auch Google Maps.','None nearby is open now. Try Google Maps too.','Vicino non ce n’è uno aperto ora. Prova anche Google Maps.','Aucun n’est ouvert à proximité. Essaie aussi Google Maps.'],av3:['Tu ubicación es poco exacta. La distancia puede fallar.','Dein Standort ist ungenau. Die Distanz kann falsch sein.','Your location is imprecise. The distance may be off.','La posizione è poco precisa. La distanza può essere sbagliata.','Ta position est peu précise. La distance peut être fausse.'],
@@ -262,17 +266,18 @@ function opiniones(id){var n=S.notas[id],fu={};S.quitar.forEach(function(q){fu[q
 function media(o){return o.nn?t('v'+o.v)+' · '+(o.nn===1?t('n1'):t('nx').replace('#',o.nn)):t('sinn')}
 function gente(o){var c=$('opis'),L=opiniones(o.id);c.textContent='';$('gente').hidden=!L.length;L.slice(0,10).forEach(function(x){var d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');d.className='opi';b.textContent=t('v'+x.v);s.className='det';s.textContent=' · '+une([x.f,x.mia?t('tuya'):'',x.e?t(x.e):'']);d.appendChild(b);d.appendChild(s);if(x.t){var p=document.createElement('p');p.textContent=x.t;d.appendChild(p)}
  if(!x.mia&&x.t&&puede){var z=document.createElement('button');z.type='button';z.textContent=t('denun');z.onclick=function(){S.oculto[x.s]=1;guarda();llave().then(function(k){return firma(k,{sub:'urn:maresi:'+x.s,action:'report_abuse'})}).then(manda).catch(function(){});pinta();$('nmsg').textContent=t('denunok')};d.appendChild(z)}c.appendChild(d)})}
-var yo=null,E=[],pos=0,fijo=null,viejo=false,vigila=null,turno=0,vista='inicio',err=null,pasok='b1',voto=0;
-function ver(id){vista=id;['inicio','busca','fallo','res'].forEach(function(x){$(x).hidden=x!==id});barra()}
+var yo=null,E=[],pos=0,fijo=null,viejo=false,vigila=null,turno=0,vista='inicio',err=null,pasok='b1',voto=0,cerrado=false,antes='';
+function ver(id){vista=id;document.querySelector('main').className=id==='inicio'?'ini':'';$('cred').hidden=id==='inicio';['inicio','busca','fallo','res'].forEach(function(x){$(x).hidden=x!==id});barra()}
 function paso(k){pasok=k;ver('busca');$('paso').textContent=t(k)}
 function fallo(a,b){err=[a,b];ver('fallo');$('ftit').textContent=t(a);$('ftxt').textContent=t(b)}
-function barra(){$('bares').hidden=!(vista==='res'||vista==='fallo'&&err&&err[0]==='f4');$('bares').textContent=t(S.c?'bno':'bsi');
+function barra(){var ff=vista==='fallo'&&err;$('bares').hidden=!(ff&&err[0]==='f4'&&!S.c);$('bares').textContent=t('bsi');$('elige').hidden=!(ff&&/^f[12]$/.test(err[0]));$('gm').hidden=!(ff||vista==='res'&&!$('aviso').hidden&&cerrado);$('menu').setAttribute('aria-label',t('aj'));
  $('gm').href='https://www.google.com/maps/search/'+(yo?encodeURIComponent('public toilet')+'/@'+yo.lat.toFixed(5)+','+yo.lon.toFixed(5)+',16z':'?api=1&query='+encodeURIComponent('public toilet near me'))}
 function ubica(){return new Promise(function(si,no){if(!navigator.geolocation)return no({code:0});
  var g=navigator.geolocation;g.getCurrentPosition(si,function(e){if(e.code===1)return no(e);g.getCurrentPosition(si,no,{enableHighAccuracy:false,timeout:15000,maximumAge:300000})},{enableHighAccuracy:true,timeout:9000,maximumAge:15000})})}
 function aqui(p){return{lat:p.coords.latitude,lon:p.coords.longitude,ac:p.coords.accuracy,ciu:''}}
 function sigue(){if(vigila!==null||!navigator.geolocation)return;try{vigila=navigator.geolocation.watchPosition(function(p){if(!yo||yo.mano)return;var c=yo.ciu;yo=aqui(p);yo.ciu=c;if(vista==='res')pinta()},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}}
-function empieza(){var n=++turno;paso('b1');
+function ruta(){var h=location.hash.slice(1);if(h==='buscar')return;if(h==='ajustes'&&antes==='buscar')history.back();else if(h)location.replace('#buscar');else location.hash='buscar'}
+function empieza(){ruta();var n=++turno;paso('b1');
  ubica().then(function(p){if(n!==turno)return;yo=aqui(p);S.permiso=true;guarda();sigue();ciudad(n);busca(n)},function(e){if(n!==turno)return;var no=e&&e.code===1;if(no){S.permiso=false;guarda()}fallo('f1',no?'f1a':'f1b')})}
 function ciudad(n){var la=yo.lat,lo=yo.lon;
  pide('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language='+S.len+'&lat='+la+'&lon='+lo,null,9000).then(function(j){var a=j.address||{},c=a.city||a.town||a.village||a.municipality||a.county||j.name;if(!c)throw 0;return c+(a.country?', '+a.country:'')}).catch(function(){return pide('https://photon.komoot.io/reverse?lat='+la+'&lon='+lo,null,9000).then(function(j){var p=j.features[0].properties;return (p.city||p.name)+(p.country?', '+p.country:'')})}).then(function(c){if(n!==turno||!yo||yo.mano)return;yo.ciu=c;if(vista==='res')lugar()},function(){})}
@@ -303,7 +308,7 @@ function pinta(){var L=orden();if(!L.length)return fin();
  lugar();$('d').textContent=dm(o.d);$('m').textContent=(yo.mano?t('desde')+' '+yo.ciu+' · ':'')+mn(o.d);$('n').textContent=nom(o);$('a').textContent=acc(o);$('a').className='acc '+o.k;
  $('x').textContent=une([hora(o),precio(o),o.sx&&S.sx==='t'?t(o.sx==='m'?'muj':'hom'):'']);
  $('ir').href='https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'&travelmode='+(o.d>4000?'driving':'walking');
- var av=viejo?'av1':o.cerr&&L[0].cerr?'av2':yo.ac>300?'av3':'';$('aviso').textContent=t(av);$('aviso').hidden=!av;$('otro').disabled=L.length<2;
+ var av=viejo?'av1':o.cerr&&L[0].cerr?'av2':yo.ac>300?'av3':'';cerrado=av==='av2';$('aviso').textContent=t(av);$('aviso').hidden=!av;$('otro').disabled=L.length<2;
  $('media').textContent=media(o);gente(o);
  var ul=$('lista'),R=L.filter(function(x){return x.id!==o.id}).slice(0,8);ul.textContent=R.length?'':t('ningun');R.forEach(function(x){var li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),z=document.createElement('small'),w=document.createElement('b');b.type='button';s.textContent=nom(x);z.textContent=une([x.v?media(x):'',acc(x),hora(x),precio(x)]);s.appendChild(z);w.textContent=dm(x.d);b.appendChild(s);b.appendChild(w);b.onclick=function(){elige(x.id);pinta();window.scrollTo(0,0)};li.appendChild(b);ul.appendChild(li)});
  barra()}
@@ -324,10 +329,11 @@ $('comp').onclick=function(){var o=actual();if(!o||!voto)return;var s='Me estoy 
  if(navigator.share)navigator.share({text:s}).catch(function(e){if(e.name!=='AbortError')copia(s,$('nmsg'))});else copia(s,$('nmsg'))};
 $('mal').onclick=function(){var o=actual();if(!o)return;S.mal[o.id]=nom(o);guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
 $('ya').onclick=empieza;$('denuevo').onclick=function(){if(yo&&yo.mano)busca(++turno);else empieza()};
-$('cambia').onclick=$('volver').onclick=function(){turno++;ver('inicio');window.scrollTo(0,0)};
+$('cambia').onclick=$('elige').onclick=ajustes;$('volver').onclick=function(){history.back()};
+function ajustes(){antes=location.hash.slice(1);location.hash='ajustes'}
 $('otro').onclick=function(){var L=orden(),i=0;L.forEach(function(x,j){if(x.id===fijo)i=j});elige(L[(i+1)%L.length].id);pinta()};
-$('bares').onclick=function(){S.c=!S.c;guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
-$('fdir').onsubmit=function(e){e.preventDefault();var q=$('dir').value.trim();if(!q){$('dir').focus();return}$('dir').blur();var n=++turno;paso('b4');
+$('bares').onclick=function(){S.c=true;guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
+$('fdir').onsubmit=function(e){e.preventDefault();var q=$('dir').value.trim();if(!q){$('dir').focus();return}$('dir').blur();ruta();$('c-ajustes').scrollTop=0;window.scrollTo(0,0);var n=++turno;paso('b4');
  dondees(q).then(function(p){if(n!==turno)return;yo=p;yo.mano=1;busca(n)},function(e){if(n!==turno)return;e==='nada'?fallo('f2','f2a'):fallo('f3','f3a')})};
 // tres servicios, uno tras otro; 'nada' = contestan, pero no conocen el sitio
 var GEO=[function(q){return pide('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language='+S.len+'&q='+encodeURIComponent(q),null,7000).then(function(j){return j.length?{lat:+j[0].lat,lon:+j[0].lon,ciu:j[0].name||q}:null})},
@@ -335,16 +341,17 @@ var GEO=[function(q){return pide('https://nominatim.openstreetmap.org/search?for
  function(q){var P=[q].concat(q.indexOf(',')>0?q.split(','):[]).map(function(x){return x.trim()}).filter(function(x){return x.length>1});if(P.length>2){P=[P[0]].concat(P.slice(1).reverse())}
   function uno(i){return pide('https://geocoding-api.open-meteo.com/v1/search?count=10&language='+S.len+'&name='+encodeURIComponent(P[i]),null,7000).then(function(j){var L=(j.results||[]).filter(function(x){return /^PPL/.test(x.feature_code||'')});L.sort(function(a,b){return(b.population||0)-(a.population||0)});if(L[0])return{lat:L[0].latitude,lon:L[0].longitude,ciu:L[0].name};return i+1<P.length?uno(i+1):null})}return uno(0)}];
 function dondees(q){var dijo=false;function va(i){if(i>=GEO.length)return Promise.reject(dijo?'nada':'red');return GEO[i](q).then(function(p){if(p&&isFinite(p.lat)&&isFinite(p.lon))return p;dijo=true;return va(i+1)},function(){return va(i+1)})}return va(0)}
-$('len').onchange=function(){S.len=this.value;guarda();idioma();$('nmsg').textContent='';if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1])};
+$('len').onchange=function(){S.len=this.value;guarda();idioma();$('nmsg').textContent='';if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1]);mios()};
 // ---- pantallas (la tecla Atrás las cierra)
-function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h?'hidden':'';if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
+function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h&&h!=='buscar'?'hidden':'';if(!h&&vista!=='inicio'){turno++;ver('inicio');window.scrollTo(0,0)}if(h==='buscar'&&vista==='inicio'){if(yo&&E.length)fin();else history.back()}if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;$('fC').checked=S.c;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
 window.addEventListener('hashchange',capas);
 document.querySelectorAll('.cierra').forEach(function(b){b.onclick=function(){history.back()}});
-$('menu').onclick=function(){location.hash='ajustes'};$('pide').onclick=function(){location.hash='pedir'};$('ver').onclick=function(){location.hash='version'};
+$('menu').onclick=ajustes;$('pide').onclick=function(){location.hash='pedir'};$('ver').onclick=function(){location.hash='version'};
 if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){location.hash=''}
 [['Deutsch','Entschuldigung, es ist dringend. Darf ich bitte Ihre Toilette benutzen?'],['Français','Excusez-moi, c’est urgent. Puis-je utiliser vos toilettes, s’il vous plaît ?'],['Italiano','Scusi, è urgente. Posso usare il bagno, per favore?'],['Español','Perdone, es urgente. ¿Puedo usar el baño, por favor?'],['Galego','Perdoe, é urxente. Podo usar o baño, por favor?'],['English','Excuse me, it’s urgent. May I use your toilet, please?'],['Português','Desculpe, é urgente. Posso usar a casa de banho, por favor?']].forEach(function(f){var d=document.createElement('p'),s=document.createElement('small');d.className='frase';s.textContent=f[0];d.appendChild(s);d.appendChild(document.createTextNode(f[1]));$('frases').appendChild(d)});
 function refresca(){if(yo&&(vista==='res'||vista==='fallo'&&err[0]==='f4')){fijo=null;pos=0;fin()}}
 document.querySelectorAll('[name=sx]').forEach(function(r){r.onchange=function(){S.sx=r.value;guarda();refresca()}});
+$('fC').onchange=function(){S.c=this.checked;guarda();refresca()};
 $('fG').onchange=function(){S.g=this.checked;guarda();refresca()};
 // ---- mis notas y sitios
 function quitan(id){var n=S.notas[id];if(n&&n.sig)S.quitar.push({s:n.sig,k:n.k});delete S.notas[id]}
@@ -368,6 +375,6 @@ $('vc').onclick=function(){copia($('vt').value,$('vmsg'))};
 sincro();idioma();window.__t={abierto:abierto,clase:clase,X:X};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/me-estoy-cagando/.test(location.pathname))navigator.serviceWorker.register('sw.js').catch(function(){});
 if(location.search==='?prueba'){(function(){var m=$('donde'),sig,o=[];$('res').hidden=false;$('inicio').hidden=true;function d(x){o.push(x);m.textContent=o.join(' | ')}
- llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))});GEO.forEach(function(g,i){g('Basel').then(function(p){d('geo'+i+' '+JSON.stringify(p))},function(e){d('geo'+i+' error '+(e&&e.message||e))})})})()}else if(S.permiso)empieza();
+ llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))});GEO.forEach(function(g,i){g('Basel').then(function(p){d('geo'+i+' '+JSON.stringify(p))},function(e){d('geo'+i+' error '+(e&&e.message||e))})})})()}else ver('inicio');
 })();
 </script></body></html>
