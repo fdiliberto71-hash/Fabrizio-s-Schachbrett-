@@ -3,7 +3,7 @@
 <title>Me estoy cagando</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Encuentra gratis el váter más cercano donde te dejan entrar.">
-<meta name="google" content="notranslate"><meta name="app-version" content="v6"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
+<meta name="google" content="notranslate"><meta name="app-version" content="v7"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#ffcf24"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Me cago">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -52,6 +52,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accen
 .mio{border-bottom:1px solid var(--raya);padding:12px 0;overflow-wrap:anywhere}
 .capa{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
 .capa>div{max-width:520px;margin:0 auto;padding:14px 16px 40px}.capa h1{font-size:28px;text-align:left;margin-top:8px}
+ol{text-align:left;padding-left:26px;margin:18px 0}ol li{margin-bottom:12px;font-size:18px}
 .cierra{width:100%;margin-top:22px}
 .frase{background:var(--ama);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:22px;font-weight:800;line-height:1.25}.frase small{display:block;font-size:14px;font-weight:600}
 footer{text-align:center;margin-top:20px;font-size:14px}footer button{background:none;color:var(--tin);text-decoration:underline;font-weight:400;font-size:14px}footer a{color:var(--tin)}
@@ -85,27 +86,45 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
 </section>
 <button class="ancho" id="bares" type="button" style="margin-top:14px" hidden></button>
 <a class="btn ancho" id="gm" target="_blank" rel="noopener" style="margin-top:14px" data-t="gm"></a>
-<footer><button id="ver" type="button">Me estoy cagando v6 · 18.12.2026 · © F. Diliberto</button><div id="cred" hidden><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></div></footer>
+<footer><button id="ver" type="button">Me estoy cagando v7 · 18.12.2026 · © F. Diliberto</button><div id="cred" hidden><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></div></footer>
 </main>
 <div class="capa" id="c-pedir" hidden><div><h1 data-t="ensena"></h1><div id="frases"></div><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-ajustes" hidden><div><h1 data-t="aj"></h1>
  <form id="fdir"><h3><label for="dir" data-t="enque"></label></h3><input type="text" id="dir" autocomplete="off"><button class="ancho" type="submit" data-t="buscaahi"></button></form>
  <h3><label for="len" data-t="idi"></label></h3><select id="len"><option value="es">Español</option><option value="de">Deutsch</option><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option></select>
+ <div id="instsec"><h3 data-t="inst"></h3><button class="ancho" id="insta" type="button" style="margin:0" data-t="instb"></button></div>
  <h3 data-t="para"></h3><label class="op"><input type="radio" name="sx" value="h"><span data-t="hom"></span></label><label class="op"><input type="radio" name="sx" value="m"><span data-t="muj"></span></label><label class="op"><input type="radio" name="sx" value="t"><span data-t="todos"></span></label>
- <h3 data-t="que"></h3><label class="op"><input type="checkbox" id="fC"><span data-t="bsi"></span></label><label class="op"><input type="checkbox" id="fG"><span data-t="solog"></span></label>
+<h3 data-t="que"></h3><label class="op"><input type="checkbox" id="fC"><span data-t="bsi"></span></label><label class="op"><input type="checkbox" id="fG"><span data-t="solog"></span></label>
  <h3 data-t="sitios"></h3><div id="mios"></div>
  <h3 data-t="nuevo"></h3><form id="fg"><input type="text" id="gn" autocomplete="off"><button class="ancho" type="submit" data-t="gsitio"></button></form><p id="gmsg" role="status"></p>
  <h3 data-t="pasar"></h3><button class="ancho" id="cop" type="button" style="margin:0 0 8px" data-t="copiar"></button><textarea id="pega"></textarea><button class="ancho" id="mete" type="button" data-t="anadir"></button><p id="cmsg" role="status"></p>
  <h3 data-t="cero"></h3><button class="ancho" id="cero" type="button" style="margin:0" data-t="borratodo"></button>
- <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det"><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></p><p class="det">Me estoy cagando v6 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+ <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det"><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></p><p class="det">Me estoy cagando v7 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+<div class="capa" id="c-instalar" hidden><div class="centro"><svg class="mini" style="width:150px;margin-top:12px" viewBox="0 0 240 206" aria-hidden="true"><use href="#mierda"/></svg><h1 style="text-align:center">Me estoy cagando</h1>
+ <div id="i-and"><a class="btn lleva" style="margin-top:14px" id="baja" href="https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/me-estoy-cagando/Me-estoy-cagando.apk" download data-t="baja"></a><ol><li data-t="a1"></li><li data-t="a2"></li><li data-t="a3"></li></ol></div>
+ <div id="i-ios" hidden><ol><li data-t="p1"></li><li data-t="p2"></li><li data-t="p3"></li></ol></div>
+ <div id="i-pc" hidden><p data-t="pc"></p></div>
+ <button class="ancho claro" id="pasa" type="button" data-t="pasa"></button><p id="imsg" role="status"></p><button class="cierra" type="button" data-t="sinin"></button></div></div>
 <div class="capa" id="c-version" hidden><div><h1 data-t="seguir"></h1><p data-t="seguir2"></p><textarea id="vt" readonly style="min-height:200px"></textarea><button class="ancho" id="vc" type="button" data-t="copiatxt"></button><p id="vmsg" role="status"></p><a class="btn ancho" id="vapp" target="_blank" rel="noopener" data-t="capp"></a><a class="btn ancho" href="https://claude.ai/new" target="_blank" rel="noopener" data-t="cweb"></a><button class="cierra" type="button" data-t="atras"></button></div></div>
 <script>
 (function(){'use strict';
-var $=function(i){return document.getElementById(i)},V='v6',ST='18.12.2026',K='mecago_v2';
+var $=function(i){return document.getElementById(i)},V='v7',ST='18.12.2026',K='mecago_v2';
 // ---- idiomas: es, de, en, it, fr
 var LE=['es','de','en','it','fr'],X={
 aj:['Ajustes','Einstellungen','Settings','Impostazioni','Réglages'],
 ya:['¡Busca un váter ya!','Sofort ein WC finden!','Find a toilet now!','Trova subito un bagno!','Trouver un WC, vite !'],
+inst:['La app en tu móvil','App aufs Handy','App on your phone','App sul telefono','L’appli sur ton téléphone'],
+instb:['Instalar la app','App installieren','Install the app','Installa l’app','Installer l’appli'],
+baja:['Descargar la app','App herunterladen','Download the app','Scarica l’app','Télécharger l’appli'],
+a1:['Pulsa «Descargar la app» y luego «Abrir».','Tippe auf «App herunterladen» und danach auf «Öffnen».','Tap “Download the app”, then “Open”.','Tocca «Scarica l’app» e poi «Apri».','Touche « Télécharger l’appli », puis « Ouvrir ».'],
+a2:['Si el móvil pregunta por esta fuente, permite a tu navegador instalar apps. Es normal: la app no viene de Play Store.','Fragt das Handy nach der Quelle, erlaube deinem Browser das Installieren. Das ist normal: Die App kommt nicht aus dem Play Store.','If the phone asks about the source, allow your browser to install apps. This is normal: the app is not from the Play Store.','Se il telefono chiede dell’origine, permetti al browser di installare app. È normale: l’app non viene dal Play Store.','Si le téléphone demande l’autorisation, permets à ton navigateur d’installer des applis. C’est normal : l’appli ne vient pas du Play Store.'],
+a3:['Pulsa «Instalar».','Tippe auf «Installieren».','Tap “Install”.','Tocca «Installa».','Touche « Installer ».'],
+p1:['Abre esta página en Safari.','Öffne diese Seite in Safari.','Open this page in Safari.','Apri questa pagina in Safari.','Ouvre cette page dans Safari.'],
+p2:['Pulsa el botón de compartir (cuadrado con flecha hacia arriba).','Tippe auf das Teilen-Symbol (Viereck mit Pfeil nach oben).','Tap the share button (square with an arrow up).','Tocca il pulsante di condivisione (quadrato con freccia in su).','Touche le bouton de partage (carré avec une flèche vers le haut).'],
+p3:['Elige «Añadir a pantalla de inicio» y pulsa «Añadir».','Wähle «Zum Home-Bildschirm» und tippe auf «Hinzufügen».','Choose “Add to Home Screen” and tap “Add”.','Scegli «Aggiungi alla schermata Home» e tocca «Aggiungi».','Choisis « Sur l’écran d’accueil » et touche « Ajouter ».'],
+pc:['Abre esta página en tu móvil para instalar la app.','Öffne diese Seite auf dem Handy, um die App zu installieren.','Open this page on your phone to install the app.','Apri questa pagina sul telefono per installare l’app.','Ouvre cette page sur ton téléphone pour installer l’appli.'],
+pasa:['Pasar la app a un amigo','App an Freunde schicken','Send the app to a friend','Invia l’app a un amico','Envoyer l’appli à un ami'],
+sinin:['Usarla sin instalar','Ohne Installieren benutzen','Use it without installing','Usala senza installare','L’utiliser sans installer'],
 elegir:['Elegir ciudad','Stadt wählen','Choose city','Scegli città','Choisir la ville'],idi:['Idioma','Sprache','Language','Lingua','Langue'],que:['Qué enseñar','Was anzeigen','What to show','Cosa mostrare','Quoi montrer'],
 enque:['¿En qué ciudad estás?','In welcher Stadt bist du?','Which city are you in?','In che città sei?','Dans quelle ville es-tu ?'],
 ejem:['Ciudad, o calle y ciudad','Stadt oder Strasse und Stadt','City, or street and city','Città, o via e città','Ville, ou rue et ville'],
@@ -326,7 +345,7 @@ function anota(){var o=actual();if(!o||!voto)return null;var a=S.notas[o.id],x=$
 document.querySelectorAll('#notas button').forEach(function(b){b.onclick=function(){marca(+b.getAttribute('data-v'));$('nmsg').textContent=''}});
 $('gnota').onclick=anota;
 $('comp').onclick=function(){var o=actual();if(!o||!voto)return;var s='Me estoy cagando: '+nom(o)+'\n'+une([t('v'+voto),$('txt').value.trim()])+'\nhttps://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lon;
- if(navigator.share)navigator.share({text:s}).catch(function(e){if(e.name!=='AbortError')copia(s,$('nmsg'))});else copia(s,$('nmsg'))};
+ comparte(s,$('nmsg'))};
 $('mal').onclick=function(){var o=actual();if(!o)return;S.mal[o.id]=nom(o);guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
 $('ya').onclick=empieza;$('denuevo').onclick=function(){if(yo&&yo.mano)busca(++turno);else empieza()};
 $('cambia').onclick=$('elige').onclick=ajustes;$('volver').onclick=function(){history.back()};
@@ -343,16 +362,24 @@ var GEO=[function(q){return pide('https://nominatim.openstreetmap.org/search?for
 function dondees(q){var dijo=false;function va(i){if(i>=GEO.length)return Promise.reject(dijo?'nada':'red');return GEO[i](q).then(function(p){if(p&&isFinite(p.lat)&&isFinite(p.lon))return p;dijo=true;return va(i+1)},function(){return va(i+1)})}return va(0)}
 $('len').onchange=function(){S.len=this.value;guarda();idioma();$('nmsg').textContent='';if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1]);mios()};
 // ---- pantallas (la tecla Atrás las cierra)
-function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h&&h!=='buscar'?'hidden':'';if(!h&&vista!=='inicio'){turno++;ver('inicio');window.scrollTo(0,0)}if(h==='buscar'&&vista==='inicio'){if(yo&&E.length)fin();else history.back()}if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;$('fC').checked=S.c;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
+function capas(){var h=location.hash.slice(1);['pedir','ajustes','version','instalar'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h&&h!=='buscar'?'hidden':'';if(!h&&vista!=='inicio'){turno++;ver('inicio');window.scrollTo(0,0)}if(h==='buscar'&&vista==='inicio'){if(yo&&E.length)fin();else history.back()}if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;$('fC').checked=S.c;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version();if(h==='instalar')$('imsg').textContent=''}
 window.addEventListener('hashchange',capas);
-document.querySelectorAll('.cierra').forEach(function(b){b.onclick=function(){history.back()}});
+document.querySelectorAll('.cierra').forEach(function(b){b.onclick=function(){if(directo&&location.hash==='#instalar'){directo=false;location.replace('#')}else history.back()}});
 $('menu').onclick=ajustes;$('pide').onclick=function(){location.hash='pedir'};$('ver').onclick=function(){location.hash='version'};
-if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){location.hash=''}
+var directo=location.hash==='#instalar';
+if(location.hash&&!directo)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){location.hash=''}
 [['Deutsch','Entschuldigung, es ist dringend. Darf ich bitte Ihre Toilette benutzen?'],['Français','Excusez-moi, c’est urgent. Puis-je utiliser vos toilettes, s’il vous plaît ?'],['Italiano','Scusi, è urgente. Posso usare il bagno, per favore?'],['Español','Perdone, es urgente. ¿Puedo usar el baño, por favor?'],['Galego','Perdoe, é urxente. Podo usar o baño, por favor?'],['English','Excuse me, it’s urgent. May I use your toilet, please?'],['Português','Desculpe, é urgente. Posso usar a casa de banho, por favor?']].forEach(function(f){var d=document.createElement('p'),s=document.createElement('small');d.className='frase';s.textContent=f[0];d.appendChild(s);d.appendChild(document.createTextNode(f[1]));$('frases').appendChild(d)});
 function refresca(){if(yo&&(vista==='res'||vista==='fallo'&&err[0]==='f4')){fijo=null;pos=0;fin()}}
 document.querySelectorAll('[name=sx]').forEach(function(r){r.onchange=function(){S.sx=r.value;guarda();refresca()}});
 $('fC').onchange=function(){S.c=this.checked;guarda();refresca()};
 $('fG').onchange=function(){S.g=this.checked;guarda();refresca()};
+// ---- instalar y compartir
+var UA=navigator.userAgent,NAT=window.CacaApp,ios=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,and=/Android/.test(UA);
+$('instsec').hidden=!!NAT||navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+$('i-and').hidden=!and;$('i-ios').hidden=!ios;$('i-pc').hidden=and||ios;
+$('insta').onclick=function(){location.replace('#instalar')};
+function comparte(s,m){if(NAT)NAT.compartir(s);else if(navigator.share)navigator.share({text:s}).catch(function(e){if(e.name!=='AbortError')copia(s,m)});else copia(s,m)}
+$('pasa').onclick=function(){comparte('Me estoy cagando: '+APP+'#instalar',$('imsg'))};
 // ---- mis notas y sitios
 function quitan(id){var n=S.notas[id];if(n&&n.sig)S.quitar.push({s:n.sig,k:n.k});delete S.notas[id]}
 function boton(x,f){var b=document.createElement('button');b.type='button';b.className='claro';b.textContent=x;b.onclick=f;return b}
@@ -372,7 +399,7 @@ var seg=0;$('cero').onclick=function(){var b=this;if(!seg){b.textContent=t('segu
 function version(){$('vmsg').textContent='';$('vt').value='App: Me estoy cagando\nVersion: '+V+'\nStand: '+ST+'\nErfasste Daten: '+Object.keys(S.notas).length+' Bewertungen, '+S.mios.length+' eigene Orte, '+Object.keys(S.mal).length+' ausgeblendet\n\nIch will an dieser App weiterarbeiten. Änderung: ';
  $('vapp').href=/Android/.test(navigator.userAgent)?'intent://claude.ai/new#Intent;scheme=https;package=com.anthropic.claude;end':'https://claude.ai/new'}
 $('vc').onclick=function(){copia($('vt').value,$('vmsg'))};
-sincro();idioma();window.__t={abierto:abierto,clase:clase,X:X};
+sincro();idioma();if(directo)capas();window.__t={abierto:abierto,clase:clase,X:X};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/me-estoy-cagando/.test(location.pathname))navigator.serviceWorker.register('sw.js').catch(function(){});
 if(location.search==='?prueba'){(function(){var m=$('donde'),sig,o=[];$('res').hidden=false;$('inicio').hidden=true;function d(x){o.push(x);m.textContent=o.join(' | ')}
  llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))});GEO.forEach(function(g,i){g('Basel').then(function(p){d('geo'+i+' '+JSON.stringify(p))},function(e){d('geo'+i+' error '+(e&&e.message||e))})})})()}else ver('inicio');
