@@ -1,0 +1,61 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="Plapp Absender 17.12.2026"><title>Plapp Absender – Code</title>
+<style>body{font:16px system-ui,sans-serif;margin:0;background:#F3F5F7;color:#14202B}header{background:#1D5C8C;color:#fff;padding:16px}main{padding:16px}button{width:100%;height:56px;border:0;border-radius:12px;background:#1D5C8C;color:#fff;font-size:18px;font-weight:700}pre{background:#fff;border:1px solid #E1E6EB;border-radius:10px;padding:10px;font-size:11px;overflow:auto;max-height:50vh}#ok{color:#12804A;font-weight:700;text-align:center;min-height:24px}footer{text-align:center;font-size:12px;color:#5B6875;padding:12px}</style></head>
+<body><header><b style="font-size:20px">Plapp Absender</b><br>Code für Cloudflare</header><main>
+<button id="b">Code kopieren</button><p id="ok"></p><pre id="c">// Plapp Absender · Stand 17.12.2026 · © F. Diliberto
+// Leitet die (bereits verschlüsselten) Plapp-Meldungen an ntfy.sh weiter.
+// Nötig, weil ntfy.sh Meldungen direkt aus Webseiten sperrt.
+const PROJECT = &#x27;plapp-4d975&#x27;;
+const NTFY = &#x27;https://ntfy.sh&#x27;;
+const ORIGINS = [&#x27;https://fdiliberto71-hash.github.io&#x27;];
+
+function cors(req) {
+  const o = req.headers.get(&#x27;Origin&#x27;) || &#x27;&#x27;;
+  return { &#x27;Access-Control-Allow-Origin&#x27;: ORIGINS.includes(o) ? o : ORIGINS[0], &#x27;Access-Control-Allow-Methods&#x27;: &#x27;POST, GET, OPTIONS&#x27;, &#x27;Access-Control-Allow-Headers&#x27;: &#x27;Content-Type&#x27;, &#x27;Access-Control-Max-Age&#x27;: &#x27;86400&#x27;, &#x27;Vary&#x27;: &#x27;Origin&#x27; };
+}
+const reply = (req, status, text) =&gt; new Response(text, { status, headers: Object.assign({ &#x27;Content-Type&#x27;: &#x27;text/plain; charset=utf-8&#x27; }, cors(req)) });
+const unb64u = s =&gt; { s = s.replace(/-/g, &#x27;+&#x27;).replace(/_/g, &#x27;/&#x27;); while (s.length % 4) s += &#x27;=&#x27;; const b = atob(s); const a = new Uint8Array(b.length); for (let i = 0; i &lt; b.length; i++) a[i] = b.charCodeAt(i); return a; };
+
+// Prüft, ob die Anfrage von einem angemeldeten Plapp-Benutzer kommt
+let KEYS = null, KEYS_T = 0;
+async function verify(tok) {
+  const p = String(tok || &#x27;&#x27;).split(&#x27;.&#x27;); if (p.length !== 3) throw new Error(&#x27;nicht angemeldet&#x27;);
+  const dec = x =&gt; JSON.parse(new TextDecoder().decode(unb64u(x)));
+  const h = dec(p[0]), c = dec(p[1]);
+  if (!KEYS || Date.now() - KEYS_T &gt; 3600e3) {
+    const r = await fetch(&#x27;https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com&#x27;);
+    KEYS = (await r.json()).keys; KEYS_T = Date.now();
+  }
+  const j = KEYS.find(k =&gt; k.kid === h.kid); if (!j || h.alg !== &#x27;RS256&#x27;) throw new Error(&#x27;nicht angemeldet&#x27;);
+  const key = await crypto.subtle.importKey(&#x27;jwk&#x27;, { kty: j.kty, n: j.n, e: j.e, alg: &#x27;RS256&#x27;, ext: true }, { name: &#x27;RSASSA-PKCS1-v1_5&#x27;, hash: &#x27;SHA-256&#x27; }, false, [&#x27;verify&#x27;]);
+  const ok = await crypto.subtle.verify(&#x27;RSASSA-PKCS1-v1_5&#x27;, key, unb64u(p[2]), new TextEncoder().encode(p[0] + &#x27;.&#x27; + p[1]));
+  const now = Date.now() / 1000;
+  if (!ok || c.aud !== PROJECT || c.iss !== &#x27;https://securetoken.google.com/&#x27; + PROJECT || !c.sub || c.exp &lt; now) throw new Error(&#x27;nicht angemeldet&#x27;);
+  return c.sub;
+}
+
+export default {
+  async fetch(req) {
+    if (req.method === &#x27;OPTIONS&#x27;) return new Response(null, { status: 204, headers: cors(req) });
+    if (req.method === &#x27;GET&#x27;) return reply(req, 200, &#x27;Plapp Absender läuft ✓&#x27;);
+    if (req.method !== &#x27;POST&#x27;) return reply(req, 405, &#x27;Methode&#x27;);
+    let q; try { q = JSON.parse(await req.text()); } catch (e) { return reply(req, 400, &#x27;Angaben fehlen&#x27;); }
+    try { await verify(q.token); } catch (e) { return reply(req, 401, &#x27;nicht angemeldet&#x27;); }
+    let r;
+    if (q.webpush) {
+      // Meldungen im Browser ein-/ausschalten
+      const d = q.webpush;
+      if (!d || typeof d.endpoint !== &#x27;string&#x27; || !d.endpoint.startsWith(&#x27;https://&#x27;)) return reply(req, 400, &#x27;Angaben fehlen&#x27;);
+      const del = q.method === &#x27;DELETE&#x27;;
+      if (!del &amp;&amp; !(Array.isArray(d.topics) &amp;&amp; d.topics.length === 1 &amp;&amp; /^plapp_[A-Za-z0-9]{8,80}$/.test(d.topics[0]))) return reply(req, 400, &#x27;Thema&#x27;);
+      r = await fetch(NTFY + &#x27;/v1/webpush&#x27;, { method: del ? &#x27;DELETE&#x27; : &#x27;POST&#x27;, body: JSON.stringify(d) });
+    } else {
+      // Meldung senden
+      if (!/^plapp_[A-Za-z0-9]{8,80}$/.test(q.topic || &#x27;&#x27;) || typeof q.body !== &#x27;string&#x27; || q.body.length &gt; 4000) return reply(req, 400, &#x27;Angaben fehlen&#x27;);
+      r = await fetch(NTFY + &#x27;/&#x27; + q.topic + &#x27;?firebase=no&#x27;, { method: &#x27;POST&#x27;, body: q.body });
+    }
+    return reply(req, r.status, (await r.text()).slice(0, 300));
+  }
+};
+</pre></main>
+<footer>Stand 17.12.2026 · © F. Diliberto</footer>
+<script>const c=document.getElementById('c').textContent;document.getElementById('b').onclick=async()=>{try{await navigator.clipboard.writeText(c);}catch(e){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}document.getElementById('ok').textContent='✓ Kopiert – jetzt in Cloudflare einfügen';};</script></body></html>
