@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Prüfung</title><body><pre id="o">läuft…</pre><script>
+const o=document.getElementById('o');const log=s=>o.textContent+='\n'+s;
+(async()=>{for(const u of ['https://ntfy.sh/plapp_pruef_7x2k9q?firebase=no']){try{const r=await fetch(u,{method:'POST',body:'test'});log('STATUS '+r.status+' '+(await r.text()).slice(0,300));}catch(e){log('FEHLER '+e.message);}}log('ENDE');})();
+</script>
