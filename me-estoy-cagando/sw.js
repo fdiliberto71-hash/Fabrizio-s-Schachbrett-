@@ -1,5 +1,5 @@
-// Me estoy cagando v3 – funciona sin conexión; siempre intenta primero la versión nueva. © F. Diliberto
-const C = "me-estoy-cagando-v3", F = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+// Me estoy cagando v4 – funciona sin conexión; siempre intenta primero la versión nueva. © F. Diliberto
+const C = "me-estoy-cagando-v4", F = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(F))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("me-estoy-cagando-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

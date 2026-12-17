@@ -3,7 +3,7 @@
 <title>Me estoy cagando</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Encuentra gratis el váter más cercano donde te dejan entrar.">
-<meta name="app-version" content="v3"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
+<meta name="app-version" content="v4"><meta name="app-stand" content="18.12.2026"><meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#ffcf24"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Me cago">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -84,7 +84,7 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
 </section>
 <button class="ancho" id="bares" type="button" style="margin-top:14px" hidden></button>
 <a class="btn ancho" id="gm" target="_blank" rel="noopener" style="margin-top:14px" data-t="gm"></a>
-<footer><button id="ver" type="button">Me estoy cagando v3 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></footer>
+<footer><button id="ver" type="button">Me estoy cagando v4 · 18.12.2026 · © F. Diliberto</button><br><span data-t="gratisapp"></span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://mangrove.reviews" target="_blank" rel="noopener">Mangrove Reviews</a></footer>
 </main>
 <div class="capa" id="c-pedir" hidden><div><h1 data-t="ensena"></h1><div id="frases"></div><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-ajustes" hidden><div><h1 data-t="aj"></h1>
@@ -94,11 +94,11 @@ footer{text-align:center;margin-top:20px;font-size:14px}footer button{background
  <h3 data-t="nuevo"></h3><form id="fg"><input type="text" id="gn" autocomplete="off"><button class="ancho" type="submit" data-t="gsitio"></button></form><p id="gmsg" role="status"></p>
  <h3 data-t="pasar"></h3><button class="ancho" id="cop" type="button" style="margin:0 0 8px" data-t="copiar"></button><textarea id="pega"></textarea><button class="ancho" id="mete" type="button" data-t="anadir"></button><p id="cmsg" role="status"></p>
  <h3 data-t="cero"></h3><button class="ancho" id="cero" type="button" style="margin:0" data-t="borratodo"></button>
- <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v3 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
+ <p class="det" style="margin-top:22px" data-t="priv"></p><p class="det">Me estoy cagando v4 · 18.12.2026 · © F. Diliberto</p><button class="cierra" type="button" data-t="atras"></button></div></div>
 <div class="capa" id="c-version" hidden><div><h1 data-t="seguir"></h1><p data-t="seguir2"></p><textarea id="vt" readonly style="min-height:200px"></textarea><button class="ancho" id="vc" type="button" data-t="copiatxt"></button><p id="vmsg" role="status"></p><a class="btn ancho" id="vapp" target="_blank" rel="noopener" data-t="capp"></a><a class="btn ancho" href="https://claude.ai/new" target="_blank" rel="noopener" data-t="cweb"></a><button class="cierra" type="button" data-t="atras"></button></div></div>
 <script>
 (function(){'use strict';
-var $=function(i){return document.getElementById(i)},V='v3',ST='18.12.2026',K='mecago_v2';
+var $=function(i){return document.getElementById(i)},V='v4',ST='18.12.2026',K='mecago_v2';
 // ---- idiomas: es, de, en, it, fr
 var LE=['es','de','en','it','fr'],X={
 aj:['Ajustes','Einstellungen','Settings','Impostazioni','Réglages'],
@@ -328,8 +328,13 @@ $('cambia').onclick=$('volver').onclick=function(){turno++;ver('inicio');window.
 $('otro').onclick=function(){var L=orden(),i=0;L.forEach(function(x,j){if(x.id===fijo)i=j});elige(L[(i+1)%L.length].id);pinta()};
 $('bares').onclick=function(){S.c=!S.c;guarda();fijo=null;pos=0;fin();window.scrollTo(0,0)};
 $('fdir').onsubmit=function(e){e.preventDefault();var q=$('dir').value.trim();if(!q){$('dir').focus();return}$('dir').blur();var n=++turno;paso('b4');
- var ph=function(){return pide('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(q)).then(function(j){var c=j.features[0].geometry.coordinates,p=j.features[0].properties;return{lat:c[1],lon:c[0],ciu:p.name||q}})};
- pide('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language='+S.len+'&q='+encodeURIComponent(q),null,8000).then(function(j){return{lat:+j[0].lat,lon:+j[0].lon,ciu:j[0].name||q}}).catch(ph).then(function(p){if(n!==turno)return;yo=p;yo.mano=1;busca(n)},function(){if(n===turno)fallo('f2','f2a')})};
+ dondees(q).then(function(p){if(n!==turno)return;yo=p;yo.mano=1;busca(n)},function(e){if(n!==turno)return;e==='nada'?fallo('f2','f2a'):fallo('f3','f3a')})};
+// tres servicios, uno tras otro; 'nada' = contestan, pero no conocen el sitio
+var GEO=[function(q){return pide('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language='+S.len+'&q='+encodeURIComponent(q),null,7000).then(function(j){return j.length?{lat:+j[0].lat,lon:+j[0].lon,ciu:j[0].name||q}:null})},
+ function(q){return pide('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(q),null,7000).then(function(j){var f=j.features[0];return f?{lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],ciu:f.properties.name||q}:null})},
+ function(q){var P=[q].concat(q.indexOf(',')>0?q.split(','):[]).map(function(x){return x.trim()}).filter(function(x){return x.length>1});if(P.length>2){P=[P[0]].concat(P.slice(1).reverse())}
+  function uno(i){return pide('https://geocoding-api.open-meteo.com/v1/search?count=10&language='+S.len+'&name='+encodeURIComponent(P[i]),null,7000).then(function(j){var L=(j.results||[]).filter(function(x){return /^PPL/.test(x.feature_code||'')});L.sort(function(a,b){return(b.population||0)-(a.population||0)});if(L[0])return{lat:L[0].latitude,lon:L[0].longitude,ciu:L[0].name};return i+1<P.length?uno(i+1):null})}return uno(0)}];
+function dondees(q){var dijo=false;function va(i){if(i>=GEO.length)return Promise.reject(dijo?'nada':'red');return GEO[i](q).then(function(p){if(p&&isFinite(p.lat)&&isFinite(p.lon))return p;dijo=true;return va(i+1)},function(){return va(i+1)})}return va(0)}
 $('len').onchange=function(){S.len=this.value;guarda();idioma();$('nmsg').textContent='';if(vista==='res'){pinta();if(!yo.mano)ciudad(turno)}if(vista==='busca')$('paso').textContent=t(pasok);if(vista==='fallo')fallo(err[0],err[1])};
 // ---- pantallas (la tecla Atrás las cierra)
 function capas(){var h=location.hash.slice(1);['pedir','ajustes','version'].forEach(function(c){$('c-'+c).hidden=h!==c});document.body.style.overflow=h?'hidden':'';if(h==='ajustes'){mios();$('gmsg').textContent=$('cmsg').textContent='';$('fG').checked=S.g;document.querySelectorAll('[name=sx]').forEach(function(r){r.checked=r.value===S.sx})}if(h==='version')version()}
@@ -363,6 +368,6 @@ $('vc').onclick=function(){copia($('vt').value,$('vmsg'))};
 sincro();idioma();window.__t={abierto:abierto,clase:clase,X:X};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/me-estoy-cagando/.test(location.pathname))navigator.serviceWorker.register('sw.js').catch(function(){});
 if(location.search==='?prueba'){(function(){var m=$('donde'),sig,o=[];$('res').hidden=false;$('inicio').hidden=true;function d(x){o.push(x);m.textContent=o.join(' | ')}
- llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))})})()}else if(S.permiso)empieza();
+ llave().then(function(k){return firma(k,{sub:'https://example.com',rating:50,opinion:'Test ä ñ',metadata:{client_id:APP}}).then(function(j){sig=j.split('.')[2];return manda(j)}).then(function(){d('1 publicado');return existe(sig)}).then(function(h){d('2 leido '+h);return firma(k,{sub:'urn:maresi:'+sig,action:'delete'}).then(manda)}).then(function(){return existe(sig)}).then(function(h){d('3 queda '+h)})}).catch(function(e){d('error '+JSON.stringify(e)+' '+(e&&e.message||''))});GEO.forEach(function(g,i){g('Basel').then(function(p){d('geo'+i+' '+JSON.stringify(p))},function(e){d('geo'+i+' error '+(e&&e.message||e))})})})()}else if(S.permiso)empieza();
 })();
 </script></body></html>
