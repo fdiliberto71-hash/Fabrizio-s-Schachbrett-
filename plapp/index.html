@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v12 17.12.2026">
+<meta name="app-version" content="Plapp v13 19.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -158,7 +158,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 .cbtn.green{background:#12B76A}
 .chint{position:relative;z-index:2;margin:-14px 0 0;font-size:13px;opacity:.75;display:flex;gap:22px;justify-content:center}
 .chint span{width:64px;text-align:center}
-.seen{color:#1D8CE0;font-weight:800}
+.st{font-weight:600;white-space:nowrap}.st.got{color:#2C3946}.st.seen{color:#0B5CAD;font-weight:800}
 .pbar{background:#FFF4EC;border-bottom:1px solid #F0D5C2;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .pbar p{margin:0;font-size:14px;line-height:1.4}
 .dpick{position:relative;width:40px;height:40px;margin-right:-8px;display:flex;align-items:center;justify-content:center;color:var(--b);flex-shrink:0}
@@ -176,7 +176,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v12 · Stand 17.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v13 · Stand 19.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -185,8 +185,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v12 · Stand 17.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v12',date:'17.12.2026',file:'Plapp v12 17.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v13 · Stand 19.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v13',date:'19.12.2026',file:'Plapp v13 19.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -307,7 +307,7 @@ let rq=false;
 function refreshAll(){if(rq)return;rq=true;setTimeout(()=>{rq=false;doRefresh();},30);}
 function doRefresh(){
   if(!ME)return;
-  syncPush();openWanted();
+  syncPush();openWanted();markGot();
   if(screen==='list'){const lb=$('#listBody');if(lb)lb.innerHTML=listBody();}
   else if(screen==='chat'){if(!CH[curId]&&!UC[curId]){history.back();return;}refreshMsgs();updChatHead();markRead();}
   else if(screen==='later'||screen==='me'){const a=document.activeElement;if(!a||!['INPUT','TEXTAREA','SELECT'].includes(a.tagName))render();}
@@ -353,6 +353,16 @@ async function delMine(cid){
   if(ids.length)pushTo(cid,'del',{i:'*'});return ids.length;
 }
 function unlistenChat(cid){if(listening[cid])listening[cid].off();delete listening[cid];delete CH[cid];delete MS[cid];}
+/* «Bekommen»: merkt pro Chat, bis wann Nachrichten auf diesem Gerät angekommen sind */
+const GOT={};
+function markGot(){
+  for(const cid of chatIds()){
+    if(!members(cid).includes(ME.uid))continue;
+    let t=0;for(const m of MS[cid]||[])if(m.user!==ME.uid&&!m.sys&&m.t>t)t=m.t;
+    const g=(CH[cid].info.got||{})[ME.uid]||0;
+    if(t>g&&t>lastRead(cid)&&GOT[cid]!==t){GOT[cid]=t;db.ref('chats/'+cid+'/info/got/'+ME.uid).set(t).catch(()=>{delete GOT[cid];});}
+  }
+}
 function markRead(){
   if(screen!=='chat'||document.hidden||!curId||!CH[curId])return;
   clearNotes('msg_'+curId);
@@ -574,10 +584,15 @@ function compHtml(cid){return '<button class="ib soft" data-act="attach" aria-la
 }
 function replyBar(cid){const r=replyTo[cid];if(!r)return '';return '<div id="replyBar"><div class="rb"><b>Antwort an '+esc(r.user===ME.uid?'dich':r.name)+':</b> '+esc(r.text)+'</div><button class="ib" data-act="noreply" aria-label="Antwort abbrechen">'+IC.x+'</button></div>';}
 function ticks(cid,m){
-  if(PEND[m.id])return ' · …';
-  const rd=(CH[cid]&&CH[cid].read)||{};const os=others(cid);
-  if(os.length&&os.every(u=>(rd[u]||0)>=m.t))return ' <span class="seen">✓✓</span>';
-  return ' ✓';
+  if(PEND[m.id])return ' · <span class="st">Wird gesendet …</span>';
+  const c=CH[cid]||{},rd=c.read||{},gt=(c.info&&c.info.got)||{},os=others(cid),n=os.length;
+  const nr=os.filter(u=>(rd[u]||0)>=m.t).length,ng=os.filter(u=>Math.max(rd[u]||0,gt[u]||0)>=m.t).length;
+  const st=(t,cl)=>' · <span class="st'+(cl?' '+cl:'')+'">'+t+'</span>';
+  if(n&&nr===n)return st(n>1?'Alle haben es gelesen':'Ich habe es gelesen','seen');
+  if(nr)return st(nr+' von '+n+(nr===1?' hat':' haben')+' es gelesen','seen');
+  if(n&&ng===n)return st(n>1?'Alle haben es bekommen':'Ich habe es bekommen','got');
+  if(ng)return st(ng+' von '+n+(ng===1?' hat':' haben')+' es bekommen','got');
+  return st('Gesendet');
 }
 function msgsHtml(cid){
   let h='<div class="lockline">Gespeichert in deiner Plapp-Datenbank · nur Chat-Mitglieder können mitlesen</div>',lastDay='';
@@ -635,7 +650,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über deinen eigenen Absender (Cloudflare, gratis) und den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, beide Dienste können ihn nicht lesen. ntfy.sh erlaubt etwa 250 Meldungen pro Tag; danach kommen Nachrichten ohne Meldung an.<br>• Übersetzung über den Gratis-Dienst MyMemory, höchstens 5000 Zeichen pro Tag.<br>• «Löschen – auf beiden Seiten» entfernt die Nachricht ohne Hinweis. Weitergeleitete Kopien bleiben.</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v12 · Stand 17.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v13 · Stand 19.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
