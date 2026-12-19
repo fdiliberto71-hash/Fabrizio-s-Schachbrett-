@@ -1,4 +1,4 @@
-// Plapp v13 – Meldungen aufs Handy. © F. Diliberto
+// Plapp v14 – Meldungen aufs Handy. © F. Diliberto
 'use strict';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

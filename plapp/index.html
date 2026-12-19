@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v13 19.12.2026">
+<meta name="app-version" content="Plapp v14 19.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -176,7 +176,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v13 · Stand 19.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v14 · Stand 19.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -185,8 +185,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v13 · Stand 19.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v13',date:'19.12.2026',file:'Plapp v13 19.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v14 · Stand 19.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v14',date:'19.12.2026',file:'Plapp v14 19.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -315,6 +315,7 @@ function doRefresh(){
 }
 function startData(){
   if(dataStarted)return;dataStarted=true;
+  db.ref('.info/serverTimeOffset').on('value',s=>{OFF=+s.val()||0;});
   db.ref('.info/connected').on('value',s=>{connOk=!!s.val();document.querySelectorAll('.conn').forEach(el=>{el.textContent=connOk?'online':'offline';el.className='conn'+(connOk?' online':'');});});
   db.ref('settings/'+ME.uid).on('value',s=>{const v=s.val()||{};SET={folders:Array.isArray(v.folders)?v.folders:DEF_FOLDERS,later:v.later||{},hidden:v.hidden||{},cleared:v.cleared||{},phone:v.phone||'',cphotos:v.cphotos||{},push:v.push||null};refreshAll();},e=>toast('Einstellungen nicht lesbar: '+e.message));
   db.ref('userChats/'+ME.uid).on('value',s=>{UC=s.val()||{};for(const cid in UC)listenChat(cid);for(const cid in listening)if(!UC[cid])unlistenChat(cid);refreshAll();},e=>toast('Chats nicht lesbar: '+e.message));
@@ -323,7 +324,7 @@ function listenChat(cid){
   if(listening[cid])return;
   STARTED[cid]=Date.now();MS[cid]=MS[cid]||[];
   const r=db.ref('chats/'+cid),q=db.ref('messages/'+cid).limitToLast(300);
-  let sig='';const onC=s=>{const v=s.val()||null;if(v&&v.info&&CH[cid]){const i=Object.assign({},v.info);delete i.call;const k=JSON.stringify([i,v.members,v.read]);if(k===sig){CH[cid]=v;return;}sig=k;}CH[cid]=v;members(cid).forEach(loadUser);refreshAll();};
+  let sig='';const onC=s=>{const v=s.val()||null;if(v&&v.info&&CH[cid]){const i=Object.assign({},v.info);delete i.call;delete i.rang;const k=JSON.stringify([i,v.members,v.read]);if(k===sig){CH[cid]=v;return;}sig=k;}CH[cid]=v;members(cid).forEach(loadUser);refreshAll();};
   r.on('value',onC,()=>{CH[cid]=null;refreshAll();});
   const put=s=>{const v=s.val()||{};const m=Object.assign({},v,{id:s.key});const a=MS[cid];const i=a.findIndex(x=>x.id===m.id);
     if(i>=0){m._showTr=a[i]._showTr;m._hideTr=a[i]._hideTr;a[i]=m;}else{a.push(m);a.sort((x,y)=>x.t-y.t);if(m.user!==ME.uid&&!m.sys&&m.t>STARTED[cid]-5000)alertNew(cid,m);}
@@ -650,7 +651,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über deinen eigenen Absender (Cloudflare, gratis) und den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, beide Dienste können ihn nicht lesen. ntfy.sh erlaubt etwa 250 Meldungen pro Tag; danach kommen Nachrichten ohne Meldung an.<br>• Übersetzung über den Gratis-Dienst MyMemory, höchstens 5000 Zeichen pro Tag.<br>• «Löschen – auf beiden Seiten» entfernt die Nachricht ohne Hinweis. Weitergeleitete Kopien bleiben.</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v13 · Stand 19.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v14 · Stand 19.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -724,7 +725,7 @@ function sheetContactPick(){const cs=contacts();sheet('<h2>Kontakt senden</h2>'+
 function sheetPhotoPreview(){sheet('<h2>'+(pendingGif?'GIF prüfen':'Foto prüfen')+'</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
 function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall"'+(isGroup(cid)?'>Löschen – bei allen (ohne Spur)':'>Löschen – auf beiden Seiten (ohne Spur)')+'</button>':'')+'<button class="btn red" data-act="mdelme">Löschen – nur bei mir</button><button class="btn sec" data-act="close">Schliessen</button>');}
 function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
-function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh, gesendet über eigenen Absender (Cloudflare Worker plapp-absender, weil ntfy.sh Senden aus Webseiten sperrt) (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
+function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Android-App v1.3 hört per Dauerleitung (DbLink.java, REST-Streaming) auf userChats/<uid>/<chat>/sig (call/msg/del, AES-verschlüsselt), Bestätigung «klingelt» in chats/<id>/info/rang, ntfy.sh nur noch als Ersatzweg mit Wiederholung, Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh, gesendet über eigenen Absender (Cloudflare Worker plapp-absender, weil ntfy.sh Senden aus Webseiten sperrt) (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
 function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
 
 /* ---------- Kopieren / Teilen ---------- */
@@ -756,7 +757,11 @@ function dictate(){
 /* ---------- Anrufe (gratis, direkt von Gerät zu Gerät) ---------- */
 function callP(cid){return 'chats/'+cid+'/info/call';}
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']}]};
-let CALL=null,INC=null,RING=null;const CALLSEEN={};
+let CALL=null,INC=null,RING=null,OFF=0,HIDT=0,WAKET=0;const now=()=>Date.now()+OFF;
+/* Nach langer Pause im Hintergrund kann die Leitung tot sein: sofort neu verbinden */
+function onWake(){if(!db||!ME||CALL||INC||performance.now()<15000||Date.now()-WAKET<4000)return;WAKET=Date.now();try{db.goOffline();db.goOnline();}catch(e){}}
+window.onWake=onWake;
+const CALLSEEN={};
 function callsListen(cid){const r=db.ref(callP(cid));const f=s=>onCallData(cid,s.val());r.on('value',f,()=>{});return ()=>r.off('value',f);}
 function mediaErr(e){return e&&e.name==='NotAllowedError'?'Mikrofon/Kamera nicht erlaubt – in Chrome beim Schloss-Symbol erlauben':'Mikrofon/Kamera nicht verfügbar: '+((e&&e.message)||e);}
 const MIC={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
@@ -792,7 +797,7 @@ function onCallData(cid,v){
     return;
   }
   if(INC&&INC.cid===cid&&(!v||v.id!==INC.v.id||v.state!=='ringing')){const taken=v&&v.id===INC.v.id&&v.state==='accepted';hideIncoming();toast(taken?'Auf einem anderen Gerät angenommen':'Verpasster Anruf von '+chatName(cid));}
-  if(v&&v.state==='ringing'&&v.to===ME.uid&&Date.now()-(v.t||0)<70000&&!CALLSEEN[v.id]){
+  if(v&&v.state==='ringing'&&v.to===ME.uid&&now()-(v.t||0)<70000&&!CALLSEEN[v.id]){
     CALLSEEN[v.id]=1;
     if(CALL||INC){db.ref(callP(cid)+'/state').set('busy').catch(()=>{});return;}
     showIncoming(cid,v);
@@ -805,7 +810,8 @@ function ring(on){
   try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{[0,0.25].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=d?480:440;g.gain.value=0.15;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.2);});try{navigator.vibrate&&navigator.vibrate([400,200,400]);}catch(e){}};beep();RING={ctx:ctx,iv:setInterval(beep,2000)};}catch(e){}
 }
 function showIncoming(cid,v){
-  INC={cid:cid,v:v};ring(true);clearNotes('call_'+cid);
+  INC={cid:cid,v:v};ring(true);if(!document.hidden)clearNotes('call_'+cid);
+  db.ref('chats/'+cid+'/info/rang/'+ME.uid).set(v.id).catch(()=>{});
   const el=$('#callov');el.hidden=false;
   el.innerHTML='<div class="cinfo">'+av(chatName(cid),chatPhoto(cid),130)+'<b>'+esc(chatName(cid))+'</b><span>'+(v.type==='video'?'Videoanruf':'Sprachanruf')+' …</span></div><div class="cbar"><button class="cbtn red" data-act="calldecline" aria-label="Ablehnen">'+IC.hang+'</button><button class="cbtn green" data-act="callaccept" aria-label="Annehmen">'+(v.type==='video'?IC.vid:IC.phone)+'</button></div><p class="chint"><span>Ablehnen</span><span>Annehmen</span></p>';
   wantAccept();
@@ -836,12 +842,12 @@ async function startCall(cid,type){
   showCallUI();ringback(true);
   try{
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-    await db.ref(callP(cid)).set({id:id,from:ME.uid,to:to,type:type,state:'ringing',t:Date.now(),offer:{type:offer.type,sdp:offer.sdp}});
+    await db.ref(callP(cid)).set({id:id,from:ME.uid,to:to,type:type,state:'ringing',t:now(),offer:{type:offer.type,sdp:offer.sdp}});
     if(!CALL||CALL.id!==id)return;
     pushTo(cid,'call',{v:type,i:id});
     CALL.ready=true;CALL.buf.splice(0).forEach(c=>db.ref(callP(cid)+'/cc').push(c));
     listenCands(cid,'ac');
-    CALL.ringTimer=setTimeout(()=>{if(CALL&&CALL.id===id&&!CALL.answered){db.ref(callP(cid)+'/state').set('missed').catch(()=>{});endCall(false,'Keine Antwort');}},60000);
+    CALL.ringTimer=setTimeout(()=>{if(CALL&&CALL.id===id&&!CALL.answered){db.ref(callP(cid)+'/state').set('missed').catch(()=>{});endCall(false,rangAt(CALL)?'Keine Antwort':'Das andere Handy wurde nicht erreicht');}},60000);
   }catch(e){if(CALL)CALL.failed=true;endCall(false);toast('Anruf nicht möglich: '+e.message);}
 }
 async function acceptCall(){
@@ -886,9 +892,11 @@ function showCallUI(){
   const rv=$('#rv');if(rv){rv.srcObject=c.remote;rv.play().catch(()=>{});}
   clearInterval(c.timer);c.timer=setInterval(updCallUI,1000);updCallUI();
 }
+/* Das andere Handy bestaetigt, dass es wirklich klingelt */
+function rangAt(c){const g=CH[c.cid]&&CH[c.cid].info&&CH[c.cid].info.rang;return !!(g&&g[c.to]===c.id);}
 function updCallUI(){
   const c=CALL;if(!c)return;const st=$('#cstat');
-  const txt={ringing:'Klingelt …',connecting:'Verbinde …',reconnect:'Verbindung wird wiederhergestellt …',connected:c.t0?fmtDur((Date.now()-c.t0)/1000):''}[c.state]||'';
+  const txt={ringing:rangAt(c)?'Klingelt …':'Wird angerufen …',connecting:'Verbinde …',reconnect:'Verbindung wird wiederhergestellt …',connected:c.t0?fmtDur((Date.now()-c.t0)/1000):''}[c.state]||'';
   if(st)st.textContent=(c.type==='video'?'Videoanruf · ':'Sprachanruf · ')+txt;
   const ci=$('#cinfo');if(ci)ci.classList.toggle('small',c.type==='video'&&!!c.hasRemoteVideo&&c.state==='connected');
   const rv=$('#rv');if(rv)rv.classList.toggle('show',c.type==='video'&&!!c.hasRemoteVideo);
@@ -907,10 +915,12 @@ async function flipCam(){
 /* ---------- Meldungen aufs Handy ---------- */
 const NTFY='https://ntfy.sh',ABS='https://plapp-absender.f-diliberto71.workers.dev/',VKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
 async function relay(o){if(!auth||!auth.currentUser)throw new Error('nicht angemeldet');const token=await auth.currentUser.getIdToken();return fetch(ABS,{method:'POST',body:JSON.stringify(Object.assign({token:token},o)),keepalive:true});}
+const NAT13=!!NAT&&parseFloat(NAT.version())>=1.3;
+function natAuth(){const u=auth&&auth.currentUser;if(NAT13&&ME&&u&&u.refreshToken)try{NAT.setAuth(ME.uid,u.refreshToken,FB.apiKey,FB.databaseURL);}catch(e){}}
 const PV=NAT&&parseFloat(NAT.version())<1.1?1:2;
 const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='',ACC=null;
 try{const q=new URLSearchParams(location.search);OPENCID=q.get('c')||'';if(q.get('a')&&OPENCID)ACC={c:OPENCID,id:q.get('a'),t:Date.now()};}catch(e){}
-function wantAccept(){if(NAT&&wantDecline())return true;if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
+function wantAccept(){if(NAT&&wantDecline())return true;if(ACC&&!INC&&!CALL&&Date.now()-ACC.t<60000)onWake();if(ACC&&INC&&INC.cid===ACC.c&&INC.v.id===ACC.id&&Date.now()-ACC.t<60000){ACC=null;acceptCall();return true;}return false;}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;refreshUI();});
 window.addEventListener('appinstalled',()=>{INSTALL=null;refreshUI();});
 function refreshUI(){if(ME&&dataStarted){if(screen==='me'){const b=$('.body'),y=b?b.scrollTop:0;render();const n=$('.body');if(n)n.scrollTop=y;}else refreshAll();}}
@@ -922,7 +932,7 @@ function kvPut(k,v){return new Promise((res,rej)=>{const o=indexedDB.open('plapp
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 async function getCred(){const fresh={t:'plapp_'+b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[^A-Za-z0-9]/g,'x'),k:b64(crypto.getRandomValues(new Uint8Array(32)))};const tx=await db.ref('settings/'+ME.uid+'/push').transaction(c=>c&&c.t&&c.k?c:fresh);return tx.snapshot.val();}
-async function natPush(ask){try{const c=await getCred();SET.push=c;NAT.setPush(c.t,c.k);PUSH.on=true;lsSet('plapp_push','1');syncPush();refreshUI();if(ask)NAT.askPerms();}catch(e){if(ask)toast('Einschalten nicht möglich: '+e.message);}}
+async function natPush(ask){try{const c=await getCred();SET.push=c;NAT.setPush(c.t,c.k);natAuth();PUSH.on=true;lsSet('plapp_push','1');syncPush();refreshUI();if(ask)NAT.askPerms();}catch(e){if(ask)toast('Einschalten nicht möglich: '+e.message);}}
 async function pushStart(){if(!pushOk())return;if(NAT){if(lsGet('plapp_push')!=='0')natPush(false);onNative();return;}try{PUSH.reg=await navigator.serviceWorker.register('sw.js');}catch(e){return;}
   if(Notification.permission==='granted'&&lsGet('plapp_push')!=='0')pushOn(false);}
 async function pushOn(ask){
@@ -953,11 +963,19 @@ function syncPush(){
   const m={names:{},quiet:{}};for(const cid of chatIds()){const n=chatName(cid);if(n&&n!=='…'&&n!=='Lädt …')m.names[cid]=n;const f=(SET.folders||[]).find(x=>x.name===folderOf(cid));if(f&&f.quiet)m.quiet[cid]=[f.from,f.to];}
   const s=JSON.stringify(m);if(s!==PUSH.meta){PUSH.meta=s;if(NAT)NAT.setMeta(s);else kvPut('meta',m).catch(()=>{PUSH.meta='';});}
 }
-async function pushSend(p,o){const key=await crypto.subtle.importKey('raw',unb64(p.k),'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(o))));const a=new Uint8Array(12+ct.length);a.set(iv);a.set(ct,12);
-  return relay({topic:p.t,body:b64(a)});}
-function pushTo(cid,kind,x){const all=(CH[cid]&&CH[cid].info&&CH[cid].info.push)||{};const o=Object.assign({k:kind,c:cid,n:ME.name,t:Date.now()},x);if(isGroup(cid))o.g=chatName(cid);if(o.b)o.b=Array.from(o.b).slice(0,160).join('');
-  others(cid).forEach(u=>{const p=all[u];if(p&&p.t&&p.k&&(kind!=='del'||p.v>=2))pushSend(p,o).catch(()=>{});});}
+async function pushEnc(p,o){const key=await crypto.subtle.importKey('raw',unb64(p.k),'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(o))));const a=new Uint8Array(12+ct.length);a.set(iv);a.set(ct,12);return b64(a);}
+async function pushSend(p,o){return relay({topic:p.t,body:await pushEnc(p,o)});}
+/* Lehnt der Meldungsdienst ab, nochmals versuchen – beim Anruf nur, solange es noch klingelt */
+async function pushTry(p,o){for(const w of [0,1500,3000,6000,12000]){if(w)await new Promise(f=>setTimeout(f,w));
+  if(o.k==='call'&&!(CALL&&CALL.id===o.i&&!CALL.answered))return;
+  try{const r=await pushSend(p,o);if(r.ok||(r.status<500&&r.status!==429))return;}catch(e){}}}
+/* Direkter Weg: liegt verschluesselt in der eigenen Datenbank, die Plapp-App hoert dort dauernd zu */
+async function sigSend(u,p,o){const e=await pushEnc(p,o),b='userChats/'+u+'/'+o.c+'/sig',slot=o.k==='missed'?'call':o.k;
+  if(o.k==='del')db.ref(b+'/msg').remove().catch(()=>{});
+  return db.ref(b+'/'+slot).set({t:firebase.database.ServerValue.TIMESTAMP,e:e});}
+function pushTo(cid,kind,x){const all=(CH[cid]&&CH[cid].info&&CH[cid].info.push)||{};const o=Object.assign({k:kind,c:cid,n:ME.name,t:now()},x);if(isGroup(cid))o.g=chatName(cid);if(o.b)o.b=Array.from(o.b).slice(0,160).join('');
+  others(cid).forEach(u=>{const p=all[u];if(!p||!p.t||!p.k)return;sigSend(u,p,o).catch(()=>{});if(kind!=='del'||p.v>=2)pushTry(p,o);});}
 async function pushTest(){if(!SET.push){toast('Zuerst einschalten');return;}try{const r=await pushSend(SET.push,{k:'test',t:Date.now()});toast(r.ok?'Test gesendet – die Meldung sollte gleich oben erscheinen':r.status===429?'Tageslimit erreicht – morgen wieder möglich':'Test nicht möglich: '+r.status);}catch(e){toast('Test nicht möglich: '+e.message);}}
 function clearNotes(tag){if(NAT){NAT.clear(tag);return;}if(PUSH.reg&&PUSH.reg.getNotifications)PUSH.reg.getNotifications({tag:tag}).then(a=>a.forEach(n=>n.close())).catch(()=>{});}
 function openWanted(){if(!OPENCID||!UC[OPENCID]||!CH[OPENCID]||!CH[OPENCID].info)return;const c=OPENCID;OPENCID='';try{history.replaceState(history.state,'',location.pathname);}catch(e){}if(screen==='chat'&&curId===c)return;if(modalOpen)closeSheet(()=>go('chat',c));else go('chat',c);}
@@ -972,7 +990,13 @@ function wantDecline(){if(DEC&&INC&&INC.cid===DEC.c&&INC.v.id===DEC.id){DEC=null
 function viewAppLogin(){return '<div class="setup"><div class="logo">'+LOGO+'<span>Plapp</span></div><p style="margin:0;font-size:17px;line-height:1.5;color:#2C3946">Anmeldung für die Plapp-App</p>'+(window.LTOK?'<p style="margin:0;font-size:15px">Anmeldung bereit.</p><a class="btn" style="height:54px;text-decoration:none" href="'+appLink()+'">Zurück zur Plapp-App</a>':'<button class="btn" data-act="login" style="height:54px;font-size:16px">'+GLOGO+'Mit Google anmelden</button>')+'</div>';}
 function appLink(){return 'intent://login?t='+encodeURIComponent(window.LTOK)+'#Intent;scheme=plapp;package=ch.diliberto.plapp;end';}
 const isDroid=()=>/Android/.test(navigator.userAgent)&&!NAT;
+const APKURL='https://github.com/fdiliberto71-hash/fabrizio-s-schachbrett-/raw/main/plapp/Plapp.apk?v=13';
+async function ringTest(){if(!SET.push){toast('Zuerst die Meldungen einschalten');return;}const m=NAT.missing();if(m){toast('Es fehlt noch eine Freigabe: '+m);NAT.askPerms();return;}
+  const cid=chatIds()[0];if(!cid){toast('Dafür braucht es mindestens einen Chat');return;}
+  try{const e=await pushEnc(SET.push,{k:'call',c:cid,n:'Klingel-Test',t:now(),v:'audio',i:'test_'+uid8()});toast(NAT.testCall(cid,e)?'Jetzt den Bildschirm ausschalten – in 10 Sekunden läutet es':'Die direkte Leitung steht noch nicht – in einer Minute nochmals versuchen');}catch(x){toast('Test nicht möglich: '+x.message);}}
 function pushBar(){
+  if(NAT&&!NAT13&&!PUSH.hide)return '<div class="pbar"><p><b>Neue Plapp-App nötig (1.3).</b> Damit läuten Anrufe zuverlässig. Deine Chats bleiben.</p><a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Neue App laden</a><button class="linkbtn" data-act="pushlater">Später</button></div>';
+  if(isDroid()&&!PUSH.hide&&PUSH.on)return '<div class="pbar"><p><b>Du benutzt Plapp in Chrome.</b> Dort kommt bei einem Anruf nur eine Meldung. Richtig läuten kann nur die Plapp-App.</p><a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Plapp-App laden</a><button class="linkbtn" data-act="pushlater">Später</button></div>';
   if(NAT&&PUSH.on&&!PUSH.hide){const m=NAT.missing();return m?'<div class="pbar"><p><b>Damit Anrufe richtig läuten, fehlt noch:</b> '+esc(m)+'</p><button class="btn sm" data-act="natperm">'+IC.bell+'Jetzt freigeben</button><button class="linkbtn" data-act="pushlater">Später</button></div>':'';}
   if(PUSH.on||PUSH.hide||lsGet('plapp_push')==='0')return '';
   if(!pushOk())return isApple()?'<div class="pbar"><p><b>Meldungen auf dem iPhone:</b> Tippe in Safari auf «Teilen» und dann auf «Zum Home-Bildschirm». Öffne Plapp danach über das neue Symbol.</p></div>':'';
@@ -981,8 +1005,8 @@ function pushBar(){
 function pushCard(){
   const ok=pushOk();
   return '<div class="card"><h3>Meldungen aufs Handy</h3><p>'+(!ok?(isApple()?'Auf dem iPhone: in Safari auf «Teilen» › «Zum Home-Bildschirm» tippen und Plapp über das Symbol öffnen.':'In diesem Browser nicht möglich – bitte Chrome verwenden.'):PUSH.on?'<b>Eingeschaltet</b> auf diesem Gerät.':'<b>Ausgeschaltet</b> auf diesem Gerät.')+'</p>'+
-  (!ok?'':PUSH.on?'<div class="two"><button class="btn sec sm" data-act="pushtest">'+IC.bell+'Testen</button><button class="btn sec sm" data-act="pushoff">Ausschalten</button></div>':'<button class="btn sm" data-act="pushon">'+IC.bell+'Meldungen einschalten</button>')+
-  (isDroid()?'<a class="btn sm" style="text-decoration:none" href="Plapp.apk" download="Plapp.apk">'+IC.phone+'Plapp als Android-App laden</a><p>Mit der App läutet ein Anruf wie ein normales Telefonat.</p>':'')+
+  (!ok?'':PUSH.on?'<div class="two"><button class="btn sec sm" data-act="pushtest">'+IC.bell+'Testen</button><button class="btn sec sm" data-act="pushoff">Ausschalten</button></div>'+(NAT13?'<button class="btn sec sm" data-act="ringtest">'+IC.phone+'Klingeln testen</button><p>'+(NAT.linked()?'Direkte Leitung für Anrufe: <b>verbunden</b>':'Direkte Leitung für Anrufe: wird aufgebaut …')+'</p>':''):'<button class="btn sm" data-act="pushon">'+IC.bell+'Meldungen einschalten</button>')+
+  (isDroid()?'<a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Plapp als Android-App laden</a><p>Mit der App läutet ein Anruf wie ein normales Telefonat.</p>':'')+
   (INSTALL&&!NAT?'<button class="btn sec sm" data-act="install">'+IC.plus+'Plapp auf den Startbildschirm</button>':'')+'</div>';
 }
 
@@ -1145,7 +1169,7 @@ document.addEventListener('click',async e=>{
   case 'close':closeSheet();break;
   case 'login':login();break;
   case 'copyurl':copyText(APP.url,'Adresse kopiert – in Chrome einfügen');break;
-  case 'logout':if(confirm('Abmelden?')){try{await pushOff();}catch(x){}try{await auth.signOut();}catch(x){}location.reload();}break;
+  case 'logout':if(confirm('Abmelden?')){if(NAT13)try{NAT.setAuth('','','','');}catch(x){}try{await pushOff();}catch(x){}try{await auth.signOut();}catch(x){}location.reload();}break;
   case 'setup':{
     const n=$('#suName').value.trim(),k=normPhone($('#suPhone').value),l=$('#suLang').value;
     if(!n){toast('Bitte Namen eingeben');return;}if(!k){toast('Bitte gültige Handynummer eingeben');return;}
@@ -1290,12 +1314,13 @@ document.addEventListener('click',async e=>{
   case 'resetset':if(confirm('Einstellungen auf Original? Ordner, Geplantes, ausgeblendete Nachrichten und geleerte Chats werden zurückgesetzt. Deine Chats bleiben.')){const up={};up['settings/'+ME.uid+'/folders']=DEF_FOLDERS;up['settings/'+ME.uid+'/later']=null;up['settings/'+ME.uid+'/hidden']=null;up['settings/'+ME.uid+'/cleared']=null;db.ref().update(up).then(()=>toast('Zurückgesetzt')).catch(x=>toast(x.message));}break;
   case 'delaccount':if(confirm('Dein Plapp-Konto löschen? Deine Nummer, dein Profil und deine Chat-Liste werden gelöscht. Nachrichten bei den anderen bleiben.')&&confirm('Sicher? Das kann nicht rückgängig gemacht werden.')){
     try{await pushOff().catch(()=>{});for(const c of chatIds())await db.ref('chats/'+c+'/info/push/'+ME.uid).remove().catch(()=>{});for(const c of chatIds())if(isGroup(c))await db.ref('chats/'+c+'/members/'+ME.uid).remove().catch(()=>{});
-      const up={};up['phones/'+ME.phone]=null;up['users/'+ME.uid]=null;up['settings/'+ME.uid]=null;up['userChats/'+ME.uid]=null;await db.ref().update(up);await auth.signOut();location.reload();}
+      const up={};up['phones/'+ME.phone]=null;up['users/'+ME.uid]=null;up['settings/'+ME.uid]=null;up['userChats/'+ME.uid]=null;await db.ref().update(up);if(NAT13)try{NAT.setAuth('','','','');}catch(x){}await auth.signOut();location.reload();}
     catch(x){toast('Löschen fehlgeschlagen: '+x.message);}}break;
   case 'pushon':el.disabled=true;await pushOn(true);el.disabled=false;break;
   case 'pushoff':if(confirm('Meldungen auf diesem Gerät ausschalten?')){await pushOff();toast('Meldungen ausgeschaltet');refreshUI();}break;
   case 'pushtest':pushTest();break;
   case 'natperm':NAT.askPerms();break;
+  case 'ringtest':ringTest();break;
   case 'pushlater':PUSH.hide=true;refreshUI();break;
   case 'install':if(INSTALL){const i=INSTALL;INSTALL=null;i.prompt();try{await i.userChoice;}catch(x){}refreshUI();}break;
   case 'ver':sheetHandover();break;
@@ -1310,7 +1335,7 @@ document.addEventListener('change',e=>{if(e.target.id==='qd'&&e.target.value){co
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fPhone'){e.preventDefault();const b=document.querySelector('[data-act=dofind]');if(b)b.click();}});
 window.addEventListener('pagehide',()=>{if(CALL)hangUp();});
 document.addEventListener('paste',e=>{if(!e.target||e.target.id!=='draft')return;const fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length&&String(fs[0].type).startsWith('image/')){e.preventDefault();pickTarget='msg';handleImage(fs[0]);}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){markRead();tick();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HIDT=Date.now();return;}if(INC){ring(true);clearNotes('call_'+INC.cid);}else if(HIDT&&Date.now()-HIDT>30000)onWake();markRead();tick();});
 
 /* ---------- Start ---------- */
 history.replaceState({s:'login'},'');
