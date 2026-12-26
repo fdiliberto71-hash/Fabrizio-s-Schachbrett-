@@ -412,8 +412,12 @@ let ruhe='Strichcode, QR-Code oder Lebensmittel';
 const start=()=>{aktiv=null;zeige('','Bereit','',ruhe)};
 if(/^http/.test(location.protocol)&&navigator.serviceWorker){
   const melde=t=>{ruhe=t;if($('wort').textContent==='Bereit')$('grund').textContent=t};
-  if(!navigator.serviceWorker.controller)melde('Wird gespeichert, bitte kurz offen lassen');
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>melde('Bereit, auch ohne Netz')).catch(()=>melde('Strichcode, QR-Code oder Lebensmittel'));
+  const nein=()=>melde('Noch nicht für ohne Netz gespeichert. Bitte später nochmals öffnen.');
+  navigator.serviceWorker.register('sw.js').then(r=>{
+    if(r.active)return melde('Bereit, auch ohne Netz');
+    melde('Wird gespeichert, bitte kurz offen lassen');const w=r.installing||r.waiting;if(!w)return nein();
+    const schau=()=>{if(w.state==='activated')melde('Bereit, auch ohne Netz');else if(w.state==='redundant')nein()};w.addEventListener('statechange',schau);schau();
+  }).catch(nein);
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 
