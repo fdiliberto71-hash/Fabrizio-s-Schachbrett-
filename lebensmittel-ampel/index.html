@@ -1128,7 +1128,7 @@ function malLaeden(){const land=landJetzt(),neu=$('lLand').value===NEULAND,ei=ei
   if(ei.length)aus.push(...g('Meine Läden in '+land,ei.map(x=>{const d=document.createElement('div'),w=document.createElement('button');d.className='eigen';w.type='button';w.className='k';w.textContent='×';w.setAttribute('aria-label',x.n+' aus meinen Läden löschen');w.onclick=()=>{ladenWeg=x;fragLeer('laden','«'+x.n+', '+x.l+'» löschen?','Der Laden verschwindet aus der Auswahl. Artikel, die ihn schon haben, behalten ihn.','Ja, löschen')};d.append(knopfLaden(x.n,x.l),w);return d})));
   if(std.length)aus.push(...g('Läden in '+land,std.map(t=>knopfLaden(t,land))));$('lKnoepfe').replaceChildren(...aus)}
 let ladenWeg=null;
-function laden(){if(!aktiv)return;autoText();const da=ladenVon(aktiv),paare=meinePaare().slice(0,6),h=document.createElement('h3'),d=document.createElement('div'),land=landZu(aktiv)||ladenWahl['*land']||'Schweiz';
+function laden(){if(!aktiv)return;autoText();const da=ladenVon(aktiv),paare=meinePaare().slice(0,6),h=document.createElement('h3'),d=document.createElement('div'),land=sicher(aktiv)&&landZu(aktiv)||ladenWahl['*land']||'Schweiz';
   h.textContent='Deine Läden';d.className='zwei';d.append(...paare.map(([l,a])=>knopfLaden(l,a,l+', '+a)));$('lZu').replaceChildren(...(paare.length?[h,d]:[]));
   $('lLand').replaceChildren(...[...new Set([...alleLaender(),land]),NEULAND].map(t=>{const o=document.createElement('option');o.textContent=o.value=t;return o}));$('lLand').value=land;$('iLand').value='';$('iLaden').value='';$('lFehl').hidden=true;malLaeden();
   $('lKein').hidden=!da;if(!$('dLaden').open)auf('dLaden');$('dLaden').scrollTop=0}
