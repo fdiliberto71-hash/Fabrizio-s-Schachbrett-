@@ -770,7 +770,7 @@ const mengeText=(e,g)=>istEi(e)&&g%50===0?g/50+(g===50?' Ei':' Eier'):g+(e.ml?' 
 // Je Zutat: was daran gut ist, wo aufpassen, warum diese Menge
 function erklaer(x,z,tag,e,p){
   const u=urteil(x,z,tag),gut=[],acht=[],a=e?artVon(e):'',n=x.n||[],teil=i=>typeof n[i]==='number'?n[i]/z[i]:null,e2=x.ml?' ml':' g';
-  if(typeof n[4]==='number'&&n[4]>=z[4]*.12)gut.push(komma(n[4])+' g Eiweiss, das macht satt und hilft den Muskeln');
+  if(typeof n[4]==='number'&&n[4]>=z[4]*.08)gut.push(komma(n[4])+' g Eiweiss, das macht satt und hilft den Muskeln');
   if(a==='huelse'||/vollkorn|hafer/i.test(x.name))gut.push('viele Ballaststoffe, das hält lange satt');
   else if(a==='gemuese'||a==='salat')gut.push('füllt den Magen und hat kaum Kalorien');
   else if(a==='frucht'&&x.farbe==='gruen')gut.push('bringt Vitamine und Ballaststoffe');
@@ -784,7 +784,7 @@ function erklaer(x,z,tag,e,p){
   if(!viel.length&&x.farbe!=='gruen'){const s=/^Nutri-Score ([A-E])/.exec(x.grund);acht.push((s?'Nutri-Score '+s[1]:x.grund&&x.grund.length>3?x.grund.replace(/\.$/,''):x.farbe==='rot'?'Rote Ampel':'Gelbe Ampel')+', darum nur '+(x.farbe==='rot'?'selten':'ab und zu')+'.')}
   if(viel.length&&u.k){const r=/Besser .*$/.exec(u.t);if(r)acht.push(r[0])}
   if(a==='wurst')acht.push('Wurst und Schinken sind verarbeitet und oft salzig, darum besser nicht jeden Tag.');
-  if(!gut.length&&!acht.length&&x.n)gut.push('in dieser Menge ist nichts zu viel');
+  if(!gut.length&&x.n&&!u.k)gut.push('in dieser Menge ist nichts zu viel');
   if(!x.n)acht.push('Die Nährwerte fehlen, darum weiss die App hier nicht alles.');
   const m=[];if(p)m.push(p.von>p.g&&!p.fest?'von '+p.von+' auf '+p.g+e2+' verkleinert, damit dein Tag passt':p.fest?'von dir gewählt':'übliche Portion');else m.push('schon gegessen');
   if(e&&p&&trocken(e))m.push('ungekocht gewogen');if(x.kcal!==null)m.push(x.kcal+' kcal, '+(x.kcal/tag<.01?'unter 1':Math.round(x.kcal/tag*100))+' % vom Tag');
