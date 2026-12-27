@@ -604,10 +604,10 @@ const kurz=e=>ohneLaden(e).split(',')[0];
 const istEi=e=>/(^|[^a-zäöü])(ei|eier|eggs?|huevos?|uova|œufs?|oeufs?)(?![a-zäöü])/i.test(ohneLaden(e))&&e.kcal>=110&&e.kcal<=180;
 const trocken=e=>e.kcal>=300&&e.kcal<=400&&/spätzle|spaetzle|nudel|pasta|spaghett|penne|fusilli|rigatoni|tagliatelle|makkaroni|maccheroni|macaroni|farfalle|linguine|hörnli|teigwaren|(^|[^a-zäöü])(reis|rice|riso|arroz)(?![a-zäöü])|couscous|bulgur|polenta|quinoa|linsen|lentil|lentej|lenticchi|kichererbsen/i.test(ohneLaden(e));
 function minPortion(e){const n=e.n||[],f=n[0]||0,z=n[2]||0,s=n[3]||0,k=kcalOk(e)?e.kcal:0;
-  return istEi(e)?50:f>=60||s>=8||k>=600?10:s>=1.8&&typeof n[4]==='number'&&n[4]<5&&k<250?20:e.ml?100:f>=20||z>=35?30:k>=250?50:80}
-const reich=e=>!!e.n&&e.n[4]>=8,rang2=(x,wert)=>wert(x.e)*x.g*(reich(x.e)?.35:1);
+  return istEi(e)?50:f>=60||s>=8||k>=600?10:s>=1.8&&typeof n[4]==='number'&&n[4]<5&&k<250?20:e.ml?100:f>=20||z>=35?30:k>=200?50:k&&k<50&&f<2&&z<=10&&s<1?3000:80}
+const reich=e=>!!e.n&&e.n[4]>=8&&!(kcalOk(e)&&e.n[4]*400<e.kcal*25),rang2=(x,wert)=>wert(x.e)*x.g*(reich(x.e)?.35:1);
 // Verteilt das Weniger auf alle: immer dort einen Schritt, wo gerade am meisten herkommt, Eiweissreiches zuletzt
-function senke(q,gr){const ue=l=>q.reduce((s,x)=>s+l.w(x.e)*x.g/100,0)-l.max;
+function senke(q,gr){const ue=l=>q.reduce((s,x)=>{const v=l.w(x.e)*x.g/100;return s+(l.i===5?Math.round(v):v)},0)-l.max;
   for(let i=0;i<5000;i++){let ging=false;for(const l of gr){if(ue(l)<=.05)continue;const x=q.filter(x=>l.w(x.e)>0&&x.g>x.min).sort((a,b)=>rang2(b,l.w)-rang2(a,l.w))[0];if(!x)continue;const st=istEi(x.e)?50:10;x.g=Math.max(x.min,Math.ceil(x.g/st)*st-st);ging=true;break}if(!ging)break}
   return gr.reduce((s,l)=>s+Math.max(0,ue(l)-.05)/l.max,0)}
 function plan(m){
@@ -619,9 +619,9 @@ function plan(m){
   const mach=aus=>{const q=m.l.map(x=>({...x,g:aus.has(x.p.id)?0:x.p.g,min:aus.has(x.p.id)?0:Math.min(minPortion(x.e),x.p.g)}));return{q,rest:senke(q,gr),aus}};
   let b=mach(new Set());
   // Reicht es mit vernünftigen Portionen nicht, lieber einen Artikel ganz weglassen
-  if(warum.length)while(b.rest>.001&&m.l.length-b.aus.size>1){const v=m.l.filter(x=>!b.aus.has(x.p.id)).map(x=>({x,...mach(new Set([...b.aus,x.p.id]))})),
+  if(warum.length)while(b.rest>1e-6&&m.l.length-b.aus.size>1){const v=m.l.filter(x=>!b.aus.has(x.p.id)).map(x=>({x,...mach(new Set([...b.aus,x.p.id]))})),
       wert=o=>o.rest*1000+(o.x.e.farbe==='rot'?0:o.x.e.farbe==='gelb'?1:2)+(reich(o.x.e)?3:0)+anteilWeg(o)*2,anteilWeg=o=>1-o.q.reduce((s,x)=>s+x.g/x.p.g,0)/o.q.length;
-    v.sort((a,c)=>wert(a)-wert(c));if(v[0].rest>=b.rest-.001)break;b=v[0]}
+    v.sort((a,c)=>wert(a)-wert(c));if(v[0].rest>=b.rest-1e-6)break;b=v[0]}
   for(const g of gr)if(b.q.reduce((s,x)=>s+g.w(x.e)*x.g/100,0)-g.max>(g.i===5?1:.1))offen.push(g.i);
   const q=warum.length?b.q:[];return{warum,offen:[...new Set(offen)],neu:q.filter(x=>x.g!==x.p.g),bleibt:q.filter(x=>x.g===x.p.g&&urteil(teilVon(x.e,x.g),z,m.t.ziel).k===0)}
 }
@@ -672,7 +672,7 @@ function urteil(x,z,tag){
   if(hoch.length){const m=Math.floor(x.g*.25/max/10)*10;const w=ANTEIL.indexOf(hoch[0][1]);return{k:2,t:'Viel auf einmal: '+hoch.slice(0,2).map(pz).join(', ')+' vom Tag. '+(w<0?'':WARUM[w]+' ')+(m>=Math.max(10,x.min||0)?'Besser höchstens '+m+einh+'.':x.min&&x.min<x.g?'Besser eine kleine Portion, etwa '+x.min+einh+'.':'Besser nur selten.')}}
   if(x.farbe==='rot'){if(a.length===5&&max<.1)return{k:1,t:'Rot, aber nur eine kleine Menge'};return{k:2,t:/^Nutri-Score|^$/.test(x.grund)?'Rote Ampel, besser selten':x.grund.replace(/\.$/,'')+', besser selten'}}
   if(x.farbe==='gelb')return{k:1,t:[pro,/^Nutri-Score/.test(x.grund)?'':x.grund].filter(Boolean).map(gross).join(', ')||'Gelbe Ampel'};
-  return{k:0,t:gross(pro)||(x.min&&x.g<x.min?'Nur eine sehr kleine Menge':a.length>=4?'Menge passt':'Grüne Ampel, aber Nährwerte fehlen')}
+  return{k:0,t:gross(pro)||(x.min&&x.min<3000&&x.g<x.min?'Nur eine sehr kleine Menge':a.length>=4?'Menge passt':'Grüne Ampel, aber Nährwerte fehlen')}
 }
 function malUrteil(m){
   const z=nwZiel(m.t),tag=m.t.ziel,alle=new Map(),l=tagListe(),aus=[];
