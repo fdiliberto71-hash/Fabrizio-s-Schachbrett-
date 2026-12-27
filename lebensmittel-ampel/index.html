@@ -670,7 +670,7 @@ function plan(m,auto){
   if(m.l.length&&tz>0)warum.push('Zu viele Kalorien für heute ('+tz+' kcal).');else if(tz>0)warum.push('Heute '+tz+' kcal über dem Ziel.');
   if(frei>0)gr.push({i:5,w:kc,max:frei});else if(tz>0)offen.push(5);
   for(let i=0;i<4;i++){const w=e=>e.n&&typeof e.n[i]==='number'?e.n[i]:0,weg=l.reduce((s,x)=>s+(x.n?x.n[i]:0),0),vor=weg+m.l.reduce((s,x)=>s+w(x.e)*x.p.g/100,0);
-    if(vor>z[i])warum.push('Zu viel '+NAME[i]+' für heute ('+komma(vor)+' statt '+z[i]+' g).');if(z[i]-weg>0)gr.push({i,w,max:z[i]-weg});else if(vor>z[i])offen.push(i)}
+    if(ueber(vor,z[i]))warum.push('Zu viel '+NAME[i]+' für heute ('+komma(vor)+' statt '+z[i]+' g).');if(z[i]-weg>0)gr.push({i,w,max:z[i]-weg});else if(ueber(vor,z[i]))offen.push(i)}
   const mach=aus=>{const q=m.l.map(x=>{const[,mi,st]=portion(x.e),w=aus.has(x.p.id);return{...x,st,g:w?0:x.p.g,min:w?0:auto&&x.p.fest?x.p.g:Math.min(mi,x.p.g)}});return{q,rest:senke(q,gr),aus}};
   let b=mach(new Set());
   if(auto)return b.q;
@@ -678,7 +678,7 @@ function plan(m,auto){
   if(warum.length)while(b.rest>1e-6&&m.l.length-b.aus.size>1){const v=m.l.filter(x=>!b.aus.has(x.p.id)).map(x=>({x,...mach(new Set([...b.aus,x.p.id]))})),
       wert=o=>o.rest*1000+(o.x.e.farbe==='rot'?0:o.x.e.farbe==='gelb'?1:2)+(reich(o.x.e)?3:0)+anteilWeg(o)*2,anteilWeg=o=>1-o.q.reduce((s,x)=>s+x.g/x.p.g,0)/o.q.length;
     v.sort((a,c)=>wert(a)-wert(c));if(v[0].rest>=b.rest-1e-6)break;b=v[0]}
-  for(const g of gr)if(b.q.reduce((s,x)=>s+g.w(x.e)*x.g/100,0)-g.max>(g.i===5?1:.1))offen.push(g.i);
+  for(const g of gr)if(b.q.reduce((s,x)=>s+g.w(x.e)*x.g/100,0)-g.max>(g.i===5?1:.1)&&(g.i===5||ueber(b.q.reduce((s,x)=>s+g.w(x.e)*x.g/100,0)+z[g.i]-g.max,z[g.i])))offen.push(g.i);
   const q=warum.length?b.q:[];return{warum,offen:[...new Set(offen)],neu:q.filter(x=>x.g!==x.p.g),bleibt:q.filter(x=>x.g===x.p.g&&portion(x.e)[0]>5&&urteil(teilVon(x.e,x.g),z,m.t.ziel).k===0)}
 }
 let vorher=null;
@@ -706,13 +706,14 @@ const REST=['Heute lieber ohne Öl kochen und Mageres nehmen.','Heute Butter, K�
 const NW=['Fett','davon gesättigt','Zucker','Salz','Eiweiss'],komma=v=>(v<10?Math.round(v*10)/10:Math.round(v)).toString().replace('.',',');
 const nwZiel=t=>{const f=(t?t.ziel:2000)/2000;return[Math.round(70*f),Math.round(20*f),Math.round(90*f),5,mahl.ich?Math.round(mahl.ich.wunsch*1.3/5)*5:VOREIWEISS]};
 function nwSumme(l){const s=[0,0,0,0,0],f=[0,0,0,0,0];for(const{p,e}of l)for(let i=0;i<5;i++){const v=e.n&&e.n[i];if(typeof v==='number')s[i]+=v*p.g/100;else f[i]++}return{s,f}}
-const offenNw=new Map();
+// Nur melden, was auch gerundet über der Grenze liegt
+const ueber=(v,z)=>v>z&&komma(v)!==komma(z),offenNw=new Map();
 function malNw(m){
   const a=nwSumme(m.l),z=nwZiel(m.t),l=tagListe();for(const x of l)for(let i=0;i<5;i++){a.s[i]+=x.n?x.n[i]:0;a.f[i]+=x.n?x.f[i]:1}
   if(!m.l.length&&!l.length)return $('mNw').replaceChildren();
   const viel=Math.max(Math.round((mahl.ich?mahl.ich.kg*1.66:VIELEIWEISS)/5)*5,z[4]+20),h=document.createElement('h3');h.textContent='Mein Tag';
   const teile=[...m.l.map(x=>({name:kurz(x.e),n:x.e.n?x.e.n.map(v=>typeof v==='number'?v*x.p.g/100:0):null})),...l.flatMap(x=>(x.t||[]).map(y=>({name:y.name.split(',')[0],n:y.n?y.n.map(v=>v||0):null})))];
-  const zeilen=NW.flatMap((n,i)=>{const v=a.s[i],e=i===4,f=e?(v>viel?'gelb':v>=z[i]?'gruen':''):STUFE[stufe(v,z[i],z[i]*1.25)],hoch=e?v>viel:v>z[i];
+  const zeilen=NW.flatMap((n,i)=>{const v=a.s[i],e=i===4,f=e?(v>viel?'gelb':v>=z[i]?'gruen':''):ueber(v,z[i])?STUFE[stufe(v,z[i],z[i]*1.25)]:'gruen',hoch=e?v>viel:ueber(v,z[i]);
     const r=document.createElement('button'),pt=document.createElement('i'),t=document.createElement('span'),b=document.createElement('b'),u=document.createElement('u'),bar=document.createElement('i'),d=document.createElement('div');
     r.type='button';r.className='nz';pt.className='p '+f;t.textContent=n;b.textContent=e&&v>=z[i]&&!hoch?'Ziel erreicht':(a.f[i]?'mind. ':'')+komma(v)+' von '+z[i]+' g';bar.className=f;bar.style.width=Math.min(100,v/z[i]*100)+'%';u.append(bar);r.append(pt,t,b);r.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>');r.append(u);
     const top=teile.filter(x=>x.n&&x.n[i]>0).sort((x,y)=>y.n[i]-x.n[i])[0],von=top?' Am meisten kommt von '+top.name+' ('+komma(top.n[i])+' g).':'';
