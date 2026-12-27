@@ -730,7 +730,7 @@ function urteil(x,z,tag){
   if(x.n)for(let i=0;i<4;i++)if(typeof x.n[i]==='number'&&!(i===2&&x.roh&&x.farbe==='gruen'))a.push([x.n[i]/z[i],ANTEIL[i]]); // Zucker in ganzen Früchten zählt hier nicht
   if(x.kcal!==null)a.push([x.kcal/tag,'Kalorien']);a.sort((p,q)=>q[0]-p[0]);
   const hoch=a.filter(p=>p[0]>(p[1]==='Kalorien'?.6:.35)),max=a.length?a[0][0]:0,einh=x.ml?' ml':' g',pz=p=>p[1]+' '+Math.round(p[0]*100)+' %';
-  if(hoch.length){const m=Math.floor(x.g*.25/max/10)*10;const w=ANTEIL.indexOf(hoch[0][1]);return{k:2,t:'Viel auf einmal: '+hoch.slice(0,2).map(pz).join(', ')+' vom Tag. '+(w<0?'':WARUM[w]+' ')+(m>=Math.max(10,x.min||0)?'Besser höchstens '+m+einh+'.':x.min&&x.min<x.g?'Besser eine kleine Portion, etwa '+x.min+einh+'.':'Besser nur selten.')}}
+  if(hoch.length){const m=Math.floor(x.g*.25/max/10)*10;const w=ANTEIL.indexOf(hoch[0][1]);return{k:hoch[0][0]>.5||x.farbe==='rot'?2:1,t:'Viel auf einmal: '+hoch.slice(0,2).map(pz).join(', ')+' vom Tag. '+(w<0?'':WARUM[w]+' ')+(m>=Math.max(10,x.min||0)?'Besser höchstens '+m+einh+'.':x.min&&x.min<x.g?'Besser eine kleine Portion, etwa '+x.min+einh+'.':'Besser nur selten.')}}
   if(x.farbe==='rot'){if(a.length===5&&max<.1)return{k:1,t:'Rot, aber nur eine kleine Menge'};return{k:2,t:/^Nutri-Score|^$/.test(x.grund)?'Rote Ampel, besser selten':x.grund.replace(/\.$/,'')+', besser selten'}}
   if(x.farbe==='gelb')return{k:1,t:[pro,/^Nutri-Score/.test(x.grund)?'':x.grund].filter(Boolean).map(gross).join(', ')||'Gelbe Ampel'};
   return{k:0,t:gross(pro)||(x.min&&x.min<3000&&x.g<x.min?'Nur eine sehr kleine Menge':a.length>=4?'Menge passt':'Grüne Ampel, aber Nährwerte fehlen')}
