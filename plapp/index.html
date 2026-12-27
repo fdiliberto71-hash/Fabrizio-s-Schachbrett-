@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="Plapp v14 19.12.2026">
+<meta name="app-version" content="Plapp v15 27.12.2026">
 <meta name="author" content="© F. Diliberto">
 <meta name="theme-color" content="#1D5C8C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .conn{font-size:12px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.16)}
 .conn.online{background:#fff;color:var(--b);font-weight:700}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;height:44px;color:var(--mut)}
-.search input{border:0;outline:0;flex:1;font-size:15px;background:transparent}
+.search input{min-width:0;border:0;outline:0;flex:1;font-size:15px;background:transparent}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .pill{flex-shrink:0;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:14px;font-weight:600}
 .pill.on{background:#fff;color:var(--b)}
@@ -65,6 +65,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .bub .tx{font-size:15px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
 .bub .orig{font-size:12px;color:#5B6875;margin-top:4px;font-style:italic;white-space:pre-wrap}
 .bub img{display:block;max-width:100%;border-radius:10px;margin-bottom:4px}
+.bub img.stk{width:150px;height:150px;object-fit:contain;border-radius:0}
 .bub .meta{font-size:11px;color:#5B6875;text-align:right;margin-top:3px}
 .bub .meta .err{color:#B42318;font-weight:700}
 .del{color:#5B6875;font-size:14px}
@@ -176,7 +177,7 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <body>
 <div id="app"></div>
 <nav id="nav" hidden></nav>
-<div id="foot" hidden><button data-act="ver">Plapp v14 · Stand 19.12.2026 · © F. Diliberto</button></div>
+<div id="foot" hidden><button data-act="ver">Plapp v15 · Stand 27.12.2026 · © F. Diliberto</button></div>
 <div id="sheet" hidden></div>
 <div id="toast"></div>
 <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
@@ -185,8 +186,8 @@ label.f textarea{height:auto;min-height:80px;padding:10px 12px}
 <div id="callov" class="callov" hidden></div>
 <script>
 'use strict';
-/* Plapp v14 · Stand 19.12.2026 · © F. Diliberto */
-const APP={name:'Plapp',ver:'v14',date:'19.12.2026',file:'Plapp v14 19.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
+/* Plapp v15 · Stand 27.12.2026 · © F. Diliberto */
+const APP={name:'Plapp',ver:'v15',date:'27.12.2026',file:'Plapp v15 27.12.2026.html',url:'https://fdiliberto71-hash.github.io/Fabrizio-s-Schachbrett-/plapp/'};
 const FB={apiKey:"AIzaSyCuuhD7bowbf1tkQ-NDhHaNK5ID4sYzaUM",authDomain:"plapp-4d975.firebaseapp.com",databaseURL:"https://plapp-4d975-default-rtdb.europe-west1.firebasedatabase.app",projectId:"plapp-4d975",storageBucket:"plapp-4d975.firebasestorage.app",messagingSenderId:"852927215144",appId:"1:852927215144:web:96eaf5be8e736f6087e71d"};
 const LANGS={de:'Deutsch',es:'Spanisch',it:'Italienisch',gl:'Galicisch',pt:'Portugiesisch',fr:'Französisch',en:'Englisch'};
 const SPEECH={de:'de-CH',es:'es-ES',it:'it-IT',gl:'gl-ES',pt:'pt-PT',fr:'fr-FR',en:'en-GB'};
@@ -617,14 +618,14 @@ function msgsHtml(cid){
 }
 function kindHtml(cid,m){
   const k=m.kind;if(!k)return '';
-  if(k==='gif'){const f=FILES[m.id];return '<img '+(f&&safeImg(f.data)?'src="'+f.data+'" ':'')+'data-file="'+m.id+'" data-cid="'+cid+'" alt="GIF" data-act="photo" data-id="'+m.id+'" style="min-height:80px;min-width:120px;background:#eef2f5">';}
+  if(k==='gif'){const f=FILES[m.id],st=m.cn==='Sticker';return '<img '+(st?'class="stk" ':'')+(f&&safeImg(f.data)?'src="'+f.data+'" ':'')+'data-file="'+m.id+'" data-cid="'+cid+'" alt="'+(st?'Sticker':'GIF')+'" data-act="photo" data-id="'+m.id+'"'+(st?'':' style="min-height:80px;min-width:120px;background:#eef2f5"')+'>';}
   if(k==='audio'){const on=AUDID===m.id&&AUD&&!AUD.paused;return '<div class="aud"><button class="playb" data-act="play" data-id="'+m.id+'" aria-label="Abspielen">'+(on?IC.pause:IC.play)+'</button><span>Sprachnachricht · '+fmtDur(m.dur)+'</span></div>';}
   if(k==='doc')return '<button class="docb" data-act="opendoc" data-id="'+m.id+'">'+IC.doc+'<span><b>'+esc(m.name||'Dokument')+'</b><br><small>'+fmtSize(m.size||0)+' · antippen zum Öffnen</small></span></button>';
   if(k==='loc'){const q=(+m.lat).toFixed(6)+','+(+m.lng).toFixed(6);return '<a class="docb" data-act="link" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">'+IC.pin+'<span><b>Standort</b><br><small>In Google Maps öffnen'+(m.acc?' · ± '+Math.round(m.acc)+' m':'')+'</small></span></a>';}
   if(k==='contact'){const known=m.cu===ME.uid;return '<div class="docb">'+av(m.cn||'?',userPhoto(m.cu),40)+'<span><b>'+esc(m.cn||'Kontakt')+'</b><br><small>Plapp-Kontakt</small></span></div>'+(known?'':'<button class="btn sec sm" data-act="dostart" data-u="'+esc(m.cu)+'" style="margin-top:6px;width:100%">'+IC.chat+'Chat starten</button>');}
   return '';
 }
-function kindLabel(m){return {gif:'[GIF]',audio:'[Sprachnachricht]',doc:'[Dokument] '+(m.name||''),loc:'[Standort]',contact:'[Kontakt] '+(m.cn||'')}[m.kind]||'';}
+function kindLabel(m){return {gif:m.cn==='Sticker'?'[Sticker]':'[GIF]',audio:'[Sprachnachricht]',doc:'[Dokument] '+(m.name||''),loc:'[Standort]',contact:'[Kontakt] '+(m.cn||'')}[m.kind]||'';}
 function refreshMsgs(scroll){const b=$('#msgs');if(!b)return;const atB=b.scrollHeight-b.scrollTop-b.clientHeight<90;b.innerHTML=msgsHtml(curId);if(scroll||atB)b.scrollTop=b.scrollHeight;hydrate();}
 function laterList(){return Object.keys(SET.later||{}).map(k=>Object.assign({id:k},SET.later[k])).filter(l=>l&&l.at).sort((a,b)=>a.at-b.at);}
 function viewLater(){
@@ -651,7 +652,7 @@ function viewMe(){
   '<div class="card"><h3>Plapp weiterempfehlen</h3><p>Schick deinen Leuten den Link zu Plapp. Danach findest du sie über ihre Nummer.</p><button class="btn sec sm" data-act="invitelink">'+IC.share+'Link teilen</button></div>'+
   '<div class="card"><h3>Zurücksetzen</h3><div class="btns"><button class="btn sec sm" data-act="resetset">Einstellungen auf Original</button><button class="btn sec sm" data-act="logout">'+IC.out+'Abmelden</button><button class="btn red sm" data-act="delaccount">Mein Konto löschen</button></div></div>'+
   '<div class="card"><h3>Gut zu wissen</h3><p>• Nachrichten werden in deiner eigenen Firebase-Datenbank (Google, Belgien) gespeichert. Nur Chat-Mitglieder können sie lesen; als Projektinhaber könntest du technisch auf die Datenbank zugreifen.<br>• Meldungen bei geschlossener App laufen über deinen eigenen Absender (Cloudflare, gratis) und den Gratis-Dienst ntfy.sh. Der Inhalt ist verschlüsselt, beide Dienste können ihn nicht lesen. ntfy.sh erlaubt etwa 250 Meldungen pro Tag; danach kommen Nachrichten ohne Meldung an.<br>• Übersetzung über den Gratis-Dienst MyMemory, höchstens 5000 Zeichen pro Tag.<br>• «Löschen – auf beiden Seiten» entfernt die Nachricht ohne Hinweis. Weitergeleitete Kopien bleiben.</p></div>'+
-  '<button class="btn sec sm" data-act="ver">Version: Plapp v14 · Stand 19.12.2026</button>'+
+  '<button class="btn sec sm" data-act="ver">Version: Plapp v15 · Stand 27.12.2026</button>'+
   '<p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p></div></div>';
 }
 
@@ -725,7 +726,7 @@ function sheetContactPick(){const cs=contacts();sheet('<h2>Kontakt senden</h2>'+
 function sheetPhotoPreview(){sheet('<h2>'+(pendingGif?'GIF prüfen':'Foto prüfen')+'</h2><img src="'+pendingPhoto+'" alt="Vorschau" style="width:100%;border-radius:12px"><label class="f">Text dazu (freiwillig)<input id="phCap" value="'+esc(($('#draft')||{}).value||'')+'"></label><button class="btn" data-act="sendphoto">'+IC.send+'Senden</button><div class="two"><button class="btn sec sm" data-act="pickcam">Neu aufnehmen</button><button class="btn sec sm" data-act="pickgal">Andere wählen</button></div><button class="btn sec" data-act="close">Abbrechen</button>');}
 function sheetViewer(cid,m){const src=safeImg(m.img)||safeImg(FILES[m.id]&&FILES[m.id].data);sheet('<div class="viewer"><img src="'+src+'" alt="Foto"></div><p class="hint">'+esc(userName(m.user)+' · '+fmtD(m.t)+' '+fmtHM(m.t))+'</p><div class="two"><button class="btn sec sm" data-act="mfwd">'+IC.fwd+'Weiterleiten</button><button class="btn sec sm" data-act="mshare">'+IC.share+'Teilen</button></div>'+(m.user===ME.uid?'<button class="btn red" data-act="mdelall"'+(isGroup(cid)?'>Löschen – bei allen (ohne Spur)':'>Löschen – auf beiden Seiten (ohne Spur)')+'</button>':'')+'<button class="btn red" data-act="mdelme">Löschen – nur bei mir</button><button class="btn sec" data-act="close">Schliessen</button>');}
 function sheetFolder(i){const f=i>=0?SET.folders[i]:{name:'',quiet:false,from:'20:00',to:'07:00'};sheet('<h2>'+(i>=0?'Ordner bearbeiten':'Neuer Ordner')+'</h2><label class="f">Name<input id="fName" value="'+esc(f.name)+'"></label><label class="chk"><input type="checkbox" id="fQuiet"'+(f.quiet?' checked':'')+'>Ruhezeit (keine Hinweise)</label><div class="two"><label class="f">Von<input type="time" id="fFrom" value="'+f.from+'"></label><label class="f">Bis<input type="time" id="fTo" value="'+f.to+'"></label></div><button class="btn" data-act="dofolder" data-i="'+i+'">Speichern</button><button class="btn sec" data-act="close">Abbrechen</button>');}
-function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Android-App v1.3 hört per Dauerleitung (DbLink.java, REST-Streaming) auf userChats/<uid>/<chat>/sig (call/msg/del, AES-verschlüsselt), Bestätigung «klingelt» in chats/<id>/info/rang, ntfy.sh nur noch als Ersatzweg mit Wiederholung, Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh, gesendet über eigenen Absender (Cloudflare Worker plapp-absender, weil ntfy.sh Senden aus Webseiten sperrt) (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
+function handoverText(){const n=ME?chatIds().reduce((a,c)=>a+msgsOf(c).length,0):0;return 'App: Plapp (Messenger)\nVersion: '+APP.ver+'\nStand: '+APP.date+'\nDatei: '+APP.file+'\nAdresse: '+APP.url+'\nErfasste Daten: '+(ME?chatIds().length:0)+' Chats, '+n+' Nachrichten, '+(ME?laterList().length:0)+' geplant/Erinnerungen, '+((SET.folders||[]).length)+' Ordner\nTechnik: Single-File-HTML, Firebase-Projekt plapp-4d975 (Realtime Database europe-west1, Google-Anmeldung), Datei leitet automatisch zur Online-Adresse weiter, Android-App ch.diliberto.plapp (WebView, Plapp.apk, Anrufbildschirm), Android-App v1.4 nimmt GIFs/Sticker der Tastatur an (PlappWeb.java, commitContent → takeMedia → onMedia, Sticker = kind gif mit cn «Sticker») und hört per Dauerleitung (DbLink.java, REST-Streaming) auf userChats/<uid>/<chat>/sig (call/msg/del, AES-verschlüsselt), Bestätigung «klingelt» in chats/<id>/info/rang, ntfy.sh nur noch als Ersatzweg mit Wiederholung, Ersatzweg für Anrufe über die Datenbank (info/call/r), Sprach-/Videoanrufe (WebRTC, Signalisierung chats/<id>/info/call, Meldungen per Web-Push über ntfy.sh, gesendet über eigenen Absender (Cloudflare Worker plapp-absender, weil ntfy.sh Senden aus Webseiten sperrt) (sw.js, Inhalt AES-verschlüsselt, Zugang in chats/<id>/info/push), nur STUN ohne TURN), Telefonnummer-Suche, Profil-/Kontakt-/Gruppenbilder, Sprachnachrichten, GIFs, Dokumente (max. 5 MB, Pfad files/), Standort, Kontakt senden, Übersetzung MyMemory, gehostet auf GitHub Pages (Repository Fabrizio-s-Schachbrett-, Ordner plapp)\n\nBitte an dieser App weiterarbeiten:';}
 function sheetHandover(){const t=handoverText();const q=encodeURIComponent(t);sheet('<h2>Plapp '+APP.ver+' · Stand '+APP.date+'</h2><p class="hint">Übergabetext für Claude – kopieren und im Chat einfügen, um an der App weiterzuarbeiten.</p><div class="code">'+esc(t).replace(/\n/g,'<br>')+'</div><button class="btn" data-act="hcopy">'+IC.copy+'Übergabetext kopieren</button><a class="btn sec" href="claude://claude.ai/new?q='+q+'" style="text-decoration:none">Claude-App öffnen</a><a class="btn sec" href="https://claude.ai/new?q='+q+'" target="_blank" rel="noopener" style="text-decoration:none">Claude im Browser</a><button class="btn sec" data-act="close">Schliessen</button><p style="text-align:center;font-size:11px;color:#5B6875;margin:0">© F. Diliberto</p>');}
 
 /* ---------- Kopieren / Teilen ---------- */
@@ -915,7 +916,7 @@ async function flipCam(){
 /* ---------- Meldungen aufs Handy ---------- */
 const NTFY='https://ntfy.sh',ABS='https://plapp-absender.f-diliberto71.workers.dev/',VKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
 async function relay(o){if(!auth||!auth.currentUser)throw new Error('nicht angemeldet');const token=await auth.currentUser.getIdToken();return fetch(ABS,{method:'POST',body:JSON.stringify(Object.assign({token:token},o)),keepalive:true});}
-const NAT13=!!NAT&&parseFloat(NAT.version())>=1.3;
+const NAT13=!!NAT&&parseFloat(NAT.version())>=1.3,NAT14=!!NAT&&parseFloat(NAT.version())>=1.4;
 function natAuth(){const u=auth&&auth.currentUser;if(NAT13&&ME&&u&&u.refreshToken)try{NAT.setAuth(ME.uid,u.refreshToken,FB.apiKey,FB.databaseURL);}catch(e){}}
 const PV=NAT&&parseFloat(NAT.version())<1.1?1:2;
 const PUSH={on:false,hide:false,reg:null,meta:'',sent:{}};let INSTALL=null,OPENCID='',ACC=null;
@@ -990,12 +991,12 @@ function wantDecline(){if(DEC&&INC&&INC.cid===DEC.c&&INC.v.id===DEC.id){DEC=null
 function viewAppLogin(){return '<div class="setup"><div class="logo">'+LOGO+'<span>Plapp</span></div><p style="margin:0;font-size:17px;line-height:1.5;color:#2C3946">Anmeldung für die Plapp-App</p>'+(window.LTOK?'<p style="margin:0;font-size:15px">Anmeldung bereit.</p><a class="btn" style="height:54px;text-decoration:none" href="'+appLink()+'">Zurück zur Plapp-App</a>':'<button class="btn" data-act="login" style="height:54px;font-size:16px">'+GLOGO+'Mit Google anmelden</button>')+'</div>';}
 function appLink(){return 'intent://login?t='+encodeURIComponent(window.LTOK)+'#Intent;scheme=plapp;package=ch.diliberto.plapp;end';}
 const isDroid=()=>/Android/.test(navigator.userAgent)&&!NAT;
-const APKURL='https://github.com/fdiliberto71-hash/fabrizio-s-schachbrett-/raw/main/plapp/Plapp.apk?v=13';
+const APKURL='https://github.com/fdiliberto71-hash/fabrizio-s-schachbrett-/raw/main/plapp/Plapp.apk?v=14';
 async function ringTest(){if(!SET.push){toast('Zuerst die Meldungen einschalten');return;}const m=NAT.missing();if(m){toast('Es fehlt noch eine Freigabe: '+m);NAT.askPerms();return;}
   const cid=chatIds()[0];if(!cid){toast('Dafür braucht es mindestens einen Chat');return;}
   try{const e=await pushEnc(SET.push,{k:'call',c:cid,n:'Klingel-Test',t:now(),v:'audio',i:'test_'+uid8()});toast(NAT.testCall(cid,e)?'Jetzt den Bildschirm ausschalten – in 10 Sekunden läutet es':'Die direkte Leitung steht noch nicht – in einer Minute nochmals versuchen');}catch(x){toast('Test nicht möglich: '+x.message);}}
 function pushBar(){
-  if(NAT&&!NAT13&&!PUSH.hide)return '<div class="pbar"><p><b>Neue Plapp-App nötig (1.3).</b> Damit läuten Anrufe zuverlässig. Deine Chats bleiben.</p><a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Neue App laden</a><button class="linkbtn" data-act="pushlater">Später</button></div>';
+  if(NAT&&!NAT14&&!PUSH.hide)return '<div class="pbar"><p><b>Neue Plapp-App nötig (1.4).</b> Damit gehen GIFs und Sticker von der Tastatur'+(NAT13?'':' und Anrufe läuten zuverlässig')+'. Deine Chats bleiben.</p><a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Neue App laden</a><button class="linkbtn" data-act="pushlater">Später</button></div>';
   if(isDroid()&&!PUSH.hide&&PUSH.on)return '<div class="pbar"><p><b>Du benutzt Plapp in Chrome.</b> Dort kommt bei einem Anruf nur eine Meldung. Richtig läuten kann nur die Plapp-App.</p><a class="btn sm" style="text-decoration:none" href="'+APKURL+'">'+IC.phone+'Plapp-App laden</a><button class="linkbtn" data-act="pushlater">Später</button></div>';
   if(NAT&&PUSH.on&&!PUSH.hide){const m=NAT.missing();return m?'<div class="pbar"><p><b>Damit Anrufe richtig läuten, fehlt noch:</b> '+esc(m)+'</p><button class="btn sm" data-act="natperm">'+IC.bell+'Jetzt freigeben</button><button class="linkbtn" data-act="pushlater">Später</button></div>':'';}
   if(PUSH.on||PUSH.hide||lsGet('plapp_push')==='0')return '';
@@ -1104,6 +1105,24 @@ function copyFields(m){const o={};['text','img','kind','dur','name','size','lat'
 
 /* ---------- Foto ---------- */
 function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const mx=1000;const s=Math.min(1,mx/Math.max(im.width,im.height));const w=Math.round(im.width*s),h=Math.round(im.height*s);const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res(cv.toDataURL('image/jpeg',0.6));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+function gifName(m,d){const x=(String(d).match(/^data:image\/(webp|png)/)||[])[1];return 'Plapp '+(m.cn==='Sticker'?'Sticker ':'GIF ')+fmtD(m.t)+'.'+(x||'gif');}
+/* GIFs, Sticker und bewegte Emojis direkt aus der Handy-Tastatur (Plapp-App ab 1.4) */
+function imgSize(d){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(Math.max(im.width,im.height));im.onerror=rej;im.src=d;});}
+let mediaBusy=false;
+async function onMedia(){
+  if(!NAT14||mediaBusy)return;mediaBusy=true;
+  try{for(let s;(s=NAT.takeMedia());){
+    const o=JSON.parse(s),cid=curId,a=document.activeElement;
+    if(o.e){toast(o.e==='gross'?'Zu gross (max. 4 MB)':'Das konnte nicht gelesen werden – bitte ein anderes wählen');continue;}
+    if(!ME||screen!=='chat'||!cid||modalOpen||!a||a.id!=='draft'){toast('GIFs und Sticker gehen nur im Nachrichtenfeld');continue;}
+    const d='data:'+o.m+';base64,'+o.d;let z;
+    try{z=await imgSize(d);}catch(x){toast('Das konnte nicht gelesen werden – bitte ein anderes wählen');continue;}
+    if(o.m==='image/gif')sendMsg(cid,{kind:'gif'},{data:d,mime:o.m});
+    else if(o.m==='image/webp'||(o.m==='image/png'&&z<=640))sendMsg(cid,{kind:'gif',cn:'Sticker'},{data:d,mime:o.m});
+    else{pickTarget='msg';await handleImage(dataURLtoBlob(d));}
+  }}finally{mediaBusy=false;}
+}
+window.onMedia=onMedia;
 async function onPhoto(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;await handleImage(f);}
 async function handleImage(f){
   const t=pickTarget;pickTarget='msg';
@@ -1289,7 +1308,7 @@ document.addEventListener('click',async e=>{
   case 'mdelme':{const m=M();if(!m)return;setSetting('hidden/'+cid+'/'+m.id,true);closeSheet();break;}
   case 'mfwd':sheetForward();break;
   case 'dofwd':{const m=M();const ids=Array.from(document.querySelectorAll('.fwdc:checked')).map(x=>x.value);if(!m){closeSheet();break;}if(!ids.length){toast('Bitte mindestens einen Chat antippen');return;}let pl=null;if(m.file){try{const f=await getFile(cid,m.id);if(f)pl={data:f.data,mime:f.mime||''};}catch(x){}if(!pl){toast('Datei nicht gefunden');return;}}closeSheet(()=>{ids.forEach(id=>sendMsg(id,Object.assign(copyFields(m),{fwd:true}),pl));toast('Weitergeleitet an '+ids.length+' Chat'+(ids.length>1?'s':''));});break;}
-  case 'mshare':{const m=M();if(!m)break;let txt=(trShown(cid,m)?trOf(m):m.text)||'';if(m.kind==='loc')txt=(txt?txt+'\n':'')+'https://www.google.com/maps/search/?api=1&query='+m.lat+','+m.lng;if(m.kind==='contact')txt=(txt?txt+'\n':'')+'Kontakt: '+(m.cn||'');if(NAT){let d=m.img||'',nm='Plapp Foto '+fmtD(m.t)+'.jpg';if(m.file){try{const q=await getFile(cid,m.id);d=q&&q.data||'';}catch(x){}nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+'.webm':'Plapp GIF '+fmtD(m.t)+'.gif';}if(d)NAT.shareFile(nm,(d.match(/^data:([^;,]+)/)||[])[1]||'application/octet-stream',d.slice(d.indexOf(',')+1),txt);else NAT.shareText(txt);closeSheet();break;}try{if(m.file&&navigator.canShare){const fd=await getFile(cid,m.id);if(fd&&fd.data){const b=dataURLtoBlob(fd.data);const nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+(b.type.includes('mp4')?'.m4a':'.webm'):'Plapp GIF '+fmtD(m.t)+'.gif';const f=new File([b],nm,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}}if(m.img&&navigator.canShare){const b=await (await fetch(m.img)).blob();const f=new File([b],'Plapp Foto '+fmtD(m.t)+'.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}if(navigator.share&&txt){await navigator.share({text:txt});closeSheet();break;}}catch(x){if(x&&x.name==='AbortError')break;}if(txt)copyText(txt,'Text kopiert – jetzt in der anderen App einfügen');else toast('Teilen geht in diesem Browser nicht – bitte in Chrome öffnen.');break;}
+  case 'mshare':{const m=M();if(!m)break;let txt=(trShown(cid,m)?trOf(m):m.text)||'';if(m.kind==='loc')txt=(txt?txt+'\n':'')+'https://www.google.com/maps/search/?api=1&query='+m.lat+','+m.lng;if(m.kind==='contact')txt=(txt?txt+'\n':'')+'Kontakt: '+(m.cn||'');if(NAT){let d=m.img||'',nm='Plapp Foto '+fmtD(m.t)+'.jpg';if(m.file){try{const q=await getFile(cid,m.id);d=q&&q.data||'';}catch(x){}nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+'.webm':gifName(m,d);}if(d)NAT.shareFile(nm,(d.match(/^data:([^;,]+)/)||[])[1]||'application/octet-stream',d.slice(d.indexOf(',')+1),txt);else NAT.shareText(txt);closeSheet();break;}try{if(m.file&&navigator.canShare){const fd=await getFile(cid,m.id);if(fd&&fd.data){const b=dataURLtoBlob(fd.data);const nm=m.kind==='doc'?(m.name||'Dokument'):m.kind==='audio'?'Plapp Sprachnachricht '+fmtD(m.t)+(b.type.includes('mp4')?'.m4a':'.webm'):gifName(m,fd.data);const f=new File([b],nm,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}}if(m.img&&navigator.canShare){const b=await (await fetch(m.img)).blob();const f=new File([b],'Plapp Foto '+fmtD(m.t)+'.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});closeSheet();break;}}if(navigator.share&&txt){await navigator.share({text:txt});closeSheet();break;}}catch(x){if(x&&x.name==='AbortError')break;}if(txt)copyText(txt,'Text kopiert – jetzt in der anderen App einfügen');else toast('Teilen geht in diesem Browser nicht – bitte in Chrome öffnen.');break;}
   case 'lateredit':{const l=laterList().find(x=>x.id===el.dataset.id);if(l)sheetLaterEdit(l);break;}
   case 'dolater':{const l=laterList().find(x=>x.id===editLaterId);const t=$('#tText').value.trim(),at=readTime();if(!l)return;if(!t){toast('Bitte Text eingeben');return;}if(!at){toast('Bitte Datum und Zeit wählen');return;}setSetting('later/'+l.id,{type:l.type,cid:l.cid,text:t,at:at,done:(l.type==='remind'&&at<=Date.now())?!!l.done:null});closeSheet();break;}
   case 'laterdel':{setSetting('later/'+el.dataset.id,null);closeSheet();break;}
