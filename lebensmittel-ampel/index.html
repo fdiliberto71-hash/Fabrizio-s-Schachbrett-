@@ -520,7 +520,7 @@ function zeige(farbe,wort,name,grund,knoepfe=[],kcal=''){
   $('wort').textContent=wort;$('name').textContent=name||'';$('grund').textContent=grund||'';
   $('extra').replaceChildren(...knoepfe.map(([t,f])=>{const b=document.createElement('button');b.className='k';b.textContent=t;b.onclick=f;return b}));
 }
-const kcalText=e=>typeof e.kcal==='number'&&e.kcal>=0&&e.kcal<=950?(portion(e)[0]<=30?anteil(e,portion(e)[0])+' kcal pro Portion ('+portion(e)[0]+(e.ml?' ml':' g')+'), ':'')+Math.round(e.kcal)+' kcal pro 100 '+(e.ml===null?'g/ml':e.ml?'ml':'g'):'Kalorien nicht bekannt';
+const kcalText=e=>typeof e.kcal==='number'&&e.kcal>=0&&e.kcal<=950?(portion(e)[0]<=30?anteil(e,portion(e)[0])+' kcal pro Portion ('+portion(e)[0]+(e.ml?'\u00a0ml':'\u00a0g')+'), ':'')+Math.round(e.kcal)+' kcal pro 100\u00a0'+(e.ml===null?'g/ml':e.ml?'ml':'g'):'Kalorien nicht bekannt';
 const warten=t=>{aktiv=null;zeige('warten','Prüfe …','',t)};
 function zeigeEintrag(e,oben){aktiv=e;zeige(e.farbe,WORT[e.farbe],heisst(e),e.grund,[...(ladenVon(e)?e.laden===undefined&&!ausName(e)?[['Laden ändern',laden]]:[]:[['Laden',laden]]),['Ändern',aendern],['Fertig',()=>{lauf++;start()}]],kcalText(e));if(oben)scrollTo(0,0)}
 // Laden: von Hand gewählt, sonst an der Eigenmarke im Namen erkannt; '' heisst bewusst keiner
