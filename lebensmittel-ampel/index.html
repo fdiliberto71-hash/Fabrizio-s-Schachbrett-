@@ -632,7 +632,7 @@ function malHilf(m){
   const zurueck=()=>{mahl.posten=vorher;vorher=null;mahlSichern();malMahl();if($('dErl').open)malErlaubt()};
   if(!p.warum.length){if(vorher)b.replaceChildren(el('h3','Mengen angepasst'),el('p','Jetzt passt es.'),knopf('Rückgängig',zurueck));else b.replaceChildren();return}
   const aus=[el('h3',p.neu.length?'So wird es besser':m.gegessen?'Das war heute zu viel':'Das ist zu viel'),el('p',p.warum.join(' '))];
-  if(p.neu.length){const u=el('ul');u.append(...p.neu.map(x=>{const li=el('li');li.append(el('span',kurz(x.e)),el('b',x.g?x.g+' statt '+x.p.g+(x.e.ml?' ml':' g')+(istEi(x.e)?x.g>=50&&x.g%50===0?' (etwa '+x.g/50+(x.g===50?' Ei)':' Eier)'):'':trocken(x.e)?' ungekocht':''):'heute weglassen'));return li}));aus.push(u);
+  if(p.neu.length){const u=el('ul');u.append(...p.neu.map(x=>{const li=el('li');li.append(el('span',kurz(x.e)+(!x.g?'':istEi(x.e)&&x.g%50===0?' (etwa '+x.g/50+(x.g===50?' Ei)':' Eier)'):trocken(x.e)?' (ungekocht)':'')),el('b',x.g?x.g+' statt '+x.p.g+(x.e.ml?' ml':' g'):'heute weglassen'));return li}));aus.push(u);
     if(p.bleibt.length)aus.push(el('p','Nicht reduzieren: '+p.bleibt.slice(0,3).map(x=>kurz(x.e)+(reich(x.e)?' (Eiweiss)':'')).join(', ')+'.'))}
   if(p.offen.length)aus.push(el('p',(p.neu.length?m.gegessen?'Ganz reicht das nicht, weil du heute schon viel davon gegessen hast. ':'Ganz reicht das nicht. ':'Das ist kein Unglück. ')+p.offen.slice(0,2).map(i=>REST[i]).join(' ')));
   if(p.neu.length)aus.push(knopf('Mengen so anpassen',()=>{vorher=mahl.posten.map(x=>({...x}));for(const x of p.neu){const y=mahl.posten.find(y=>y.id===x.p.id);if(y)y.g=x.g}mahl.posten=mahl.posten.filter(x=>x.g>0);mahlSichern();malMahl();if($('dErl').open)malErlaubt();$('dMahl').scrollTop=0},true));
