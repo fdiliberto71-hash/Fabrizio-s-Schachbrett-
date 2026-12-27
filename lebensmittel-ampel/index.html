@@ -783,9 +783,11 @@ function erklaer(x,z,tag,e,p){
   if(x.kcal!==null&&x.kcal/tag>=.35)acht.push('Viele Kalorien, '+Math.round(x.kcal/tag*100)+' % vom Tag.');
   if(!viel.length&&x.farbe!=='gruen'){const s=/^Nutri-Score ([A-E])/.exec(x.grund);acht.push((s?'Nutri-Score '+s[1]:x.grund&&x.grund.length>3?x.grund.replace(/\.$/,''):x.farbe==='rot'?'Rote Ampel':'Gelbe Ampel')+', darum nur '+(x.farbe==='rot'?'selten':'ab und zu')+'.')}
   if(viel.length&&u.k){const r=/Besser .*$/.exec(u.t);if(r)acht.push(r[0])}
+  if(a==='wurst')acht.push('Wurst und Schinken sind verarbeitet und oft salzig, darum besser nicht jeden Tag.');
+  if(!gut.length&&!acht.length&&x.n)gut.push('in dieser Menge ist nichts zu viel');
   if(!x.n)acht.push('Die Nährwerte fehlen, darum weiss die App hier nicht alles.');
   const m=[];if(p)m.push(p.von>p.g&&!p.fest?'von '+p.von+' auf '+p.g+e2+' verkleinert, damit dein Tag passt':p.fest?'von dir gewählt':'übliche Portion');else m.push('schon gegessen');
-  if(e&&p&&trocken(e))m.push('ungekocht gewogen');if(x.kcal!==null)m.push(x.kcal+' kcal, '+Math.max(x.kcal?1:0,Math.round(x.kcal/tag*100))+' % vom Tag');
+  if(e&&p&&trocken(e))m.push('ungekocht gewogen');if(x.kcal!==null)m.push(x.kcal+' kcal, '+(x.kcal/tag<.01?'unter 1':Math.round(x.kcal/tag*100))+' % vom Tag');
   return{k:u.k,gut,acht,menge:m.join(', ')}}
 // Einfaches Rezept aus genau diesen Artikeln, geht auch ohne Netz
 function kochen(l){
@@ -793,7 +795,7 @@ function kochen(l){
   const hat=(...a)=>a.some(k=>b[k]),und=v=>v.length<2?v.join(''):v.slice(0,-1).join(', ')+' und '+v[v.length-1],
     L=(...a)=>und(a.flatMap(k=>b[k]||[]).map(x=>mengeText(x.e,x.p.g))),N=(...a)=>a.flatMap(k=>b[k]||[]).map(x=>istEi(x.e)?'Ei':kurz(x.e).trim()),z=(...a)=>a.reduce((s,k)=>s+(b[k]||[]).length,0),s=[];
   let titel='',min=5;
-  const pfanne=hat('gemuese','fleisch','fisch','ersatz','kartoffel','staerkefertig')||hat('huelse')&&!hat('brot')||hat('staerke')&&hat('ei','wurst','huelse')||hat('ei')&&!hat('brot','staerke'),fett=()=>hat('fett')?'Erhitze '+L('fett')+' in der Pfanne auf mittlerer Stufe.':'Nimm eine beschichtete Pfanne auf mittlerer Stufe. Öl brauchst du keines, gib 2 Esslöffel Wasser hinein.',wuerze=()=>{if(hat('gewuerz','sauce'))s.push('Würze mit '+L('gewuerz','sauce')+'. Salz ist nicht nötig, nimm lieber Pfeffer.');else s.push('Würze mit Pfeffer oder Kräutern statt Salz.')};
+  const pfanne=hat('gemuese','fleisch','fisch','ersatz','kartoffel','staerkefertig')||hat('huelse')&&!hat('brot')||hat('staerke')&&hat('ei','wurst','huelse')||hat('ei')&&!hat('brot','staerke'),fett=()=>hat('fett')?'Erhitze '+L('fett')+' in der Pfanne auf mittlerer Stufe.':'Stelle eine beschichtete Pfanne auf mittlere Stufe. Öl brauchst du keines'+(hat('gemuese','fleisch','fisch','ersatz','huelse','kartoffel','staerke','staerkefertig')?', gib 2 Esslöffel Wasser hinein, falls etwas anklebt.':'.'),wuerze=()=>{if(hat('gewuerz','sauce'))s.push('Würze mit '+L('gewuerz','sauce')+'. Salz ist nicht nötig, nimm lieber Pfeffer.');else s.push('Würze mit Pfeffer oder Kräutern statt Salz.')};
   if(hat('staerke')){s.push('Koche '+L('staerke')+' ohne Salz in Wasser, so lange wie auf der Packung steht. Danach abgiessen.');min+=15}
   if(pfanne){
     titel=hat('ei')&&l.length-z('gewuerz','fett','dessert','getraenk','frucht','nuss','sauce','ei')===0?'Rührei':'Pfanne mit '+und(N('staerke','staerkefertig','kartoffel','fleisch','fisch','ersatz','wurst','huelse','gemuese','ei').slice(0,3));min+=10;
@@ -802,7 +804,7 @@ function kochen(l){
     if(hat('gemuese'))s.push('Wasche und schneide '+L('gemuese')+'.');
     s.push(fett());
     if(hat('fleisch')){s.push('Schneide '+L('fleisch')+' in Streifen. Brate das Fleisch 6 bis 8 Minuten, bis es innen nicht mehr rosa ist.');min+=8}
-    if(hat('fisch')){s.push('Brate '+L('fisch')+' 3 bis 4 Minuten pro Seite, bis innen nichts mehr glasig ist.');min+=8}
+    if(hat('fisch')){s.push('Brate '+L('fisch')+' 3 bis 4 Minuten pro Seite, bis innen nichts mehr glasig ist. Lege ihn dann auf einen Teller.');min+=8}
     if(hat('ersatz')){s.push('Brate '+L('ersatz')+' so lange, wie auf der Packung steht.');min+=6}
     if(hat('wurst'))s.push('Schneide '+L('wurst')+' klein und brate es 2 bis 3 Minuten mit. Rohe Wurst ganz durchbraten.');
     if(hat('gemuese')){s.push('Gib das Gemüse dazu und brate alles 5 bis 8 Minuten.');min+=6}
@@ -812,7 +814,7 @@ function kochen(l){
     if(hat('ei'))s.push('Verquirle '+L('ei')+', giesse '+((b.ei[0].p.g===50&&b.ei.length===1)?'es':'sie')+' in die Pfanne und rühre 2 bis 3 Minuten, bis alles fest ist.');
     if(hat('fischfertig'))s.push('Verteile '+L('fischfertig')+' darüber.');
     wuerze();if(hat('kaese','milch'))s.push('Nimm die Pfanne vom Herd und verteile '+L('kaese','milch')+' darüber.');
-    if(hat('salat'))s.push('Wasche '+L('salat')+' und serviere es frisch dazu.');if(hat('brot'))s.push('Iss '+L('brot')+' dazu.');
+    if(hat('fisch')&&l.length>z('fisch','fett','gewuerz','sauce','dessert','getraenk','frucht','nuss'))s.push('Lege den Fisch zum Schluss wieder dazu.');if(hat('salat'))s.push('Wasche '+L('salat')+' und serviere es frisch dazu.');if(hat('brot'))s.push('Iss '+L('brot')+' dazu.');
   }else if(hat('brot')){
     titel='Belegtes Brot'+(z('kaese','milch','wurst','fischfertig','ei','huelse')?' mit '+und(N('ei','wurst','fischfertig','kaese','milch','huelse').slice(0,2)):'');
     s.push('Schneide oder toaste '+L('brot')+'.');if(hat('ei')){s.push('Koche '+L('ei')+' 9 bis 10 Minuten hart, schäle und schneide sie in Scheiben.');min+=12}
