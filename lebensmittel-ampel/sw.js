@@ -1,5 +1,5 @@
 // Speichert die App in IndexedDB statt im Cache, weil das Schachbrett unter derselben Adresse beim Update fremde Caches löscht.
-const VERSION='v15',NAME='lebensmittel-ampel-'+VERSION,DATEIEN=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const VERSION='v16',NAME='lebensmittel-ampel-'+VERSION,DATEIEN=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const url=u=>new URL(u,self.registration.scope).href;
 const db=()=>new Promise((ok,nein)=>{const r=indexedDB.open('lebensmittel-ampel-app',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>nein(r.error)});
 const tu=async(art,f)=>{const d=await db();try{return await new Promise((ok,nein)=>{const t=d.transaction('d',art),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>nein(t.error||new Error('Speicher'))})}finally{d.close()}};
@@ -8,6 +8,8 @@ async function hole(u){
 }
 async function speichern(){
   const l=[];for(const u of DATEIEN)l.push([url(u),await hole(u)]);
+  // Nur speichern, wenn wirklich die neue Fassung gekommen ist
+  if(!new TextDecoder().decode(l[0][1].daten.slice(0,3000)).includes('content="'+VERSION+'"'))throw new Error('Der Server liefert noch die alte Version');
   try{await tu('readwrite',s=>{for(const[k,v]of l)s.put(v,VERSION+' '+k)})}
   catch(e){const c=await caches.open(NAME);for(const[k,v]of l)await c.put(k,new Response(v.daten,{headers:{'content-type':v.typ}}))}
 }
