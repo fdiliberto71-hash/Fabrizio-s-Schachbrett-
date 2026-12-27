@@ -1311,7 +1311,7 @@ async function datenLesen(t){
     const b=x.bilder&&x.bilder[id];if(b&&/^image\//.test(b.t)&&!await bildSetzen(id,new Blob([b64(b.b)],{type:b.t})))delete e.bild;eintraege.push(e);n++}
   const m=x.mahl||{};if(!mahl.ich&&m.ich){mahl.ich=m.ich;mahl.ziel=m.ziel||0}mahl.mengen={...m.mengen,...mahl.mengen};if(!mahl.posten.length&&Array.isArray(m.posten))mahl.posten=m.posten;if(!tagListe().length&&m.tag&&m.tag.d===heute()&&Array.isArray(m.tag.l))mahl.tag=m.tag;
   if(!KI&&/^[\w.-]{20,}$/.test(x.ki||'')){KI=x.ki;try{localStorage.setItem('lebensmittel-ampel-ki',KI)}catch(e){}}
-  sichern();mahlSichern();malListe();instZeig();nachholen();return n}
+  lerne();sichern();mahlSichern();malListe();instZeig();nachholen();return n}
 const einlesen=async t=>{if(!t)return;const n=await datenLesen(t).catch(()=>-1);for(const d of document.querySelectorAll('dialog[open]'))zu(d.id);scrollTo(0,0);instSag(n<0?'Das war keine Datei der Lebensmittel-Ampel.':n?n+(n===1?' Artikel':' Artikel')+' und deine Angaben sind übernommen.':'Alles war schon da.');if(n>=0)setTimeout(()=>{if(/übernommen|schon da/.test($('instT').textContent))instSag('')},8000)};
 window.ampelDaten=()=>{if(NAT)einlesen(NAT.nimm())};if(NAT)ampelDaten();
 $('iDat').onclick=()=>$('fDat').click();$('fDat').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(f)einlesen(await f.text().catch(()=>'x'))};
