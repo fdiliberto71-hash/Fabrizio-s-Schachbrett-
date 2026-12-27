@@ -83,7 +83,7 @@ h1{font-size:42px;line-height:1;margin:0 0 6px;font-weight:700}
 #erlMahl{margin-bottom:8px;padding:10px 16px 8px}#erlMahl small{display:none}#erlFuss #erlZu{margin:0}
 #mStand{border-radius:20px;padding:18px;background:#1b1e21;color:#fff;margin:8px 0 0;transition:background .25s}#mStand .zahl{display:block;font-size:52px;line-height:1;font-weight:700}
 #mStand.gruen{background:#0b7a3b}#mStand.gelb{background:#ffd21f;color:#17191b}#mStand.rot{background:#c4161c}#mStand.gelb .weg{background-color:#00000033}#mStand.gruen .weg,#mStand.rot .weg{background-color:#00000040}#mStand .weg i{background:#fff!important}#mStand.gelb .weg i{background:#17191b!important}
-#mHilf:not(:empty){border:3px solid #17191b;border-radius:20px;padding:16px;margin-top:12px}#mHilf h3,#dMahl h3{margin:0 0 6px;font-size:23px}#mHilf p{margin:0 0 8px}#mHilf ul{margin:0 0 10px;padding:0;list-style:none}#mHilf li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #17191b22}#mHilf li b{white-space:nowrap}
+#mHilf:not(:empty){border:3px solid #17191b;border-radius:20px;padding:16px;margin-top:12px}#mHilf h3,#dMahl h3{margin:0 0 6px;font-size:23px}#mHilf p{margin:0 0 8px}#mHilf ul{margin:0 0 10px;padding:0;list-style:none}#mHilf li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #17191b22}#mHilf li span{flex:1;min-width:0;overflow-wrap:anywhere}#mHilf li b{flex:none;max-width:60%;text-align:end}
 #dMahl section{margin-top:28px}#dMahl section:empty{display:none}
 #pBild img{width:100%;height:170px;object-fit:contain;display:block}#mUrt h4{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:17px}#mUrt ul{list-style:none;margin:0;padding:0 0 0 32px}#mUrt li{padding:6px 0;overflow-wrap:anywhere}#mUrt small,.urt{display:block;font-size:15px;line-height:1.35}
 .tipp{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#e9ecec}
@@ -520,7 +520,7 @@ function zeige(farbe,wort,name,grund,knoepfe=[],kcal=''){
   $('wort').textContent=wort;$('name').textContent=name||'';$('grund').textContent=grund||'';
   $('extra').replaceChildren(...knoepfe.map(([t,f])=>{const b=document.createElement('button');b.className='k';b.textContent=t;b.onclick=f;return b}));
 }
-const kcalText=e=>typeof e.kcal==='number'&&e.kcal>=0&&e.kcal<=950?Math.round(e.kcal)+' kcal pro 100 '+(e.ml===null?'g/ml':e.ml?'ml':'g'):'Kalorien nicht bekannt';
+const kcalText=e=>typeof e.kcal==='number'&&e.kcal>=0&&e.kcal<=950?(portion(e)[0]<=30?anteil(e,portion(e)[0])+' kcal pro Portion ('+portion(e)[0]+(e.ml?' ml':' g')+'), ':'')+Math.round(e.kcal)+' kcal pro 100 '+(e.ml===null?'g/ml':e.ml?'ml':'g'):'Kalorien nicht bekannt';
 const warten=t=>{aktiv=null;zeige('warten','Prüfe …','',t)};
 function zeigeEintrag(e,oben){aktiv=e;zeige(e.farbe,WORT[e.farbe],heisst(e),e.grund,[...(ladenVon(e)?e.laden===undefined&&!ausName(e)?[['Laden ändern',laden]]:[]:[['Laden',laden]]),['Ändern',aendern],['Fertig',()=>{lauf++;start()}]],kcalText(e));if(oben)scrollTo(0,0)}
 // Laden: von Hand gewählt, sonst an der Eigenmarke im Namen erkannt; '' heisst bewusst keiner
@@ -572,12 +572,12 @@ function malErlaubt(){
     if(e.bild)bildLesen(kennung(e)).then(u=>{if(u){const i=new Image();i.alt='';i.src=u;f.replaceWith(i)}});
     b.onclick=()=>{lauf++;gz=e;zeigeEintrag(e);$('gBild').replaceChildren();malGross();auf('dGross')};
     const h=document.createElement('div'),plus=document.createElement('button'),stand=()=>{const an=mahl.posten.some(p=>p.id===e.id);h.className='kachel'+(an?' drin':'');plus.textContent=an?'✓':'+';plus.setAttribute('aria-pressed',an);plus.setAttribute('aria-label',heisst(e)+' zur Mahlzeit')};
-    plus.className='plus';plus.onclick=()=>{const da=mahl.posten.some(p=>p.id===e.id);mahl.posten=da?mahl.posten.filter(p=>p.id!==e.id):[...mahl.posten,{id:e.id,g:mahl.mengen[e.id]||100}];mahlSichern();stand();malMahl()};stand();h.append(b,plus);return h}));
+    plus.className='plus';plus.onclick=()=>{const da=mahl.posten.some(p=>p.id===e.id);mahl.posten=da?mahl.posten.filter(p=>p.id!==e.id):[...mahl.posten,{id:e.id,g:mahl.mengen[e.id]||portion(e)[0]}];mahlSichern();stand();malMahl()};stand();h.append(b,plus);return h}));
 }
 /* ---------- Mahlzeit ---------- */
 const heute=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};let mahl;
 function mahlLesen(){let m={};try{m=JSON.parse(localStorage.getItem('lebensmittel-ampel-mahlzeit')||'{}')||{}}catch(e){}
-  mahl={ziel:m.ziel>=100&&m.ziel<=3000&&m.ziel!==600?m.ziel:0,posten:Array.isArray(m.posten)?m.posten.filter(p=>p&&p.id):[],mengen:m.mengen||{},ich:m.ich&&m.ich.kg?m.ich:null,tag:m.tag&&Array.isArray(m.tag.l)?m.tag:{d:heute(),l:[]}}}
+  mahl={ziel:m.ziel>=100&&m.ziel<=3000&&m.ziel!==600?m.ziel:0,posten:Array.isArray(m.posten)?m.posten.filter(p=>p&&p.id):[],mengen:m.mengen||{},ich:m.ich&&m.ich.kg?m.ich:null,por:m.por?1:0,tag:m.tag&&Array.isArray(m.tag.l)?m.tag:{d:heute(),l:[]}}}
 mahlLesen();
 const mahlSichern=()=>{try{localStorage.setItem('lebensmittel-ampel-mahlzeit',JSON.stringify(mahl))}catch(e){$('mText').textContent='Speichern ging nicht, der Speicher ist voll.'}};
 const kcalOk=e=>typeof e.kcal==='number'&&e.kcal>=0&&e.kcal<=950,anteil=(e,g)=>Math.round(e.kcal*g/100);
@@ -592,7 +592,7 @@ function mahlStand(){const l=mahl.posten.map(p=>({p,e:eintraege.find(e=>e.id===p
   const z=mahlZiel(),t=tagWerte(mahl.ich),gegessen=tagListe().reduce((s,x)=>s+x.kcal,0),tag=gegessen+summe,sm=k.length?stufe(summe,z,z*1.25):0,st=t&&tag?stufe(tag,t.ziel,t.verbrauch):0;
   return{l,summe,ohne,z,t,gegessen,tag,sm,st,farbe:STUFE[Math.max(sm,st)]}}
 function malStand(){
-  const m=mahlStand(),n=m.l.length,frei=m.t.ziel-m.tag,anteilTag=Math.min(100,m.tag/m.t.ziel*100)+'%';
+  portionenNeu();  const m=mahlStand(),n=m.l.length,frei=m.t.ziel-m.tag,anteilTag=Math.min(100,m.tag/m.t.ziel*100)+'%';
   for(const i of['bMahl','erlMahl']){const b=$(i),k=b.querySelector('.weg i');b.querySelector('span').textContent=n?'Meine Mahlzeit ('+n+')':'Heute';b.querySelector('b').textContent=n?m.summe+' kcal':m.gegessen+' kcal';k.className=m.farbe;k.style.width=anteilTag;
     b.querySelector('small').textContent=(n?'Heute damit '+m.tag+' von ':'von ')+m.t.ziel+' kcal, '+(frei>=0?'noch '+frei+' frei':-frei+' zu viel')}
   $('mStand').className=m.farbe;$('mSumme').textContent=(n?m.summe:m.gegessen)+' kcal';$('mBalken').style.width=anteilTag;const d=Math.abs(m.z-m.summe);
@@ -600,15 +600,69 @@ function malStand(){
   $('mTag').textContent='Heute '+m.tag+' von '+m.t.ziel+' kcal, '+(m.st<2?'noch '+frei+' frei':-frei+' zu viel'+(m.st===3?'. Das ist mehr, als du verbrauchst ('+m.t.verbrauch+'), davon nimmst du auf Dauer zu':''));
   $('mLeer').hidden=!n;$('mGeg').hidden=!n;$('mOrig').hidden=!mahl.ziel;malNw(m);malUrteil(m);malHilf(m);$('mIch').textContent=mahl.ich?'Meine Angaben ('+String(mahl.ich.kg).replace('.',',')+' kg)':'Tagesziel ändern';return m}
 const kurz=e=>ohneLaden(e).split(',')[0];
-// Kleinste Portion, die man wirklich kocht oder isst; darunter schlägt die App nie etwas vor
-const istEi=e=>/(^|[^a-zäöü])(ei|eier|eggs?|huevos?|uova|œufs?|oeufs?)(?![a-zäöü])/i.test(ohneLaden(e))&&e.kcal>=110&&e.kcal<=180;
-const trocken=e=>e.kcal>=300&&e.kcal<=400&&/spätzle|spaetzle|nudel|pasta|spaghett|penne|fusilli|rigatoni|tagliatelle|makkaroni|maccheroni|macaroni|farfalle|linguine|hörnli|teigwaren|(^|[^a-zäöü])(reis|rice|riso|arroz)(?![a-zäöü])|couscous|bulgur|polenta|quinoa|linsen|lentil|lentej|lenticchi|kichererbsen/i.test(ohneLaden(e));
-function minPortion(e){const n=e.n||[],f=n[0]||0,z=n[2]||0,s=n[3]||0,k=kcalOk(e)?e.kcal:0;
-  return istEi(e)?50:f>=60||s>=8||k>=600?10:s>=1.8&&typeof n[4]==='number'&&n[4]<5&&k<250?20:e.ml?100:f>=20||z>=35?30:k>=200?50:k&&k<50&&f<2&&z<=10&&s<1?3000:80}
+// Übliche Portion, kleinste sinnvolle Portion und Schritt je Lebensmittel (g oder ml), nach Name und Nährwerten
+// Bei gescannten Artikeln zählt nur der Name vor dem Komma, danach steht die Marke
+const artName=e=>e.ean?ohneLaden(e).split(',')[0]:ohneLaden(e);
+const istEi=e=>/(^|[^a-zäöü])(ei|eier|eggs?|huevos?|uova|œufs?|oeufs?)(?![a-zäöü])/i.test(artName(e))&&e.kcal>=110&&e.kcal<=180;
+const trocken=e=>e.kcal>=300&&e.kcal<=400&&!/mehl|waffel|snack|chips|cracker|flour|farin|harina/i.test(artName(e))&&/spätzle|spaetzle|nudel|noodle|pasta|spaghett|penne|fusilli|rigatoni|tagliatelle|makkaroni|maccheroni|macaroni|farfalle|linguine|hörnli|teigwaren|fideos|vermicelli|(^|[^a-zäöü])(reis|rice|riso|riz|arroz)(?![a-zäöü])|wildreis|couscous|bulgur|polenta|quinoa|amaranth|hirse|weichweizen|khorasan|linsen|lentil|lentej|lenticchi|kichererbsen|garbanzo|ceci/i.test(artName(e));
+const KRAUT='pfeffer|paprika|chili|peperoncin|cayenne|curry|kurkuma|curcuma|kreuzkümmel|cumin|comino|kümmel|koriander|kardamom|zimt|cannell?a|canela|cinnamon|nelke|ingwer|ginger|zenzero|gingembre|vanille(?:schote|extrakt)|bockshorn|fenchelsamen|anis|piment|wacholder|senfkörner|sumach|masala|hanout|gewürz|gewurz|zatar|zaatar|knoblauch|garlic|aglio|basili|albahaca|petersilie|peterli|oregano|origan|majoran|thymian|thyme|timo|tomillo|rosmarin|rosemary|romero|salbei|minze|dill|estragon|bohnenkraut|kräuter der|kräutersalz|muskat|lorbeer|safran|azafr|schnittlauch|kerbel|liebstöckel|bärlauch|zitronengras|meerrettich|wasabi|zwiebelpulver|röstzwiebel|onion powder|spice|spezie|especia|épice|pepper|poivre|pepe nero|pimienta|streuwürze|aromat(?!isiert)|kresse';
+const KRAUTRE=new RegExp(KRAUT,'i'),KEINKRAUT=/sauce|soss|soße|salsa|suppe|wurst|salami|käse|cheese|chips|keks|kuchen|brot|joghurt|risotto|reis|nudel|pasta|poulet|huhn|hühnchen|hähnchen|fleisch|fisch|lachs|tofu|hummus|aufstrich|butter|öl|oil|salat|tee|drink|linsen|bohnen|nüss|nuss|mandel|cracker|snack|gericht|eintopf|con carne|gurke|tikka|rot|grün|peperoni/i;
+function portion(e){
+  const t=artName(e).toLowerCase(),h=re=>re.test(t),n=e.n||[],f=n[0]||0,z=n[2]||0,s=n[3]||0,p=n[4]||0,k=kcalOk(e)?e.kcal:0,gr=(e.orig&&e.orig.grund)||e.grund||'',NIE=3000;
+  if(istEi(e))return[100,50,50];
+  if(h(/kaugummi|chewing/))return[3,1,1];
+  if(h(/protein.?pulver|whey|protein powder|eiweisspulver/)&&k>=250)return[30,15,5];
+  if(h(/milch$|^leche|^latte|^lait|^milk|milk$/)&&!e.ml&&k<80&&!h(/kokos/))return[200,100,50];
+  if(/^Gewürz/.test(gr)||h(/pulver|getrocknet|gemahlen/)&&KRAUTRE.test(t)&&k>=150||KRAUTRE.test(t)&&k>=200&&!KEINKRAUT.test(t))return k&&k<150?[5,2,1]:[2,1,1];
+  if(s>=30||k<100&&!e.ml&&h(/(^|[\s,])(\S*salz|sel|sale|sal|salt)($|[\s,])/)&&!h(/ohne salz|mit salz|butter|nüss|nuss/))return[1,1,1];
+  if(h(/gelatine|backpulver|natron|trockenhefe|hefeflocken|vanill\S*zucker|vanilleextrakt|agar|backdekor|lorbeer|stevia|^süssstoff/)||h(/kaffee|coffee|café|caffè|cappuccino|kakao|cacao/)&&h(/pulver|löslich|instant|soluble|powder/)&&k>=150&&z<60)return h(/kakao|cacao|cappuccino|milch/)?[10,5,5]:[5,2,1];
+  if(h(/algen|wakame|nori/)&&k>=100)return[5,2,1];
+  if(h(/bouillon|brühwürfel|brühe.*pulver|maggi$|flüssigwürze|streuwürze|aromat(?!isiert)/)&&!h(/suppe/)&&(s>=5||k>=100||!k))return[5,2,1];
+  if(h(/mohn|sesam(?!öl)|leinsamen|chiasamen|kokosraspel|kokosflocken|flohsamen/)&&k>=350&&!h(/brot|riegel|keks|paste|cracker/))return[10,5,5];
+  if(h(/nüss|nuss|nuts?\b|mandel|pistazie|pinienkern|kürbiskern|sonnenblumenkern|noix|noci|nocciol|almendr|cacahuet|pistac/)&&f>=40&&!h(/öl|butter|mus\b|creme|paste|aufstrich/))return[30,20,5];
+  if(h(/schalotte/))return[20,10,5];
+  if(h(/kokosmilch|coconut milk/))return[80,40,10];
+  if(!h(/sandwich|burger$|salat$/)&&(f>=55||h(/erdnussbutter|peanut butter|nussmus|mandelmus|erdnussmus/)||h(/öle?$|^öl|\boil\b|olio |aceite|huile|margarine|halbfett|^butter\b|fettarme butter/)&&f>=35||h(/mayonn|aioli|béarnaise|burgersauc|tahini/)))return h(/mayonn|aioli|béarnaise|burgersauc|erdnussbutter|peanut butter|mus$|tahini|leber/)?[20,10,5]:[10,5,5];
+  if(s>=8||h(/sojasauce|soja sauce|soy sauce|fischsauce|teriyaki|miso(?!-suppe)|worcester|tabasco/)&&!h(/suppe|gericht/))return[10,5,5];
+  if(h(/essig|balsamico|vinaigre|vinegar|aceto|vinagre/)&&!h(/gurke|chips/))return[10,5,5];
+  if(h(/^zitronen?(,|$)|^limetten?(,|$)|^lemon$|^lime$/)&&k<45)return[20,10,5];
+  if(KRAUTRE.test(t)&&k<150&&!e.ml&&!KEINKRAUT.test(t)&&!h(/paprika|tomate/))return[5,2,1];
+  if(h(/senf(?!l)|mustard|moutarde|mostaz|ketchup|barbecue|harissa|austernsauce|kapern|sambal|sriracha|süsssaure|tomatenmark|hefe\b/)&&!h(/hering|ei |gurke/))return[20,10,5];
+  if(h(/konfitüre|marmelade|\bhonig\b(?!-)|honey|\bmiel\b|miele|mermelada|marmellata|confiture|\bsirup\b(?!$)|ahornsirup|agavendick|zucker$|^zucker|rohrzucker|\bsugar\b|dulce de leche|maronenkrem|nutella|schokoladenaufstrich|schokoladensauce|nuss-nougat/)&&!h(/ohne zucker|kaugummi|keks|joghurt|in sirup|früchte|getränk/)&&z>=12)return[20,10,5];
+  if(h(/pesto|tapenade|salatsoss|salatsauce|dressing|vinaigrette|hefeaufstrich/))return[30,15,5];
+  if(h(/oliven/)&&!h(/öl|brot|sauce/))return[30,20,5];
+  if(e.ml&&z>=50)return[20,10,5];
+  if(e.ml||h(/^(kaffee|espresso|tee|entkoffeinierter|instantkaffee|zuckerfreier cappuccino|instant-chicorée|milchmischgetränk)/)&&k<60)return k>=200?[40,20,10]:h(/wein|vino|vin |wine|prosecco|sekt|champagn/)&&k>=50?[100,100,50]:h(/bier|beer|cerveza|birra|stout/)?[330,200,50]:h(/espresso/)?[40,NIE,10]:k<=8?[200,NIE,50]:[200,100,50];
+  if(h(/suppe|soup|gazpacho|minestrone|zuppa|sopa/)&&!h(/würfel|pulver/)&&k<150)return[300,150,50];
+  if(h(/pizza|pizzen|lasagn|cannelloni|paella|carbonara|bolognese-nudel|nudelaufl|auflauf|chili con|moussaka|risotto|hühnchencurry|curry mit|gericht|ravioli|gefüllte nudeln|gnocchi|eintopf|würstchen mit linsen|burrito|taboul|kartoffelpüree|salate$|reissalat|nudelsalat|ratatouille|gefülltes gemüse/)&&!h(/teig|blattsalat/)&&k<300)return[250,120,10];
+  if(h(/sandwich|(^|\s|ham|fisch|cheese|veggie|chicken)burger(?!sauc)|kebab|döner|hot.?dog|wrap(?!s$)|quiche|flammkuchen|gemüsekuchen|schinkencroissant|käse-croissant|vol-au-vent|blätterteiggericht/)&&!h(/brötchen/)&&k<400)return[180,90,10];
+  if(trocken(e))return[80,50,10];
+  if(h(/paniermehl|stärke|maizena|weizenkeim|kleie|mehl(?!korn)|flour|farina|farine|harina/)&&k>=250)return[30,10,10];
+  if(h(/haferflock|flocken|müsli(?!rieg)|muesli|granola|cerealien|cereal|cornflakes|getreidepulver|^hafer/)&&k>=300)return[50,30,10];
+  if(h(/griess|^dinkel|weizen,|soja$|sojaprotein|shiitake/)&&k>=300)return h(/shiitake/)?[10,5,5]:[80,50,10];
+  if(h(/avocado(?!öl)/)&&k>=100)return[80,40,10];
+  if(h(/bratwurst|wienerli|frankfurt|cervelat|würstchen|merguez|^würste|geflügelwürste|blutwurst/)&&k>=150)return[100,50,10];
+  if(h(/trocken|getrocknet|rosinen|datteln|dörr|kandiert|orangeat|cranberr/)&&z>=30)return[30,20,5];
+  if(h(/croissant|gipfeli|brioche|zopf|muffin|donut|madeleine|schokoladenbrötchen|milchbrötchen|apfeltasche|viennoiserie|rosinenbrot|chouquette|eclair|windbeutel|schweinsohr/)&&k>=200)return[50,30,10];
+  if(h(/kuchen|torte|törtchen|brownie|tiramis|kouign|weihnachtsbaumstamm|crêpe|cake/)&&k>=200)return[80,40,10];
+  if(h(/glace|speiseeis|sorbet|eis am stiel|ice cream|gelato|helado|wassereis/))return[80,50,10];
+  if(z>=35||k>=380&&p<15||h(/chips|popcorn|salzstange|cracker|zwieb[aä]ck|gepufft|waffeln?\b|keks|biscuit|guetzli|riegel|croûton|brotstange|gebäck$/)&&k>=300)return[30,20,5];
+  if(s>=3&&p>=17&&k<300&&!h(/lachs|hering|rollmops/)||h(/rohschinken|bündnerfleisch|salami|trockenwurst|chorizo|pancetta|speck|mortadella|coppa|prosciutto|jamón|knoblauchwurst|schinkenwurst/))return[40,20,10];
+  if(h(/schmelzkäse|käse|cheese|fromage|formaggio|queso|gruy|emment|parmesan|parmigiano|pecorino|manchego|sbrinz|appenzeller|tilsiter|brie|camembert|gouda|edamer|cheddar|feta|gorgonzola|roquefort|bleu|comté|reblochon|tomme|münster|livarot|provolone|mimolette|morbier|grana|maasdamer|raclette|nectaire|carre de|pont-l|mascarpone/)&&k>=200)return h(/raclette/)?[150,80,10]:[40,30,10];
+  if(h(/rahm|sahne|crème|panna\b|nata\b/)&&f>=10)return[30,15,5];
+  if(h(/rillett|terrin|pastete|leberwurst|leberwürste|gänseleber|fleischaufstrich|hummus/))return[40,20,10];
+  if(k>=200&&k<=340&&h(/brot|bread|pain|pane\b|\bpan\b|baguette|toast|bagel|brötchen|wraps|pumpernickel/))return[100,50,10];
+  if(h(/kopfsalat|blattsalat|nüsslisalat|rucola|eisbergsalat|chicorée|endivien|löwenzahn|feldsalat/)&&k<50)return[50,NIE,10];
+  if(h(/quark|joghurt|yogh?urt|yaourt|skyr|kefir|hüttenkäse|cottage|dessert|pudding|creme\b|kompott/)&&k<200)return[150,80,10];
+  if(h(/sauce|soss|soße|salsa|béchamel/)&&k<250)return[80,40,10];
+  if(h(/gekocht|kartoffel|pommes|röst|tortilla/)&&h(/reis|nudel|pasta|kartoffel|polenta|quinoa|pommes|röst/)&&k<270)return[180,80,10];
+  if(k&&k<50&&f<2&&z<=11&&s<1.5)return[150,NIE,10];
+  if(k>=200)return[100,50,10];
+  return[k&&k<100?150:120,80,10]}
 const reich=e=>!!e.n&&e.n[4]>=8&&!(kcalOk(e)&&e.n[4]*400<e.kcal*25),rang2=(x,wert)=>wert(x.e)*x.g*(reich(x.e)?.35:1);
 // Verteilt das Weniger auf alle: immer dort einen Schritt, wo gerade am meisten herkommt, Eiweissreiches zuletzt
 function senke(q,gr){const ue=l=>q.reduce((s,x)=>{const v=l.w(x.e)*x.g/100;return s+(l.i===5?Math.round(v):v)},0)-l.max;
-  for(let i=0;i<5000;i++){let ging=false;for(const l of gr){if(ue(l)<=.05)continue;const x=q.filter(x=>l.w(x.e)>0&&x.g>x.min).sort((a,b)=>rang2(b,l.w)-rang2(a,l.w))[0];if(!x)continue;const st=istEi(x.e)?50:10;x.g=Math.max(x.min,Math.ceil(x.g/st)*st-st);ging=true;break}if(!ging)break}
+  for(let i=0;i<5000;i++){let ging=false;for(const l of gr){if(ue(l)<=.05)continue;const x=q.filter(x=>l.w(x.e)>0&&x.g>x.min).sort((a,b)=>rang2(b,l.w)-rang2(a,l.w))[0];if(!x)continue;x.g=Math.max(x.min,Math.ceil(x.g/x.st)*x.st-x.st);ging=true;break}if(!ging)break}
   return gr.reduce((s,l)=>s+Math.max(0,ue(l)-.05)/l.max,0)}
 function plan(m){
   const z=nwZiel(m.t),l=tagListe(),warum=[],offen=[],gr=[],kc=e=>kcalOk(e)?e.kcal:0,mz=m.summe-m.z,tz=m.tag-m.t.ziel,frei=m.t.ziel-m.gegessen;
@@ -616,7 +670,7 @@ function plan(m){
   if(frei>0)gr.push({i:5,w:kc,max:Math.min(m.z,frei)});else{gr.push({i:5,w:kc,max:m.z});if(tz>0)offen.push(5)}
   for(let i=0;i<4;i++){const w=e=>e.n&&typeof e.n[i]==='number'?e.n[i]:0,weg=l.reduce((s,x)=>s+(x.n?x.n[i]:0),0),vor=weg+m.l.reduce((s,x)=>s+w(x.e)*x.p.g/100,0);
     if(vor>z[i])warum.push('Zu viel '+NAME[i]+' für heute ('+komma(vor)+' statt '+z[i]+' g).');if(z[i]-weg>0)gr.push({i,w,max:z[i]-weg});else if(vor>z[i])offen.push(i)}
-  const mach=aus=>{const q=m.l.map(x=>({...x,g:aus.has(x.p.id)?0:x.p.g,min:aus.has(x.p.id)?0:Math.min(minPortion(x.e),x.p.g)}));return{q,rest:senke(q,gr),aus}};
+  const mach=aus=>{const q=m.l.map(x=>{const[,mi,st]=portion(x.e),w=aus.has(x.p.id);return{...x,st,g:w?0:x.p.g,min:w?0:Math.min(mi,x.p.g)}});return{q,rest:senke(q,gr),aus}};
   let b=mach(new Set());
   // Reicht es mit vernünftigen Portionen nicht, lieber einen Artikel ganz weglassen
   if(warum.length)while(b.rest>1e-6&&m.l.length-b.aus.size>1){const v=m.l.filter(x=>!b.aus.has(x.p.id)).map(x=>({x,...mach(new Set([...b.aus,x.p.id]))})),
@@ -663,7 +717,7 @@ function malNw(m){
   p.textContent='Tippe auf eine Zeile für die Erklärung.'+(fehlt.length?' «mind.» heisst, dass bei '+[...new Set(fehlt)].join(', ')+' Werte fehlen. Trage sie unter «Ändern» nach.':'');$('mNw').replaceChildren(h,...zeilen,p)}
 // Was war gut, was weniger: Ampelfarbe des Artikels und wie viel vom Tag die gegessene Menge ausmacht
 const ANTEIL=['Fett','gesättigte Fette','Zucker','Salz'];
-const teilVon=(e,g)=>({id:e.id,min:minPortion(e),name:ohneLaden(e),farbe:e.farbe,grund:e.farbe===e.orig.farbe?e.orig.grund||'':'',g,ml:!!e.ml,roh:e.quelle==='basis'&&!e.ml,kcal:kcalOk(e)?anteil(e,g):null,n:e.n?e.n.map(v=>typeof v==='number'?v*g/100:null):null});
+const teilVon=(e,g)=>({id:e.id,min:portion(e)[1],name:ohneLaden(e),farbe:e.farbe,grund:e.farbe===e.orig.farbe?e.orig.grund||'':'',g,ml:!!e.ml,roh:e.quelle==='basis'&&!e.ml,kcal:kcalOk(e)?anteil(e,g):null,n:e.n?e.n.map(v=>typeof v==='number'?v*g/100:null):null});
 function urteil(x,z,tag){
   const a=[],pro=x.n&&x.n[4]>=z[4]*.15?'viel Eiweiss ('+komma(x.n[4])+' g)':'';
   if(x.n)for(let i=0;i<4;i++)if(typeof x.n[i]==='number'&&!(i===2&&x.roh&&x.farbe==='gruen'))a.push([x.n[i]/z[i],ANTEIL[i]]); // Zucker in ganzen Früchten zählt hier nicht
@@ -685,16 +739,17 @@ function malUrteil(m){
     const p=document.createElement('p');p.className='tipp';p.textContent='Tipp für heute: Es sind noch '+rest+' kcal frei, und es fehlen '+Math.round(fehlt)+' g Eiweiss.'+(w.length?' Gut passt: '+w.join(', ')+'.':' Gut passen Poulet, Fisch, Eier oder Magerquark.');aus.push(p)}
   $('mUrt').replaceChildren(...aus)}
 function malHeute(){const l=tagListe();$('mTagW').hidden=!l.length;$('mHeute').replaceChildren(...l.map(x=>{const li=document.createElement('li'),n=document.createElement('span'),k=document.createElement('b'),b=document.createElement('button');n.textContent=x.zeit+' '+x.was;k.textContent=x.kcal+' kcal';b.type='button';b.textContent='×';b.setAttribute('aria-label',x.zeit+' '+x.was+' löschen');b.onclick=()=>{mahl.tag.l=mahl.tag.l.filter(y=>y!==x);mahlSichern();malMahl()};li.append(n,k,b);return li}))}
+function portionenNeu(){if(mahl.por)return;for(const e of eintraege){const[n,mi]=portion(e),alt=g=>g===100||g<Math.min(mi,n);if(e.id in mahl.mengen&&alt(mahl.mengen[e.id]))delete mahl.mengen[e.id];for(const p of mahl.posten)if(p.id===e.id&&alt(p.g))p.g=n}mahl.por=1;mahlSichern()}
 function malMahl(){
-  const m=malStand();malHeute();if(document.activeElement!==$('mZiel'))$('mZiel').value=m.z;
+  portionenNeu();  const m=malStand();malHeute();if(document.activeElement!==$('mZiel'))$('mZiel').value=m.z;
   $('mListe').replaceChildren(...m.l.map(({p,e})=>{const li=document.createElement('li'),k=document.createElement('div'),z=document.createElement('div'),pt=document.createElement('i'),n=document.createElement('span'),c=document.createElement('b'),ein=document.createElement('input'),art=document.createElement('small');
     k.className='mKopf';z.className='mMenge';pt.className='p '+e.farbe;n.textContent=heisst(e);const zeig=()=>{c.textContent=kcalOk(e)?anteil(e,p.g)+' kcal':'?'};zeig();
     ein.inputMode='numeric';ein.maxLength=4;ein.value=p.g;ein.setAttribute('aria-label','Menge '+heisst(e));art.textContent=e.ml?'ml':'g';
     const ur=document.createElement('small'),urt=()=>{const u=urteil(teilVon(e,p.g),nwZiel(tagWerte(mahl.ich)),tagWerte(mahl.ich).ziel);pt.className='p '+['gruen','gelb','rot'][u.k];ur.textContent=['Gut. ','Ab und zu in Ordnung. ','Weniger gut. '][u.k]+u.t+(trocken(e)?(/\.$/.test(u.t)?'':'.')+' Ungekocht gewogen, gekocht wiegt es gut doppelt so viel.':'')};ur.className='urt';urt();
-    const setz=(g,tippt)=>{vorher=null;p.g=Math.min(3000,Math.max(0,g));mahl.mengen[e.id]=p.g||100;if(!tippt)ein.value=p.g;mahlSichern();zeig();urt();malStand()};
-    ein.oninput=()=>{const t=ein.value.replace(/\D/g,'');if(t!==ein.value)ein.value=t;setz(+t,true)};ein.onblur=()=>{if(!p.g)setz(100);else ein.value=p.g};ein.onfocus=()=>ein.select();
+    const por=portion(e),setz=(g,tippt)=>{vorher=null;p.g=Math.min(3000,Math.max(0,g));mahl.mengen[e.id]=p.g||por[0];if(!tippt)ein.value=p.g;mahlSichern();zeig();urt();malStand()};
+    ein.oninput=()=>{const t=ein.value.replace(/\D/g,'');if(t!==ein.value)ein.value=t;setz(+t,true)};ein.onblur=()=>{if(!p.g)setz(por[0]);else ein.value=p.g};ein.onfocus=()=>ein.select();
     const kn=(t,name,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',name+' '+heisst(e));b.onclick=f;return b};
-    k.append(pt,n,c);z.append(kn('−','Weniger',()=>setz(Math.max(10,p.g-10))),ein,art,kn('+','Mehr',()=>setz(p.g+10)),kn('×','Entfernen',()=>{mahl.posten=mahl.posten.filter(x=>x!==p);mahlSichern();malMahl();if($('dErl').open)malErlaubt()}));li.append(k,ur,z);return li}));
+    k.append(pt,n,c);z.append(kn('−','Weniger',()=>setz(Math.max(por[2],Math.ceil(p.g/por[2])*por[2]-por[2]))),ein,art,kn('+','Mehr',()=>setz(Math.floor(p.g/por[2])*por[2]+por[2])),kn('×','Entfernen',()=>{mahl.posten=mahl.posten.filter(x=>x!==p);mahlSichern();malMahl();if($('dErl').open)malErlaubt()}));li.append(k,ur,z);return li}));
 }
 function speichere(d){
   const alt=eintraege.find(e=>d.ean?e.ean===d.ean:d.quelle==='basis'&&e.quelle==='basis'&&e.orig.name===d.name);if(alt)eintraege=eintraege.filter(e=>e!==alt);
@@ -843,7 +898,7 @@ $('bNr').onclick=()=>{$('iNr').value='';$('iNr').oninput();auf('dNr')};
 $('iNr').oninput=()=>{
   const t=$('iNr').value,nur=/^[\d\s]+$/.test(t),l=nur?[]:suche(t);
   $('nrPruef').hidden=!nur;$('nrFehler').hidden=nur||l.length>0||t.trim().length<2;$('nrFehler').textContent='Nicht gefunden. Versuche ein anderes Wort.';
-  $('treffer').replaceChildren(...l.map(b=>{const li=document.createElement('li'),k=document.createElement('button'),p=document.createElement('i'),n=document.createElement('span'),c=document.createElement('small');k.type='button';p.className='p '+b.farbe;n.textContent=b.name;c.textContent=b.kcal==null?'':b.kcal+' kcal';k.setAttribute('aria-label',b.name+', '+FNAME[b.farbe]+', '+(b.kcal==null?'Kalorien nicht bekannt':b.kcal+' Kilokalorien'));k.append(p,n,c);
+  $('treffer').replaceChildren(...l.map(b=>{const li=document.createElement('li'),k=document.createElement('button'),p=document.createElement('i'),n=document.createElement('span'),c=document.createElement('small');k.type='button';p.className='p '+b.farbe;n.textContent=b.name;c.textContent=b.kcal==null?'':portion(b)[0]<=30?anteil(b,portion(b)[0])+' kcal ('+portion(b)[0]+(b.ml?' ml':' g')+')':b.kcal+' kcal';k.setAttribute('aria-label',b.name+', '+FNAME[b.farbe]+', '+(b.kcal==null?'Kalorien nicht bekannt':b.kcal+' Kilokalorien'));k.append(p,n,c);
     k.onclick=()=>{lauf++;zu('dNr');fertig({ean:'',name:b.name,farbe:b.farbe,grund:b.grund,kcal:b.kcal,ml:b.ml,n:b.n,quelle:'basis'})};li.append(k);return li}));
 };
 $('formNr').onsubmit=e=>{e.preventDefault();if($('nrPruef').hidden){$('iNr').blur();return}const r=$('iNr').value.replace(/\D/g,''),n=normal(r)||(r.length===8?upce(r):null);if(!n){$('nrFehler').textContent='Diese Nummer stimmt nicht. Bitte alle Zahlen prüfen.';$('nrFehler').hidden=false;return}zu('dNr');pruefe(n)};
