@@ -584,7 +584,7 @@ function malNw(m){
   const h=document.createElement('h3'),zuviel=[];h.textContent=m.l.length?'Heute mit dieser Mahlzeit':'Nährwerte heute';
   const zeilen=NW.map((n,i)=>{const r=document.createElement('div'),pt=document.createElement('i'),t=document.createElement('span'),b=document.createElement('b'),u=document.createElement('u'),bar=document.createElement('i'),v=a.s[i],f=i===4?(v>=z[i]?'gruen':''):STUFE[stufe(v,z[i],z[i]*1.25)];
     if(i!==4&&v>z[i])zuviel.push(n==='davon gesättigt'?'gesättigte Fette':n);r.className='nz';pt.className='p '+f;t.textContent=n+(i===4?' (Ziel)':'');b.textContent=(a.f[i]?'mind. ':'')+komma(v)+' von '+z[i]+' g';bar.className=f;bar.style.width=Math.min(100,v/z[i]*100)+'%';u.append(bar);r.append(pt,t,b,u);return r});
-  const p=document.createElement('p'),fehlt=Math.max(...a.f);p.textContent=(zuviel.length?'Zu viel: '+zuviel.join(', ')+'. ':'Alles im grünen Bereich'+(fehlt?', soweit bekannt':'')+'. ')+(fehlt?'Bei '+fehlt+' Artikel'+(fehlt===1?' fehlt':'n fehlen')+' Werte, es kann mehr sein. ':'')+(m.t?'':'Richtwerte für 2000 kcal pro Tag.');
+  const p=document.createElement('p'),fehlt=Math.max(...a.f);p.textContent=(zuviel.length?'Zu viel: '+zuviel.join(', ')+'. ':'Alles im grünen Bereich'+(fehlt?', soweit bekannt':'')+'. ')+(fehlt?'Bei '+fehlt+' Artikel'+(fehlt===1?'':'n')+' fehlen Werte, es kann mehr sein. ':'')+(m.t?'':'Richtwerte für 2000 kcal pro Tag.');
   $('mNw').replaceChildren(h,...zeilen,p)}
 // Was war gut, was weniger: Ampelfarbe des Artikels und wie viel vom Tag die gegessene Menge ausmacht
 const ANTEIL=['Fett','gesättigte Fette','Zucker','Salz'];
@@ -596,8 +596,8 @@ function urteil(x,z,tag){
   const hoch=a.filter(p=>p[0]>.35),max=a.length?a[0][0]:0,einh=x.ml?' ml':' g',pz=p=>p[1]+' '+Math.round(p[0]*100)+' %';
   if(hoch.length){const m=Math.floor(x.g*.25/max/10)*10;return{k:2,t:'Von deinem Tag: '+hoch.slice(0,2).map(pz).join(', ')+'.'+(m>=10?' Besser höchstens '+m+einh+'.':' Besser nur ganz wenig.')}}
   if(x.farbe==='rot'){if(a.length===5&&max<.1)return{k:1,t:'Rot, aber nur eine kleine Menge'};return{k:2,t:/^Nutri-Score|^$/.test(x.grund)?'Rote Ampel, besser selten':x.grund.replace(/\.$/,'')+', besser selten'}}
-  if(x.farbe==='gelb')return{k:1,t:[pro,/^Nutri-Score/.test(x.grund)?'':x.grund].filter(Boolean).join(', ')||'Gelbe Ampel'};
-  return{k:0,t:pro||'Grüne Ampel, Menge passt'}
+  if(x.farbe==='gelb')return{k:1,t:[pro,/^Nutri-Score/.test(x.grund)?'':x.grund].filter(Boolean).map(gross).join(', ')||'Gelbe Ampel'};
+  return{k:0,t:gross(pro)||(a.length>=4?'Grüne Ampel, Menge passt':'Grüne Ampel, aber Nährwerte fehlen')}
 }
 function malUrteil(m){
   const z=nwZiel(m.t),tag=m.t?m.t.ziel:2000,alle=new Map(),l=tagListe();let ohne=false;
