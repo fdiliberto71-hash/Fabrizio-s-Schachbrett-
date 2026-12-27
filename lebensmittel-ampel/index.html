@@ -603,7 +603,7 @@ const kurz=e=>ohneLaden(e).split(',')[0];
 // Kleinste Portion, die man wirklich kocht oder isst; darunter schlägt die App nie etwas vor
 const istEi=e=>/(^|[^a-zäöü])(ei|eier|eggs?|huevos?|uova|œufs?|oeufs?)(?![a-zäöü])/i.test(ohneLaden(e))&&e.kcal>=110&&e.kcal<=180;
 const trocken=e=>e.kcal>=300&&e.kcal<=400&&/spätzle|spaetzle|nudel|pasta|spaghett|penne|fusilli|rigatoni|tagliatelle|makkaroni|maccheroni|macaroni|farfalle|linguine|hörnli|teigwaren|(^|[^a-zäöü])(reis|rice|riso|arroz)(?![a-zäöü])|couscous|bulgur|polenta|quinoa|linsen|lentil|lentej|lenticchi|kichererbsen/i.test(ohneLaden(e));
-function klein(e){const n=e.n||[],f=n[0]||0,z=n[2]||0,s=n[3]||0,k=kcalOk(e)?e.kcal:0;
+function minPortion(e){const n=e.n||[],f=n[0]||0,z=n[2]||0,s=n[3]||0,k=kcalOk(e)?e.kcal:0;
   return istEi(e)?50:f>=60||s>=8||k>=600?10:s>=1.8&&typeof n[4]==='number'&&n[4]<5&&k<250?20:e.ml?100:f>=20||z>=35?30:k>=250?50:80}
 const reich=e=>!!e.n&&e.n[4]>=8,rang2=(x,wert)=>wert(x.e)*x.g*(reich(x.e)?.35:1);
 // Verteilt das Weniger auf alle: immer dort einen Schritt, wo gerade am meisten herkommt, Eiweissreiches zuletzt
@@ -616,7 +616,7 @@ function plan(m){
   if(frei>0)gr.push({i:5,w:kc,max:Math.min(m.z,frei)});else{gr.push({i:5,w:kc,max:m.z});if(tz>0)offen.push(5)}
   for(let i=0;i<4;i++){const w=e=>e.n&&typeof e.n[i]==='number'?e.n[i]:0,weg=l.reduce((s,x)=>s+(x.n?x.n[i]:0),0),vor=weg+m.l.reduce((s,x)=>s+w(x.e)*x.p.g/100,0);
     if(vor>z[i])warum.push('Zu viel '+NAME[i]+' für heute ('+komma(vor)+' statt '+z[i]+' g).');if(z[i]-weg>0)gr.push({i,w,max:z[i]-weg});else if(vor>z[i])offen.push(i)}
-  const mach=aus=>{const q=m.l.map(x=>({...x,g:aus.has(x.p.id)?0:x.p.g,min:aus.has(x.p.id)?0:Math.min(klein(x.e),x.p.g)}));return{q,rest:senke(q,gr),aus}};
+  const mach=aus=>{const q=m.l.map(x=>({...x,g:aus.has(x.p.id)?0:x.p.g,min:aus.has(x.p.id)?0:Math.min(minPortion(x.e),x.p.g)}));return{q,rest:senke(q,gr),aus}};
   let b=mach(new Set());
   // Reicht es mit vernünftigen Portionen nicht, lieber einen Artikel ganz weglassen
   if(warum.length)while(b.rest>.001&&m.l.length-b.aus.size>1){const v=m.l.filter(x=>!b.aus.has(x.p.id)).map(x=>({x,...mach(new Set([...b.aus,x.p.id]))})),
@@ -663,7 +663,7 @@ function malNw(m){
   p.textContent='Tippe auf eine Zeile für die Erklärung.'+(fehlt.length?' «mind.» heisst, dass bei '+[...new Set(fehlt)].join(', ')+' Werte fehlen. Trage sie unter «Ändern» nach.':'');$('mNw').replaceChildren(h,...zeilen,p)}
 // Was war gut, was weniger: Ampelfarbe des Artikels und wie viel vom Tag die gegessene Menge ausmacht
 const ANTEIL=['Fett','gesättigte Fette','Zucker','Salz'];
-const teilVon=(e,g)=>({id:e.id,min:klein(e),name:ohneLaden(e),farbe:e.farbe,grund:e.farbe===e.orig.farbe?e.orig.grund||'':'',g,ml:!!e.ml,roh:e.quelle==='basis'&&!e.ml,kcal:kcalOk(e)?anteil(e,g):null,n:e.n?e.n.map(v=>typeof v==='number'?v*g/100:null):null});
+const teilVon=(e,g)=>({id:e.id,min:minPortion(e),name:ohneLaden(e),farbe:e.farbe,grund:e.farbe===e.orig.farbe?e.orig.grund||'':'',g,ml:!!e.ml,roh:e.quelle==='basis'&&!e.ml,kcal:kcalOk(e)?anteil(e,g):null,n:e.n?e.n.map(v=>typeof v==='number'?v*g/100:null):null});
 function urteil(x,z,tag){
   const a=[],pro=x.n&&x.n[4]>=z[4]*.15?'viel Eiweiss ('+komma(x.n[4])+' g)':'';
   if(x.n)for(let i=0;i<4;i++)if(typeof x.n[i]==='number'&&!(i===2&&x.roh&&x.farbe==='gruen'))a.push([x.n[i]/z[i],ANTEIL[i]]); // Zucker in ganzen Früchten zählt hier nicht
