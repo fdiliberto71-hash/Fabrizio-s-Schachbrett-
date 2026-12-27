@@ -135,6 +135,7 @@ dialog button.voll{background:#17191b;color:#fff}
 <input type="file" id="fEig" accept="image/*" hidden>
 <input type="file" id="fEigK" accept="image/*" capture="environment" hidden>
 <input type="file" id="fSchl" hidden>
+<input type="file" id="fDat" accept="text/plain" hidden>
 <input type="file" id="fGal" accept="image/*" hidden>
 
 <dialog id="dScan"><video id="video" playsinline muted></video><div id="rahmen"></div><p>Code in den Rahmen halten</p>
@@ -187,6 +188,8 @@ dialog button.voll{background:#17191b;color:#fff}
 <dialog id="dNw"><h2>Werte pro 100 g</h2><form id="formNw"><div class="zwei" style="margin:0"><label>Kalorien<input id="n5" inputmode="decimal" autocomplete="off" maxlength="6"></label><label>Fett g<input id="n0" inputmode="decimal" autocomplete="off" maxlength="6"></label><label>davon gesättigt g<input id="n1" inputmode="decimal" autocomplete="off" maxlength="6"></label><label>Zucker g<input id="n2" inputmode="decimal" autocomplete="off" maxlength="6"></label><label>Salz g<input id="n3" inputmode="decimal" autocomplete="off" maxlength="6"></label><label>Eiweiss g<input id="n4" inputmode="decimal" autocomplete="off" maxlength="6"></label></div><p id="nFehler" hidden></p>
   <button class="k voll">Speichern</button></form><button class="k" id="nOrig">Zurück auf Original</button><button class="k" data-zu>Zurück</button></dialog>
 
+<dialog id="dUmzug"><h2 tabindex="-1" autofocus style="outline:0">Daten in die App übernehmen</h2><p id="uText">Ich bereite deine Daten vor …</p><button class="k voll" id="uSend" disabled>An die App senden</button><button class="k" data-zu>Zurück</button></dialog>
+
 <dialog id="dIch"><h2 tabindex="-1" autofocus style="outline:0">Meine Angaben</h2><p>Daraus rechnet die App, wie viel du pro Tag verbrauchst. Nach dem Speichern bleibt alles fest auf diesem Gerät, bis du es änderst.</p>
   <form id="formIch"><div class="zwei" style="margin:0"><label>Alter<input id="iAlter" inputmode="numeric" autocomplete="off" maxlength="3"></label><label>Grösse in cm<input id="iCm" inputmode="numeric" autocomplete="off" maxlength="3"></label><label>Gewicht in kg<input id="iKg" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Wunschgewicht<input id="iWunsch" inputmode="decimal" autocomplete="off" maxlength="5"></label></div>
   <label>Bewegung im Alltag<select id="iAktiv"><option value="1.4">Wenig, meist sitzen</option><option value="1.5" selected>Mittel, sitzen und gehen</option><option value="1.7">Viel, meist auf den Beinen</option></select></label>
@@ -207,6 +210,7 @@ dialog button.voll{background:#17191b;color:#fff}
   <p style="font-size:14px">Produktdaten: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, Läden auch aus <a href="https://prices.openfoodfacts.org">Open Prices</a>, Lizenz ODbL. Lose Lebensmittel: Ciqual 2025, Anses.</p>
   <label>Übergabetext<textarea id="iText" readonly></textarea></label>
   <button class="k voll" id="iNeu">Neueste Version holen</button><p id="iNeuT" aria-live="polite" hidden></p>
+  <button class="k" id="iUmz"></button><button class="k" id="iDat">Daten aus Datei einlesen</button>
   <button class="k" id="iKop">Kopieren</button>
   <a class="k" href="intent://claude.ai/new#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=https%3A%2F%2Fclaude.ai%2Fnew;end">Claude-App öffnen</a>
   <a class="k" href="https://claude.ai/new" target="_blank" rel="noopener">Claude im Browser</a>
@@ -966,10 +970,40 @@ if(/^http/.test(location.protocol)&&navigator.serviceWorker){
 
 /* ---------- Als eigene App installieren ---------- */
 // Nur im Browser sichtbar und nur, wenn die App noch nicht installiert ist
-window.instZeig=()=>{$('inst').hidden=!window.instEv||matchMedia('(display-mode: standalone)').matches};instZeig();
+// Auf Android gibt es die richtige App (wie Plapp), sonst den Weg über den Browser
+const NAT=window.AmpelNative||null,ANDROID=/Android/.test(navigator.userAgent)&&!NAT,APK='https://github.com/fdiliberto71-hash/fabrizio-s-schachbrett-/raw/main/lebensmittel-ampel/Ampel.apk?v=1';
 const instSag=t=>{$('instT').hidden=!t;$('instT').textContent=t};
-$('inst').onclick=async()=>{const e=window.instEv;if(!e)return;window.instEv=null;$('inst').hidden=true;try{e.prompt();const w=await e.userChoice;instSag(w&&w.outcome==='accepted'?'Wird installiert …':'')}catch(x){instSag('Das Installieren ging nicht. Bitte die Seite neu laden.')}};
-addEventListener('appinstalled',()=>{window.instEv=null;$('inst').hidden=true;instSag('Fertig. Öffne ab jetzt das Symbol «Ampel» auf deinem Startbildschirm.')});
+window.instZeig=()=>{const b=$('inst');
+  if(NAT){b.textContent='Meine Artikel aus Chrome übernehmen';b.hidden=eintraege.length>0;return}
+  if(ANDROID){b.textContent='Als richtige App laden';b.hidden=false;return}
+  b.hidden=!window.instEv||matchMedia('(display-mode: standalone)').matches};instZeig();
+$('inst').onclick=async()=>{if(NAT)return NAT.umzug();if(ANDROID){instSag('Die App wird geladen. Danach unten auf «Öffnen» tippen und installieren.');location.href=APK;return}
+  const e=window.instEv;if(!e)return;window.instEv=null;$('inst').hidden=true;try{e.prompt();const w=await e.userChoice;instSag(w&&w.outcome==='accepted'?'Wird installiert …':'')}catch(x){instSag('Das Installieren ging nicht. Bitte die Seite neu laden.')}};
+addEventListener('appinstalled',()=>{window.instEv=null;$('inst').hidden=true;instSag('Fertig. Öffne ab jetzt das Symbol «Ampel».')});
+
+/* ---------- Daten zwischen Chrome und der App ---------- */
+const alsText=b=>new Promise((ok,nein)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.onerror=nein;f.readAsDataURL(b)});
+async function datenBauen(){const bilder={};for(const e of eintraege)if(e.bild){const b=await tu('bilder','readonly',s=>s.get(kennung(e))).catch(()=>null);if(b)bilder[e.id]={t:b.t,b:await alsText(new Blob([b.d]))}}
+  return JSON.stringify({ampel:1,version:VERSION,eintraege,mahl,ki:KI,bilder})}
+async function datenLesen(t){
+  let x;try{x=JSON.parse(t)}catch(e){}if(!x||x.ampel!==1||!Array.isArray(x.eintraege))return -1;
+  let n=0;for(const e of x.eintraege){if(!e||typeof e.name!=='string'||!['rot','gelb','gruen'].includes(e.farbe)||!e.orig)continue;const id=kennung(e);if(eintraege.some(y=>kennung(y)===id))continue;
+    const b=x.bilder&&x.bilder[id];if(b&&/^image\//.test(b.t)&&!await bildSetzen(id,new Blob([b64(b.b)],{type:b.t})))delete e.bild;eintraege.push(e);n++}
+  const m=x.mahl||{};if(!mahl.ich&&m.ich){mahl.ich=m.ich;mahl.ziel=m.ziel||0}mahl.mengen={...m.mengen,...mahl.mengen};if(!mahl.posten.length&&Array.isArray(m.posten))mahl.posten=m.posten;if(!tagListe().length&&m.tag&&m.tag.d===heute()&&Array.isArray(m.tag.l))mahl.tag=m.tag;
+  if(!KI&&/^[\w.-]{20,}$/.test(x.ki||'')){KI=x.ki;try{localStorage.setItem('lebensmittel-ampel-ki',KI)}catch(e){}}
+  sichern();mahlSichern();malListe();instZeig();nachholen();return n}
+const einlesen=async t=>{if(!t)return;const n=await datenLesen(t).catch(()=>-1);for(const d of document.querySelectorAll('dialog[open]'))zu(d.id);scrollTo(0,0);instSag(n<0?'Das war keine Datei der Lebensmittel-Ampel.':n?n+(n===1?' Artikel':' Artikel')+' und deine Angaben sind übernommen.':'Alles war schon da.')};
+window.ampelDaten=()=>{if(NAT)einlesen(NAT.nimm())};if(NAT)ampelDaten();
+$('iDat').onclick=()=>$('fDat').click();$('fDat').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(f)einlesen(await f.text().catch(()=>'x'))};
+$('iUmz').textContent=NAT?'Artikel aus Chrome übernehmen':'Daten an die App senden';$('iUmz').onclick=()=>NAT?NAT.umzug():umzug();
+async function umzug(){
+  if(!$('dUmzug').open)auf('dUmzug');const k=$('uSend');k.disabled=true;let f;
+  try{f=new File([await datenBauen()],'Ampel Daten.txt',{type:'text/plain'})}catch(e){$('uText').textContent='Das Vorbereiten ging nicht. Bitte nochmals versuchen.';return}
+  const teilen=navigator.canShare&&navigator.canShare({files:[f]});k.disabled=false;
+  $('uText').textContent=eintraege.length?eintraege.length+' Artikel mit Bildern und deine Angaben sind bereit. '+(teilen?'Tippe auf «An die App senden» und wähle dann «Lebensmittel-Ampel».':'Tippe auf «An die App senden». Die Datei kommt in die Downloads. In der App: unten auf die Version tippen, dann «Daten aus Datei einlesen».'):'Hier sind keine Artikel gespeichert.';
+  k.onclick=async()=>{if(teilen){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')$('uText').textContent='Das Senden ging nicht. Bitte nochmals tippen.'}}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
+}
+if(!NAT&&/[?&]umzug=1/.test(location.search)){history.replaceState(null,'',location.pathname);umzug()}
 
 /* ---------- Fusszeile ---------- */
 $('fuss').textContent=APP+' '+VERSION+', Stand '+STAND+' © F. Diliberto';

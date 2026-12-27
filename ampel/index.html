@@ -6,7 +6,7 @@
 <script>
 // Bringt jede installierte Fassung auf den neuesten Stand und öffnet dann die App. Eigene Daten bleiben unberührt.
 const APP='../lebensmittel-ampel/',$=i=>document.getElementById(i),sag=t=>$('t').textContent=t,warte=ms=>new Promise(r=>setTimeout(r,ms));
-const auf=()=>location.replace(APP);
+const auf=()=>location.replace(APP+(/[?&]umzug=1/.test(location.search)?'?umzug=1':''));
 (async()=>{
   try{
     if(!navigator.serviceWorker)return auf();
