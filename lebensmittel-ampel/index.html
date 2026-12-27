@@ -1136,7 +1136,7 @@ $('lLand').onchange=()=>{malLaeden();if($('lLand').value===NEULAND)$('iLand').fo
 const laden0=laden;
 const ladenKnopf=()=>{const l=aktiv&&ladenVon(aktiv);$('aLaden').textContent=l?'Laden: '+ladenText(aktiv):'Laden'};
 const lerne=()=>{for(const e of eintraege)if(e.laden===undefined&&!sicher(e)){const g=gelernt(e);if(g)e.ls=g}};
-function merkeLaden(e,t,land){e.laden=t;if(t&&land){e.land=land;ladenWahl['kette:'+t]=land;ladenWahl['*land']=land;ladenAblegen()}else delete e.land}
+function merkeLaden(e,t,land){e.laden=t;if(t&&land){e.land=land;ladenWahl['kette:'+t]=land;ladenWahl['*land']=land;if(!(LAEDEN[land]||[]).includes(t)&&!eigeneLaeden().some(x=>x.n===t&&x.l===land))ladenWahl['*eigene']=[...eigeneLaeden(),{n:t,l:land}];ladenAblegen()}else delete e.land}
 const setzeLaden=(t,land)=>{merkeLaden(aktiv,t,land);lerne();neu();ladenKnopf();zu('dLaden');if($('dPruef').open)malPruef()};$('aLaden').onclick=laden;
 $('lSuch').onclick=async()=>{const e=aktiv,b=$('lSuch');if(!online()){$('lAuto').hidden=false;$('lAuto').textContent='Dafür braucht es Internet.';return}
   b.disabled=true;b.textContent='Suche läuft …';const l=await sucheLaden(e).catch(()=>null);const x=eintraege.find(y=>y.id===e.id);
@@ -1145,7 +1145,7 @@ $('lSuch').onclick=async()=>{const e=aktiv,b=$('lSuch');if(!online()){$('lAuto')
 $('lKein').onclick=()=>setzeLaden('');$('gLaden').onclick=laden;
 $('formLaden').onsubmit=e=>{e.preventDefault();const t=$('iLaden').value.replace(/[()|]/g,'').replace(/\s+/g,' ').trim().toUpperCase(),land=landJetzt(),nein=(x,f)=>{$('lFehl').textContent=x;$('lFehl').hidden=false;$(f).focus()};
   if(!land)return nein('Bitte zuerst das Land eintippen.','iLand');if(!t)return nein('Bitte den Laden eintippen.','iLaden');
-  if(!(LAEDEN[land]||[]).includes(t)&&!eigeneLaeden().some(x=>x.n===t&&x.l===land))ladenWahl['*eigene']=[...eigeneLaeden(),{n:t,l:land}];setzeLaden(t,land)};
+  setzeLaden(t,land)};
 function aendern(){if(!aktiv)return;$('aName').value=aktiv.name;$('aFoto').textContent='Foto aus Galerie';$('aKam').textContent='Foto machen';farbKnopf();ladenKnopf();auf('dAend')}
 const farbKnopf=()=>document.querySelectorAll('[data-farbe]').forEach(b=>{const an=b.dataset.farbe===aktiv.farbe;b.setAttribute('aria-pressed',an);b.style.borderColor=an?'#17191b':''});
 const neu=()=>{sichern();malListe();zeigeEintrag(aktiv)};
