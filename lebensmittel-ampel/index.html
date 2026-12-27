@@ -918,11 +918,11 @@ if(/^http/.test(location.protocol)&&navigator.serviceWorker){
   }).catch(nein);
   // Neue Version: beim Start, bei jeder Rückkehr aus dem Hintergrund und jede halbe Stunde nachsehen.
   // Ist gerade nichts offen, lädt sie sofort, sonst erscheint oben ein Knopf.
-  const hatte=navigator.serviceWorker.controller&&/lebensmittel-ampel/.test(navigator.serviceWorker.controller.scriptURL);let einmal=false,zuletztGesucht=Date.now();
+  let hatte=navigator.serviceWorker.controller&&/lebensmittel-ampel/.test(navigator.serviceWorker.controller.scriptURL),einmal=false,zuletztGesucht=Date.now();
   const laden2=()=>{if(!einmal){einmal=true;location.reload()}},frei=()=>!strom&&!aktiv&&!document.querySelector('dialog[open]');
   const holeNeu=()=>navigator.serviceWorker.getRegistration().then(r=>r?r.update().then(()=>r):null);
   const nachsehen=()=>{if(!$('neuDa').hidden&&frei())return laden2();if(online()&&Date.now()-zuletztGesucht>20000){zuletztGesucht=Date.now();holeNeu().catch(()=>{})}};
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hatte)return;if(frei())laden2();else $('neuDa').hidden=false});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hatte){hatte=true;return}if(frei())laden2();else $('neuDa').hidden=false});
   $('neuDa').onclick=laden2;document.addEventListener('visibilitychange',()=>{if(!document.hidden)nachsehen()});setInterval(()=>{if(!document.hidden)nachsehen()},18e5);
   $('iNeu').onclick=async()=>{const t=x=>{$('iNeuT').hidden=false;$('iNeuT').textContent=x},b=$('iNeu');if(!$('neuDa').hidden)return laden2();if(!online())return t('Dafür braucht es Internet.');b.disabled=true;t('Ich sehe nach …');
     try{const r=await holeNeu(),w=r&&(r.installing||r.waiting);if(!w&&$('neuDa').hidden)t('Du hast die neueste Version: '+VERSION);else{t('Neue Version wird geladen, bitte offen lassen …');const fertig=()=>{if(w.state==='activated')laden2();else if(w.state==='redundant')t('Das Laden ging nicht. Bitte nochmals versuchen.')};if(!w)laden2();else{w.addEventListener('statechange',fertig);fertig()}}}
